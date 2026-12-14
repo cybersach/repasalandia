@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Números grandes: de 5 a 9 cifras</title><style>body{padding:12px;margin:0;background:#f7f9fc}.book-game{--ink:#24304a;--brand:#174983;--pale:#eaf3fc;display:grid;gap:15px;color:var(--ink);font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;max-width:940px;margin:12px auto}.book-game *{box-sizing:border-box}.book-game[data-book-theme="cast"]{--brand:#892642;--pale:#fcebf0}.book-game [hidden]{display:none!important}.book-game h1,.book-game h2,.book-game p{margin:0;overflow-wrap:anywhere}.book-game h1{font-size:clamp(28px,5vw,43px);font-weight:800;letter-spacing:-.02em;line-height:1.1}.book-game h2{font-size:clamp(23px,3.8vw,31px);font-weight:750;line-height:1.2}.book-game h2:focus{outline:none}.book-head,.book-card{border-radius:17px;padding:clamp(14px,4vw,28px)}.book-head{display:grid;gap:9px;background:var(--pale);border:2px solid var(--brand);color:var(--brand)}.book-head p:first-child,.book-kicker{font-weight:750;letter-spacing:.05em;text-transform:uppercase;font-size:12px}.book-card{display:grid;gap:13px;background:#fff;border:1px solid #dbe1e8;box-shadow:0 2px 10px #25314913}.book-modes,.book-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.book-game button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:1px solid #aab6c5;border-radius:9px;min-height:48px;padding:9px 13px;text-align:left;cursor:pointer;overflow-wrap:anywhere}.book-game button:focus-visible{outline:3px solid #96681e;outline-offset:2px}.book-game button:hover:not(:disabled){background:#f5f7fc}.book-game .book-mode{min-height:78px;background:var(--pale);border:2px solid var(--brand);color:var(--brand);font-size:18px}.book-game .book-example{background:var(--pale);border-radius:10px;padding:12px 14px}.book-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.book-game .book-primary,.book-game .book-primary:hover{color:#fff;background:var(--brand);border-color:var(--brand)}.book-game .book-option{font-weight:700;color:var(--ink)}.book-game .book-option:disabled{opacity:1;cursor:default}.book-game [data-state="right"]{background:#e4f5e9;color:#1b5838;border-color:#3d8653}.book-game [data-state="wrong"]{background:#fbe9ea;color:#8a2738;border-color:#a85660}.book-feedback:empty{display:none}.book-feedback:not(:empty),.book-confirm{padding:11px 13px;border-radius:8px}.book-confirm{border:1px solid #aab6c5;background:#f3f5fa}.book-confirm p{margin-bottom:9px}.book-meta{display:flex;gap:5px 12px;flex-wrap:wrap;align-items:baseline;color:#36465e;font-size:14px}.book-meta strong{font-size:16px;color:var(--brand)}.book-game progress{width:100%;height:9px;accent-color:var(--brand)}.book-medal{color:var(--brand);font-size:23px;font-weight:800}.book-credit{font-size:13px;color:#4d5867;padding:5px;overflow-wrap:anywhere}.book-credit a{color:var(--brand)}@media(max-width:540px){.book-game{font-size:15px}.book-modes,.book-options{grid-template-columns:1fr}.book-game .book-mode{min-height:53px}.book-game .book-prompt{font-size:21px}}@media(prefers-reduced-motion:no-preference){.book-game button:hover:not(:disabled){transition:background .12s}}
+
+.book-game{font-weight:450}.book-game p{font-weight:450}.book-game .book-medal{font-weight:800}
+</style></head><body><main id="game"></main><script>
+const html_es="<div class=\"book-game\" lang=\"es\" data-book-theme=\"math\" aria-label=\"Números grandes: de 5 a 9 cifras\"></div>";
+function start_es(host){const root=host.querySelector(".book-game");
+const LANG="es";
+const settings={"title": "Números grandes: de 5 a 9 cifras", "badge": "Matemáticas · 5.º de Primaria", "theme": "math", "intro": "Lee, escribe y ordena números de cinco a nueve cifras. Practica el valor de cada posición.", "modes": [["Lee el número", "Separa las cifras en grupos de tres desde la derecha. Lee primero el de millones, luego el de miles y por último el de unidades.", "8.140.526 se lee ocho millones ciento cuarenta mil quinientos veintiséis."], ["Escríbelo con cifras", "Escribe cada grupo en su lugar. Añade ceros a la izquierda de un grupo de miles o unidades si no tiene tres cifras.", "Tres millones doce mil cuarenta y dos se escribe 3.012.042."], ["Valor de la cifra", "Desde la derecha: unidades, decenas, centenas, unidades de millar y así sucesivamente. Cada posición vale diez veces la anterior.", "En 83.546, la cuarta cifra contando desde la derecha es 3 y vale 3.000."], ["Compón y descompón", "Escribe cada cifra distinta de cero multiplicada por el valor de su posición. La suma recupera el número.", "25.608 = 20.000 + 5.000 + 600 + 8."], ["Compara y ordena", "Con números naturales, el que tiene más cifras es mayor. Con igual cantidad de cifras, compara de izquierda a derecha hasta encontrar la primera diferencia.", "76.451 es mayor que 76.415 porque 5 decenas son más que 1 decena."]]};
+const T=(a,b)=>LANG==='ca'?b:a;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pickOne(a){return a[rnd(0,a.length-1)]}
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+
+/* ---------- número a letras (español de España) ---------- */
+const U=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+const C=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+function below1000(n,apocope){
+  if(n===0)return "";
+  if(n===100)return "cien";
+  let s="";
+  const c=Math.floor(n/100),r=n%100;
+  if(c)s+=C[c];
+  if(r){
+    if(s)s+=" ";
+    if(r<30){
+      let w=U[r];
+      if(apocope&&r===1)w="un";
+      else if(apocope&&r===21)w="veintiún";
+      s+=w;
+    }else{
+      const d=Math.floor(r/10),u=r%10;
+      s+=D[d];
+      if(u){s+=" y "+((apocope&&u===1)?"un":U[u]);}
+    }
+  }
+  return s;
+}
+function wordsEs(n){
+  if(n===0)return "cero";
+  const mill=Math.floor(n/1e6),mil=Math.floor((n%1e6)/1000),res=n%1000;
+  const parts=[];
+  if(mill){parts.push(mill===1?"un millón":below1000(mill,true)+" millones")}
+  if(mil){parts.push(mil===1?"mil":below1000(mil,true)+" mil")}
+  if(res){parts.push(below1000(res,false))}
+  return parts.join(" ");
+}
+
+/* ---------- órdenes de unidades ---------- */
+const ORD=[
+ {a:"U",n:"unidades"},{a:"D",n:"decenas"},{a:"C",n:"centenas"},
+ {a:"UM",n:"unidades de millar"},{a:"DM",n:"decenas de millar"},{a:"CM",n:"centenas de millar"},
+ {a:"U. de millón",n:"unidades de millón"},{a:"D. de millón",n:"decenas de millón"},{a:"C. de millón",n:"centenas de millón"}
+];
+function digitsOf(n){return String(n).split("").map(Number)}
+function randNum(len){let s=String(rnd(1,9));for(let i=1;i<len;i++)s+=rnd(0,9);return Number(s)}
+function lenFor(i,total){ // dificultad creciente
+  const f=i/total;
+  if(f<0.4)return rnd(5,6);
+  if(f<0.7)return 7;
+  return rnd(8,9);
+}
+/* distractores: números parecidos */
+function similar(n,count){
+  const set=new Set([n]);let tries=0;
+  while(set.size<count+1&&tries<200){
+    tries++;
+    const d=digitsOf(n);const t=rnd(0,3);
+    if(t===0){const i=rnd(0,d.length-2);[d[i],d[i+1]]=[d[i+1],d[i]]}
+    else if(t===1){const i=rnd(1,d.length-1);d[i]=(d[i]+rnd(1,9))%10}
+    else if(t===2){const i=rnd(1,d.length-1);if(d[i]===0)d[i]=rnd(1,9);else d[i]=0}
+    else{ // quitar o añadir un cero
+      if(Math.random()<.5&&d.length<9)d.splice(rnd(1,d.length-1),0,0);
+      else if(d.length>5){const z=d.findIndex((x,i)=>i>0&&x===0);if(z>0)d.splice(z,1);else d[d.length-1]=(d[d.length-1]+1)%10}
+    }
+    if(d[0]===0)continue;
+    const m=Number(d.join(""));
+    if(m>=10000&&m<=999999999)set.add(m);
+  }
+  set.delete(n);
+  return Array.from(set).slice(0,count);
+}
+
+const CAU=['zero','u','dos','tres','quatre','cinc','sis','set','huit','nou','deu','onze','dotze','tretze','catorze','quinze','setze','dèsset','díhuit','dènou'];
+const CAD=['','','vint','trenta','quaranta','cinquanta','seixanta','setanta','huitanta','noranta'];
+const CAC=['','cent','dos-cents','tres-cents','quatre-cents','cinc-cents','sis-cents','set-cents','huit-cents','nou-cents'];
+function belowCa(n,adj){let c=Math.floor(n/100),r=n%100;const w=r===0?'':r<20?r===1&&adj?'un':CAU[r]:CAD[Math.floor(r/10)]+(r%10?(r<30?'-i-':'-')+(r%10===1&&adj?'un':CAU[r%10]):'');return [CAC[c],w].filter(Boolean).join(' ');}
+function wordsCa(n){const a=Math.floor(n/1e6),b=Math.floor(n%1e6/1000),c=n%1000;return [a===1?'un milió':a?belowCa(a,true)+' milions':'',b===1?'mil':b?belowCa(b,true)+' mil':'',belowCa(c,false)].filter(Boolean).join(' ')||'zero';}
+const W=n=>LANG==='ca'?wordsCa(n):wordsEs(n);
+function exercise(m,i){const n=randNum(5+i%5), nums=[n,...similar(n,3)];const Q=(prompt,ans,opts,feedback)=>({prompt,ans,opts:[...new Set(opts)],feedback});
+if(m===0)return Q(T(`Lee ${fmt(n)}. ¿Cómo se escribe con letras?`,`Llig ${fmt(n)}. Com s’escriu amb lletres?`),W(n),nums.map(W),`${fmt(n)} = ${W(n)}.`);
+if(m===1)return Q(T(`¿Cómo se escribe con cifras «${W(n)}»?`,`Com s’escriu amb xifres «${W(n)}»?`),fmt(n),nums.map(fmt),`${W(n)} = ${fmt(n)}.`);
+const ds=digitsOf(n),len=ds.length,place=rnd(0,len-1),k=len-1-place,d=ds[place],v=d*10**k; if(m===2){if(!d)return exercise(m,i);const values=[v,...[0,1,2,3,4,5,6,7,8].filter(x=>x!==k).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k)).slice(0,3).map(x=>d*10**x)];return Q(T(`En ${fmt(n)}, ¿cuánto vale la cifra situada en la posición ${k+1} contando desde la derecha?`,`En ${fmt(n)}, quant val la xifra situada en la posició ${k+1} comptant des de la dreta?`),fmt(v),values.map(fmt),`${d} × ${fmt(10**k)} = ${fmt(v)}.`);}
+function exp(v){return digitsOf(v).map((x,j,a)=>x*10**(a.length-1-j)).filter(Boolean).map(fmt).join(' + ');}
+if(m===3)return i%2===0?Q(T(`¿Qué número representa ${exp(n)}?`,`Quin nombre representa ${exp(n)}?`),fmt(n),nums.map(fmt),`${exp(n)} = ${fmt(n)}.`):Q(T(`¿Cuál es la descomposición de ${fmt(n)}?`,`Quina és la descomposició de ${fmt(n)}?`),exp(n),nums.map(exp),`${fmt(n)} = ${exp(n)}.`);
+if(i%2===0){const x=i%6===0?n:nums[1], ans=n===x?'=':n>x?'>':'<';return Q(T(`¿Qué signo va entre ${fmt(n)} y ${fmt(x)}?`,`Quin signe va entre ${fmt(n)} i ${fmt(x)}?`),ans,['<','=','>'],`${fmt(n)} ${ans} ${fmt(x)}.`);}
+const g=mix(nums),asc=i%4===1,ans=[...g].sort((a,b)=>asc?a-b:b-a),f=a=>a.map(fmt).join(' · ');return Q(T(asc?`Ordena de menor a mayor: ${f(g)}.`:`Ordena de mayor a menor: ${f(g)}.`,asc?`Ordena de menor a major: ${f(g)}.`:`Ordena de major a menor: ${f(g)}.`),f(ans),[f(ans),f([...ans].reverse()),f([ans[0],ans[2],ans[1],ans[3]]),f([ans[1],ans[0],ans[2],ans[3]])],ans.map(fmt).join(asc?' < ':' > ')+'.');}
+function bank(m){const a=new Map();for(let i=0;i<200;i++){const q=exercise(m,i);a.set(q.prompt,q);}return [...a.values()];}
+const doc=root.ownerDocument;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=(es,ca)=>LANG==='ca'?ca:es;
+const shuffle=a=>{const b=[...a];for(let n=b.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[b[n],b[j]]=[b[j],b[n]];}return b;};
+const modes=settings.modes;
+const header=`<header class="book-head book-${settings.theme}"><p>${esc(settings.badge)}</p><h1>${esc(settings.title)}</h1><p>${esc(settings.intro)}</p></header>`;
+const credit=`<footer class="book-credit">${tr('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')} | <a href="mailto:c.yustevalero@edu.gva.es">c.yustevalero@edu.gva.es</a></footer>`;
+let mode=0,index=0,round=[],score=0,started=0,answered=false,lastRound=[];
+const focused=()=>{const x=root.querySelector('[data-focus]');if(x){x.focus({preventScroll:true});x.scrollIntoView({block:'nearest'});}};
+const fill=(s,focus=true)=>{root.innerHTML=header+s+credit;if(focus)focused();};
+const btn=(action,text,extra='')=>`<button type="button" data-act="${action}" ${extra}>${esc(text)}</button>`;
+function menu(f=true){fill(`<section class="book-card"><h2 tabindex="-1" data-focus>${tr('Elige una actividad','Tria una activitat')}</h2><p>${tr('Cada actividad tiene 10 preguntas diferentes.','Cada activitat té 10 preguntes diferents.')}</p><div class="book-modes">${modes.map(([name],i)=>btn('mode',name,`data-mode="${i}" class="book-mode book-tone-${i}"`)).join('')}</div></section>`,f);}
+function lesson(){const [name,how,example]=modes[mode];fill(`<section class="book-card"><p class="book-kicker">${tr('Antes de jugar','Abans de jugar')}</p><h2 tabindex="-1" data-focus>${esc(name)}</h2><p>${esc(how)}</p><p class="book-example"><strong>${tr('Ejemplo:','Exemple:')}</strong> ${esc(example)}</p><div class="book-actions">${btn('start',tr('Empezar','Comença'),'class="book-primary"')}${btn('menu',tr('Volver a actividades','Torna a les activitats'))}</div></section>`);}
+function start(){const pool=bank(mode).filter(q=>!lastRound.includes(q.prompt));const fresh=pool.length>=10?pool:bank(mode);round=shuffle(fresh).slice(0,10);lastRound=round.map(q=>q.prompt);index=0;score=0;started=Date.now();ask();}
+function elapsed(){const secs=Math.max(0,Math.floor((Date.now()-started)/1000));return `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;}
+function ask(){answered=false;const q=round[index];const label=tr('Pregunta','Pregunta');fill(`<section class="book-card"><div class="book-meta"><strong>${esc(modes[mode][0])}</strong><span>${label} ${index+1}/10</span><span class="book-score">${score}/100 ${tr('puntos','punts')}</span><span title="${tr('Tiempo','Temps')}">${elapsed()}</span></div><progress max="10" value="${index}" aria-label="${tr('Preguntas respondidas','Preguntes contestades')}"></progress><h2 class="book-prompt" tabindex="-1" data-focus>${esc(q.prompt)}</h2><div class="book-options" role="group" aria-label="${tr('Elige una respuesta','Tria una resposta')}">${shuffle(q.opts).map(o=>btn('answer',o,'class="book-option"')).join('')}</div><p class="book-feedback" role="status" aria-live="polite"></p><div class="book-actions">${btn('next',index===9?tr('Ver resultado','Mostra el resultat'):tr('Siguiente','Següent'),'class="book-primary" hidden')}${btn('quit',tr('Salir de la ronda','Ix de la ronda'))}</div><div class="book-confirm" hidden></div></section>`);}
+function select(b){if(answered)return;answered=true;const q=round[index],ok=b.textContent===q.ans;if(ok)score+=10;root.querySelector('.book-score').textContent=`${score}/100 ${tr('puntos','punts')}`;root.querySelectorAll('.book-option').forEach(e=>{e.disabled=true;if(e.textContent===q.ans)e.dataset.state='right';else if(e===b)e.dataset.state='wrong';});const f=root.querySelector('.book-feedback');f.dataset.state=ok?'right':'wrong';f.textContent=`${ok?tr('¡Bien hecho!','Molt bé!'):tr('Respuesta correcta:','Resposta correcta:')+' '+q.ans+'.'} ${q.feedback}`;root.querySelector('progress').value=index+1;const btn=root.querySelector('[data-act="next"]');btn.hidden=false;btn.focus();}
+function results(){const medal=score>=90?tr('Oro','Or'):score>=70?tr('Plata','Plata'):score>=50?tr('Bronce','Bronze'):tr('Sigue practicando','Continua practicant');fill(`<section class="book-card book-result"><h2 tabindex="-1" data-focus>${tr('Ronda terminada','Ronda acabada')}</h2><p class="book-medal">${score>=50?tr('Medalla: ','Medalla: '):''}${medal}</p><p><strong>${score}/100 ${tr('puntos','punts')}</strong> · ${score/10}/10 ${tr('aciertos','encerts')} · ${tr('Tiempo','Temps')}: ${elapsed()}</p><div class="book-actions">${btn('start',tr('Jugar otra vez','Torna a jugar'),'class="book-primary"')}${btn('menu',tr('Cambiar de actividad','Canvia d’activitat'))}</div></section>`);}
+function confirmQuit(){const box=root.querySelector('.book-confirm');box.hidden=false;box.innerHTML=`<p>${tr('Si sales ahora, se acaba esta ronda.','Si ixes ara, s’acaba esta ronda.')}</p><div class="book-actions">${btn('cancel',tr('Seguir jugando','Continua jugant'))}${btn('menu',tr('Salir','Ix'))}</div>`;box.querySelector('button').focus();}
+root.onclick=e=>{const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if(a==='mode'){mode=Number(b.dataset.mode);lesson();}if(a==='start')start();if(a==='answer')select(b);if(a==='next'&&answered){if(++index===round.length)results();else ask();}if(a==='menu')menu();if(a==='quit')confirmQuit();if(a==='cancel'){root.querySelector('.book-confirm').hidden=true;root.querySelector('[data-act="quit"]').focus();}};
+let clock=doc.defaultView.setInterval(()=>{if(!root.isConnected){doc.defaultView.clearInterval(clock);return;}const t=root.querySelector('.book-meta span[title]');if(t)t.textContent=elapsed();},1000);
+menu(false);
+
+}
+const html_ca="<div class=\"book-game\" lang=\"ca-valencia\" data-book-theme=\"math\" aria-label=\"Nombres grans: de 5 a 9 xifres\"></div>";
+function start_ca(host){const root=host.querySelector(".book-game");
+const LANG="ca";
+const settings={"title": "Nombres grans: de 5 a 9 xifres", "badge": "Matemàtiques · 5é de Primària", "theme": "math", "intro": "Llig, escriu i ordena nombres de cinc a nou xifres. Practica el valor de cada posició.", "modes": [["Llig el nombre", "Separa les xifres en grups de tres des de la dreta. Llig primer el de milions, després el de milers i finalment el d’unitats.", "8.140.526 es llig huit milions cent quaranta mil cinc-cents vint-i-sis."], ["Escriu-lo amb xifres", "Escriu cada grup al seu lloc. Afig zeros a l’esquerra d’un grup de milers o unitats si no té tres xifres.", "Tres milions dotze mil quaranta-dos s’escriu 3.012.042."], ["Valor de la xifra", "Des de la dreta: unitats, desenes, centenes, unitats de miler i així successivament. Cada posició val deu vegades l’anterior.", "En 83.546, la quarta xifra des de la dreta és 3 i val 3.000."], ["Compon i descompon", "Escriu cada xifra diferent de zero multiplicada pel valor de la seua posició. La suma recupera el nombre.", "25.608 = 20.000 + 5.000 + 600 + 8."], ["Compara i ordena", "En els nombres naturals, el que té més xifres és major. Si en tenen la mateixa quantitat, compara d’esquerra a dreta fins que trobes la primera diferència.", "76.451 és major que 76.415 perquè 5 desenes són més que 1 desena."]]};
+const T=(a,b)=>LANG==='ca'?b:a;
+function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function pickOne(a){return a[rnd(0,a.length-1)]}
+function mix(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+
+/* ---------- número a letras (español de España) ---------- */
+const U=["cero","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+const C=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+function below1000(n,apocope){
+  if(n===0)return "";
+  if(n===100)return "cien";
+  let s="";
+  const c=Math.floor(n/100),r=n%100;
+  if(c)s+=C[c];
+  if(r){
+    if(s)s+=" ";
+    if(r<30){
+      let w=U[r];
+      if(apocope&&r===1)w="un";
+      else if(apocope&&r===21)w="veintiún";
+      s+=w;
+    }else{
+      const d=Math.floor(r/10),u=r%10;
+      s+=D[d];
+      if(u){s+=" y "+((apocope&&u===1)?"un":U[u]);}
+    }
+  }
+  return s;
+}
+function wordsEs(n){
+  if(n===0)return "cero";
+  const mill=Math.floor(n/1e6),mil=Math.floor((n%1e6)/1000),res=n%1000;
+  const parts=[];
+  if(mill){parts.push(mill===1?"un millón":below1000(mill,true)+" millones")}
+  if(mil){parts.push(mil===1?"mil":below1000(mil,true)+" mil")}
+  if(res){parts.push(below1000(res,false))}
+  return parts.join(" ");
+}
+
+/* ---------- órdenes de unidades ---------- */
+const ORD=[
+ {a:"U",n:"unidades"},{a:"D",n:"decenas"},{a:"C",n:"centenas"},
+ {a:"UM",n:"unidades de millar"},{a:"DM",n:"decenas de millar"},{a:"CM",n:"centenas de millar"},
+ {a:"U. de millón",n:"unidades de millón"},{a:"D. de millón",n:"decenas de millón"},{a:"C. de millón",n:"centenas de millón"}
+];
+function digitsOf(n){return String(n).split("").map(Number)}
+function randNum(len){let s=String(rnd(1,9));for(let i=1;i<len;i++)s+=rnd(0,9);return Number(s)}
+function lenFor(i,total){ // dificultad creciente
+  const f=i/total;
+  if(f<0.4)return rnd(5,6);
+  if(f<0.7)return 7;
+  return rnd(8,9);
+}
+/* distractores: números parecidos */
+function similar(n,count){
+  const set=new Set([n]);let tries=0;
+  while(set.size<count+1&&tries<200){
+    tries++;
+    const d=digitsOf(n);const t=rnd(0,3);
+    if(t===0){const i=rnd(0,d.length-2);[d[i],d[i+1]]=[d[i+1],d[i]]}
+    else if(t===1){const i=rnd(1,d.length-1);d[i]=(d[i]+rnd(1,9))%10}
+    else if(t===2){const i=rnd(1,d.length-1);if(d[i]===0)d[i]=rnd(1,9);else d[i]=0}
+    else{ // quitar o añadir un cero
+      if(Math.random()<.5&&d.length<9)d.splice(rnd(1,d.length-1),0,0);
+      else if(d.length>5){const z=d.findIndex((x,i)=>i>0&&x===0);if(z>0)d.splice(z,1);else d[d.length-1]=(d[d.length-1]+1)%10}
+    }
+    if(d[0]===0)continue;
+    const m=Number(d.join(""));
+    if(m>=10000&&m<=999999999)set.add(m);
+  }
+  set.delete(n);
+  return Array.from(set).slice(0,count);
+}
+
+const CAU=['zero','u','dos','tres','quatre','cinc','sis','set','huit','nou','deu','onze','dotze','tretze','catorze','quinze','setze','dèsset','díhuit','dènou'];
+const CAD=['','','vint','trenta','quaranta','cinquanta','seixanta','setanta','huitanta','noranta'];
+const CAC=['','cent','dos-cents','tres-cents','quatre-cents','cinc-cents','sis-cents','set-cents','huit-cents','nou-cents'];
+function belowCa(n,adj){let c=Math.floor(n/100),r=n%100;const w=r===0?'':r<20?r===1&&adj?'un':CAU[r]:CAD[Math.floor(r/10)]+(r%10?(r<30?'-i-':'-')+(r%10===1&&adj?'un':CAU[r%10]):'');return [CAC[c],w].filter(Boolean).join(' ');}
+function wordsCa(n){const a=Math.floor(n/1e6),b=Math.floor(n%1e6/1000),c=n%1000;return [a===1?'un milió':a?belowCa(a,true)+' milions':'',b===1?'mil':b?belowCa(b,true)+' mil':'',belowCa(c,false)].filter(Boolean).join(' ')||'zero';}
+const W=n=>LANG==='ca'?wordsCa(n):wordsEs(n);
+function exercise(m,i){const n=randNum(5+i%5), nums=[n,...similar(n,3)];const Q=(prompt,ans,opts,feedback)=>({prompt,ans,opts:[...new Set(opts)],feedback});
+if(m===0)return Q(T(`Lee ${fmt(n)}. ¿Cómo se escribe con letras?`,`Llig ${fmt(n)}. Com s’escriu amb lletres?`),W(n),nums.map(W),`${fmt(n)} = ${W(n)}.`);
+if(m===1)return Q(T(`¿Cómo se escribe con cifras «${W(n)}»?`,`Com s’escriu amb xifres «${W(n)}»?`),fmt(n),nums.map(fmt),`${W(n)} = ${fmt(n)}.`);
+const ds=digitsOf(n),len=ds.length,place=rnd(0,len-1),k=len-1-place,d=ds[place],v=d*10**k; if(m===2){if(!d)return exercise(m,i);const values=[v,...[0,1,2,3,4,5,6,7,8].filter(x=>x!==k).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k)).slice(0,3).map(x=>d*10**x)];return Q(T(`En ${fmt(n)}, ¿cuánto vale la cifra situada en la posición ${k+1} contando desde la derecha?`,`En ${fmt(n)}, quant val la xifra situada en la posició ${k+1} comptant des de la dreta?`),fmt(v),values.map(fmt),`${d} × ${fmt(10**k)} = ${fmt(v)}.`);}
+function exp(v){return digitsOf(v).map((x,j,a)=>x*10**(a.length-1-j)).filter(Boolean).map(fmt).join(' + ');}
+if(m===3)return i%2===0?Q(T(`¿Qué número representa ${exp(n)}?`,`Quin nombre representa ${exp(n)}?`),fmt(n),nums.map(fmt),`${exp(n)} = ${fmt(n)}.`):Q(T(`¿Cuál es la descomposición de ${fmt(n)}?`,`Quina és la descomposició de ${fmt(n)}?`),exp(n),nums.map(exp),`${fmt(n)} = ${exp(n)}.`);
+if(i%2===0){const x=i%6===0?n:nums[1], ans=n===x?'=':n>x?'>':'<';return Q(T(`¿Qué signo va entre ${fmt(n)} y ${fmt(x)}?`,`Quin signe va entre ${fmt(n)} i ${fmt(x)}?`),ans,['<','=','>'],`${fmt(n)} ${ans} ${fmt(x)}.`);}
+const g=mix(nums),asc=i%4===1,ans=[...g].sort((a,b)=>asc?a-b:b-a),f=a=>a.map(fmt).join(' · ');return Q(T(asc?`Ordena de menor a mayor: ${f(g)}.`:`Ordena de mayor a menor: ${f(g)}.`,asc?`Ordena de menor a major: ${f(g)}.`:`Ordena de major a menor: ${f(g)}.`),f(ans),[f(ans),f([...ans].reverse()),f([ans[0],ans[2],ans[1],ans[3]]),f([ans[1],ans[0],ans[2],ans[3]])],ans.map(fmt).join(asc?' < ':' > ')+'.');}
+function bank(m){const a=new Map();for(let i=0;i<200;i++){const q=exercise(m,i);a.set(q.prompt,q);}return [...a.values()];}
+const doc=root.ownerDocument;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tr=(es,ca)=>LANG==='ca'?ca:es;
+const shuffle=a=>{const b=[...a];for(let n=b.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[b[n],b[j]]=[b[j],b[n]];}return b;};
+const modes=settings.modes;
+const header=`<header class="book-head book-${settings.theme}"><p>${esc(settings.badge)}</p><h1>${esc(settings.title)}</h1><p>${esc(settings.intro)}</p></header>`;
+const credit=`<footer class="book-credit">${tr('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')} | <a href="mailto:c.yustevalero@edu.gva.es">c.yustevalero@edu.gva.es</a></footer>`;
+let mode=0,index=0,round=[],score=0,started=0,answered=false,lastRound=[];
+const focused=()=>{const x=root.querySelector('[data-focus]');if(x){x.focus({preventScroll:true});x.scrollIntoView({block:'nearest'});}};
+const fill=(s,focus=true)=>{root.innerHTML=header+s+credit;if(focus)focused();};
+const btn=(action,text,extra='')=>`<button type="button" data-act="${action}" ${extra}>${esc(text)}</button>`;
+function menu(f=true){fill(`<section class="book-card"><h2 tabindex="-1" data-focus>${tr('Elige una actividad','Tria una activitat')}</h2><p>${tr('Cada actividad tiene 10 preguntas diferentes.','Cada activitat té 10 preguntes diferents.')}</p><div class="book-modes">${modes.map(([name],i)=>btn('mode',name,`data-mode="${i}" class="book-mode book-tone-${i}"`)).join('')}</div></section>`,f);}
+function lesson(){const [name,how,example]=modes[mode];fill(`<section class="book-card"><p class="book-kicker">${tr('Antes de jugar','Abans de jugar')}</p><h2 tabindex="-1" data-focus>${esc(name)}</h2><p>${esc(how)}</p><p class="book-example"><strong>${tr('Ejemplo:','Exemple:')}</strong> ${esc(example)}</p><div class="book-actions">${btn('start',tr('Empezar','Comença'),'class="book-primary"')}${btn('menu',tr('Volver a actividades','Torna a les activitats'))}</div></section>`);}
+function start(){const pool=bank(mode).filter(q=>!lastRound.includes(q.prompt));const fresh=pool.length>=10?pool:bank(mode);round=shuffle(fresh).slice(0,10);lastRound=round.map(q=>q.prompt);index=0;score=0;started=Date.now();ask();}
+function elapsed(){const secs=Math.max(0,Math.floor((Date.now()-started)/1000));return `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;}
+function ask(){answered=false;const q=round[index];const label=tr('Pregunta','Pregunta');fill(`<section class="book-card"><div class="book-meta"><strong>${esc(modes[mode][0])}</strong><span>${label} ${index+1}/10</span><span class="book-score">${score}/100 ${tr('puntos','punts')}</span><span title="${tr('Tiempo','Temps')}">${elapsed()}</span></div><progress max="10" value="${index}" aria-label="${tr('Preguntas respondidas','Preguntes contestades')}"></progress><h2 class="book-prompt" tabindex="-1" data-focus>${esc(q.prompt)}</h2><div class="book-options" role="group" aria-label="${tr('Elige una respuesta','Tria una resposta')}">${shuffle(q.opts).map(o=>btn('answer',o,'class="book-option"')).join('')}</div><p class="book-feedback" role="status" aria-live="polite"></p><div class="book-actions">${btn('next',index===9?tr('Ver resultado','Mostra el resultat'):tr('Siguiente','Següent'),'class="book-primary" hidden')}${btn('quit',tr('Salir de la ronda','Ix de la ronda'))}</div><div class="book-confirm" hidden></div></section>`);}
+function select(b){if(answered)return;answered=true;const q=round[index],ok=b.textContent===q.ans;if(ok)score+=10;root.querySelector('.book-score').textContent=`${score}/100 ${tr('puntos','punts')}`;root.querySelectorAll('.book-option').forEach(e=>{e.disabled=true;if(e.textContent===q.ans)e.dataset.state='right';else if(e===b)e.dataset.state='wrong';});const f=root.querySelector('.book-feedback');f.dataset.state=ok?'right':'wrong';f.textContent=`${ok?tr('¡Bien hecho!','Molt bé!'):tr('Respuesta correcta:','Resposta correcta:')+' '+q.ans+'.'} ${q.feedback}`;root.querySelector('progress').value=index+1;const btn=root.querySelector('[data-act="next"]');btn.hidden=false;btn.focus();}
+function results(){const medal=score>=90?tr('Oro','Or'):score>=70?tr('Plata','Plata'):score>=50?tr('Bronce','Bronze'):tr('Sigue practicando','Continua practicant');fill(`<section class="book-card book-result"><h2 tabindex="-1" data-focus>${tr('Ronda terminada','Ronda acabada')}</h2><p class="book-medal">${score>=50?tr('Medalla: ','Medalla: '):''}${medal}</p><p><strong>${score}/100 ${tr('puntos','punts')}</strong> · ${score/10}/10 ${tr('aciertos','encerts')} · ${tr('Tiempo','Temps')}: ${elapsed()}</p><div class="book-actions">${btn('start',tr('Jugar otra vez','Torna a jugar'),'class="book-primary"')}${btn('menu',tr('Cambiar de actividad','Canvia d’activitat'))}</div></section>`);}
+function confirmQuit(){const box=root.querySelector('.book-confirm');box.hidden=false;box.innerHTML=`<p>${tr('Si sales ahora, se acaba esta ronda.','Si ixes ara, s’acaba esta ronda.')}</p><div class="book-actions">${btn('cancel',tr('Seguir jugando','Continua jugant'))}${btn('menu',tr('Salir','Ix'))}</div>`;box.querySelector('button').focus();}
+root.onclick=e=>{const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;const a=b.dataset.act;if(a==='mode'){mode=Number(b.dataset.mode);lesson();}if(a==='start')start();if(a==='answer')select(b);if(a==='next'&&answered){if(++index===round.length)results();else ask();}if(a==='menu')menu();if(a==='quit')confirmQuit();if(a==='cancel'){root.querySelector('.book-confirm').hidden=true;root.querySelector('[data-act="quit"]').focus();}};
+let clock=doc.defaultView.setInterval(()=>{if(!root.isConnected){doc.defaultView.clearInterval(clock);return;}const t=root.querySelector('.book-meta span[title]');if(t)t.textContent=elapsed();},1000);
+menu(false);
+
+}
+
+const va=new URLSearchParams(location.search).get('idioma')==='va';document.documentElement.lang=va?'ca-valencia':'es';document.title=va?"Nombres grans: de 5 a 9 xifres":"N\u00fameros grandes: de 5 a 9 cifras";const el=document.getElementById('game');el.innerHTML=va?html_ca:html_es;(va?start_ca:start_es)(el);
+</script></body></html>
