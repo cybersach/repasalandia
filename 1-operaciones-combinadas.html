@@ -42,7 +42,7 @@ button.sec{background:#e3e8f5;color:#1d2b4f;border:0;border-radius:14px;padding:
 .wrap{max-width:880px}.menu,.opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .inputRow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.inputRow label{display:grid;gap:6px;font-weight:bold;flex:1 1 150px}.inputRow input{width:100%;max-width:17rem;border:2px solid #8195bf;border-radius:10px;padding:10px 12px;font:inherit;color:inherit;min-height:44px}
 .inputRow .main{margin-top:0}.inputRow input[aria-invalid=true]{border-color:#b91c1c}.err{color:#a51d1d;margin:.5rem 0}.fb p{margin:.35em 0}.problems{font-weight:normal;letter-spacing:0;line-height:1.45;word-break:normal}.act:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #33478b;outline-offset:3px}.act:focus-visible{outline-offset:4px}.hint{margin:.85rem 0;line-height:1.4}.hint summary{cursor:pointer;font-weight:bold}
-</style>
+.lesson-panel{line-height:1.55}.lesson-panel h2{margin:.15em 0 .65em}.lesson-panel h2:focus{outline:none}.lesson-panel h3{margin:.55em 0 .3em;font-size:1.06rem}.lesson-panel p{margin:.25em 0 .8em}.lesson-worked{border-left:5px solid #087d68;background:#e6f6f0;border-radius:9px;padding:10px 14px;margin:12px 0;color:#183b3b}.lesson-worked p{margin:.4em 0 0}.lesson-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -140,7 +140,17 @@ function home(){
   app.innerHTML=h;
   app.querySelectorAll(".act").forEach(b=>b.onclick=()=>start(Number(b.dataset.id)));
 }
+const LESSONS=[["Antes de calcular, marca la parte que toca. ¿Ves paréntesis? Trabaja primero dentro. Cuando no queden, busca los signos × y : y resuelve esas cuentas. Deja los signos + y − para el final.", "En 6 + 3 × (9 − 7), marca 9 − 7: da 2. Ahora queda 6 + 3 × 2. Haz 3 × 2 = 6 y, por último, 6 + 6 = 12."], ["Resuelve solo la operación que toca y copia todo lo demás sin cambiarlo. Todavía no busques el resultado final.", "En 15 − 12 : 3 + 2, empieza por 12 : 3. Después de un solo paso queda 15 − 4 + 2."], ["Si las operaciones tienen la misma prioridad, empieza por la izquierda. Multiplicar y dividir tienen la misma prioridad, igual que sumar y restar.", "En 24 : 4 × 3, primero 24 : 4 = 6 y luego 6 × 3 = 18."], ["Resuelve lo que hay dentro del paréntesis y sustituye el paréntesis por el resultado. Después calcula lo que queda.", "En 5 × (8 − 3) + 2, primero 8 − 3 = 5. Después 5 × 5 + 2 = 25 + 2 = 27."], ["Compara el primer paso que te muestran con el orden correcto. Vuelve a calcular desde la expresión original.", "Si alguien empieza 20 − 3 × 4 con 20 − 3, ha empezado por la resta. Primero va 3 × 4 = 12; el resultado es 20 − 12 = 8."]];
 function start(id){
+ const act=ACTS.find(a=>a.id===id), [how,example]=LESSONS[id-1];
+ clearInterval(timerH);st=null;
+ app.innerHTML=header()+'<div class="card lesson-panel"><h2 tabindex="-1">'+act.name+'</h2><h3>Antes de practicar</h3><p>'+how+'</p><div class="lesson-worked"><strong>Ejemplo resuelto</strong><p>'+example+'</p></div><div class="lesson-actions"><button class="main" id="begin-round">Empezar el reto</button> <button class="sec" id="return-menu">Volver al menú</button></div></div>'+footer();
+ document.getElementById('begin-round').onclick=()=>startRound(id);
+ document.getElementById('return-menu').onclick=home;
+ window.scrollTo(0,0);app.querySelector('.lesson-panel h2').focus({preventScroll:true});
+}
+
+function startRound(id){
   const act=ACTS.find(a=>a.id===id);
   st={act:act,i:0,correct:0,points:0,t0:Date.now(),qt:Date.now(),streak:0,q:null,done:false,seen:new Set()};
   next();
