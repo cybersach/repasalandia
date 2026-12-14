@@ -49,7 +49,7 @@
   <div class="actions"><button class="primary" type="button" id="retry" data-i18n="retry">Otra ronda</button><button class="secondary" type="button" id="return" data-i18n="chooseOther">Elegir otro subnivel</button></div>
 </section>
 </main>
-<footer class="footer"><b data-i18n="credit">Juego creado por Cristian y Maria con ayuda de la IA</b><span class="footline" data-i18n="emails">c.yustevalero@edu.gva.es y mr.estruchsempere@edu.gva.es</span><br><span class="footline" data-i18n="fontCredit">Tipografía escolar Andika, de SIL International (SIL Open Font License)</span></footer>
+<footer class="footer"><span class="repa-game-credit" style="overflow-wrap:anywhere;text-transform:none;line-height:1.55"><strong>Repasalandia</strong><br><span id="repa-author">Creado por Cristian y Maria</span> · <a href="mailto:c.yustevalero@edu.gva.es" style="color:inherit;text-decoration:underline">c.yustevalero@edu.gva.es</a><span id="repa-conjunction"> y </span><a href="mailto:mr.estruchsempere@edu.gva.es" style="color:inherit;text-decoration:underline">mr.estruchsempere@edu.gva.es</a><br><small id="repa-ai">Con ayuda de la IA</small><br><span id="repa-report-es">¿Has encontrado un error? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGcfKS-8CvFoUIbZtor-l2Pl9MSr7b0TuOJNG9Vsk4ovqXQQ/viewform?usp=pp_url&amp;entry.1482585863=C%C3%A1lculo+mental" style="color:inherit;text-decoration:underline">Avísanos con este formulario.</a></span><span id="repa-report-ca" hidden>Has trobat una errada? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGcfKS-8CvFoUIbZtor-l2Pl9MSr7b0TuOJNG9Vsk4ovqXQQ/viewform?usp=pp_url&amp;entry.1482585863=C%C3%A0lcul+mental" style="color:inherit;text-decoration:underline">Avisa’ns amb este formulari.</a></span></span><br><span class="footline" data-i18n="fontCredit">Tipografía escolar Andika, de SIL International (SIL Open Font License)</span></footer>
 </div>
 <script>
 'use strict';
@@ -172,7 +172,7 @@ function instructions(a){
 function medal(count){if(count>=9)return {rank:3,icon:'1'};if(count>=7)return {rank:2,icon:'2'};if(count>=5)return {rank:1,icon:'3'};return {rank:0,icon:'★'};}
 function element(tag,text,cls){const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;}
 function show(screen){for(const id of ['langpick','welcome','menu','game','finish'])$(id).hidden=id!==screen;state.screen=screen;scrollTo(0,0);$(screen).focus({preventScroll:true});}
-function applyLang(lang){state.lang=lang;T=I18N[lang];document.documentElement.lang=T.lang;document.title=T.docTitle;
+function applyLang(lang){state.lang=lang;T=I18N[lang];const vc=lang!=="es";document.getElementById("repa-author").textContent=vc?"Creat per Cristian i Maria":"Creado por Cristian y Maria";document.getElementById("repa-conjunction").textContent=vc?" i ":" y ";document.getElementById("repa-ai").textContent=vc?"Amb ajuda de la IA":"Con ayuda de la IA";document.getElementById("repa-report-ca").hidden=!vc;document.getElementById("repa-report-es").hidden=vc;document.documentElement.lang=T.lang;document.title=T.docTitle;
  document.querySelectorAll('[data-i18n]').forEach(el=>{const v=T[el.dataset.i18n];if(typeof v==='string')el.textContent=v;});
  document.querySelectorAll('[data-i18n-ph]').forEach(el=>{const v=T[el.dataset.i18nPh];if(typeof v==='string')el.placeholder=v;});
  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=T[el.dataset.i18nAria];if(typeof v==='string')el.setAttribute('aria-label',v);});
