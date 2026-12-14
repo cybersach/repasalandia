@@ -177,6 +177,7 @@ function fin(){
   save(st);
   const fr=m===3?"¡Increíble, "+nombre+"! Eres un crack de los diptongos. 🏆":m===2?"¡Muy bien, "+nombre+"! Casi llegas al oro, ¡repite y lo consigues! 💪":m===1?"¡Buen trabajo, "+nombre+"! Con un poco más de práctica conseguirás más medallas. 🌟":"¡Ánimo, "+nombre+"! Lee las reglas y vuelve a intentarlo, mejorarás seguro. 🌱";
   app.innerHTML='<div class="card center"><h2>Resultado: '+esc(G.a.nom)+'</h2><div class="enun">Has terminado la actividad. Mira tu puntuación y tu medalla. Puedes repetirla: ¡saldrán ejercicios distintos!</div><div class="medal" style="font-size:4rem">'+(MED[m]||"💪")+'</div><div class="score-big">'+G.pts+' puntos</div><p>Aciertos: <b>'+G.ok+' de 10</b>'+(bonus?" (incluye +20 de bonus por pleno)":"")+' · Tiempo: <b>'+mmss(G.sec)+'</b></p><p><b>'+esc(fr)+'</b></p><button class="btn" id="rep">Repetir actividad</button><button class="btn sec" id="mn">Volver al menú</button></div>';
+app.insertAdjacentHTML("beforeend","<p style=\"margin:.6rem 0\"><a class=\"repsiguiente\" style=\"display:inline-block;margin:.8rem 0;padding:.65rem .85rem;border:2px solid #17486e;border-radius:10px;color:#17486e;background:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere\" href=\"2-hiatos-y-diptongos.html\">Siguiente actividad: Hiatos y diptongos</a></p>");
   document.getElementById("rep").onclick=()=>play(G.i);
   document.getElementById("mn").onclick=menu;
 }
