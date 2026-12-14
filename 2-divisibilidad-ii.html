@@ -42,7 +42,7 @@ button.sec{background:#e3e8f5;color:#1d2b4f;border:0;border-radius:14px;padding:
 .wrap{max-width:880px}.menu,.opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .inputRow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.inputRow label{display:grid;gap:6px;font-weight:bold;flex:1 1 150px}.inputRow input{width:100%;max-width:17rem;border:2px solid #8195bf;border-radius:10px;padding:10px 12px;font:inherit;color:inherit;min-height:44px}
 .inputRow .main{margin-top:0}.inputRow input[aria-invalid=true]{border-color:#b91c1c}.err{color:#a51d1d;margin:.5rem 0}.fb p{margin:.35em 0}.problems{font-weight:normal;letter-spacing:0;line-height:1.45;word-break:normal}.act:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #33478b;outline-offset:3px}.act:focus-visible{outline-offset:4px}.hint{margin:.85rem 0;line-height:1.4}.hint summary{cursor:pointer;font-weight:bold}
-</style>
+.lesson-panel{line-height:1.55}.lesson-panel h2{margin:.15em 0 .65em}.lesson-panel h2:focus{outline:none}.lesson-panel h3{margin:.55em 0 .3em;font-size:1.06rem}.lesson-panel p{margin:.25em 0 .8em}.lesson-worked{border-left:5px solid #087d68;background:#e6f6f0;border-radius:9px;padding:10px 14px;margin:12px 0;color:#183b3b}.lesson-worked p{margin:.4em 0 0}.lesson-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -130,7 +130,17 @@ function home(){
   app.innerHTML=h;
   app.querySelectorAll(".act").forEach(b=>b.onclick=()=>start(Number(b.dataset.id)));
 }
+const LESSONS=[["Un número es divisible por 2 si acaba en una cifra par (0, 2, 4, 6 u 8). Es divisible por 5 si acaba en 0 o 5. Es divisible por 10 si acaba en 0. Para el 3 o el 9, suma las cifras y comprueba si la suma es múltiplo de ese número.", "342 termina en 2, así que es divisible por 2. Sus cifras suman 3 + 4 + 2 = 9, así que también es divisible por 3 y por 9."], ["Comprueba los dos criterios por separado. Elige el número que cumple los dos, no uno que cumpla solo uno.", "45 termina en 5 y sus cifras suman 4 + 5 = 9. Por eso es divisible por 5 y también por 3."], ["Busca los divisores del número. Si tiene exactamente dos, es primo; si tiene más de dos, es compuesto. El 1 solo tiene un divisor y no es de ninguno de los dos tipos.", "7 solo se divide exactamente entre 1 y 7: es primo. 12 también se divide exactamente entre 2, 3, 4 y 6: es compuesto."], ["Haz una lista de los múltiplos positivos de cada número. El menor que aparece en las dos listas es el mínimo común múltiplo (MCM).", "Múltiplos de 4: 4, 8, 12… Múltiplos de 6: 6, 12… El primero en común es 12, así que el MCM es 12."], ["Anota los divisores de cada número. De los que aparecen en las dos listas, elige el mayor. En un reparto, te dice el máximo de grupos iguales que puedes formar sin que sobre nada.", "Los divisores comunes de 8 y 12 son 1, 2 y 4. El MCD es 4. Con 8 lápices y 12 gomas puedes hacer 4 grupos de 2 lápices y 3 gomas."]];
 function start(id){
+ const act=ACTS.find(a=>a.id===id), [how,example]=LESSONS[id-1];
+ clearInterval(timerH);st=null;
+ app.innerHTML=header()+'<div class="card lesson-panel"><h2 tabindex="-1">'+act.name+'</h2><h3>Antes de practicar</h3><p>'+how+'</p><div class="lesson-worked"><strong>Ejemplo resuelto</strong><p>'+example+'</p></div><div class="lesson-actions"><button class="main" id="begin-round">Empezar el reto</button> <button class="sec" id="return-menu">Volver al menú</button></div></div>'+footer();
+ document.getElementById('begin-round').onclick=()=>startRound(id);
+ document.getElementById('return-menu').onclick=home;
+ window.scrollTo(0,0);app.querySelector('.lesson-panel h2').focus({preventScroll:true});
+}
+
+function startRound(id){
   const act=ACTS.find(a=>a.id===id);
   st={act:act,i:0,correct:0,points:0,t0:Date.now(),qt:Date.now(),streak:0,q:null,done:false,seen:new Set()};
   next();
