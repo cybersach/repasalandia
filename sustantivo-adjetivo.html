@@ -232,6 +232,7 @@ function end(){
  var b=best[S.a.id];if(!b||S.sc>b.s||(S.sc==b.s&&S.t<b.t))best[S.a.id]={s:S.sc,m:m,t:S.t};
  
  app.innerHTML='<div class="card center"><div class="medal">'+m+'</div><h2>'+mm+'</h2><p style="font-size:1.2rem">'+esc(t)+'</p><p><b>'+o+' de 10</b> aciertos · ⭐ '+S.sc+' puntos · ⏱ '+fmt(S.t)+'</p><div class="row"><button class="big" id="again">Jugar otra vez 🔄</button><button class="sec" id="mn">Menú</button></div></div>';
+app.insertAdjacentHTML("beforeend","<p style=\"margin:.6rem 0\"><a class=\"repsiguiente\" style=\"display:inline-block;margin:.8rem 0;padding:.65rem .85rem;border:2px solid #17486e;border-radius:10px;color:#17486e;background:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere\" href=\"1-sintagma-nominal.html\">Siguiente actividad: Dentro del sintagma nominal</a></p>");
  var id=S.a.id;
  document.getElementById("again").onclick=function(){start(id)};
  document.getElementById("mn").onclick=menu}
