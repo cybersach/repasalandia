@@ -345,7 +345,7 @@
                     <h1 class="text-lg md:text-xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-pink-400 to-cyan-300">
                         El Laberint de les Paraules
                     </h1>
-                    <p class="text-xs text-slate-400 font-sans hidden sm:block">Gramàtica - 5é de Primària (Pàg. 71 i 73)</p>
+                    <p class="text-xs text-slate-400 font-sans hidden sm:block">Gramàtica de 5é de Primària</p>
                 </div>
             </div>
 
@@ -418,7 +418,7 @@
                     <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center">4</span>
                     <div>
                         <div class="font-bold text-white">Nivell 4: Detectiu de Derivades</div>
-                        <div class="text-xs text-slate-400">Troba les paraules al text del llibre</div>
+                        <div class="text-xs text-slate-400">Troba paraules d’una mateixa família</div>
                     </div>
                 </div>
             </div>
@@ -467,7 +467,7 @@
                 <i class="fa-solid fa-hourglass-end"></i>
             </div>
             <h2 class="text-3xl font-black text-white mb-2">S'ha acabat el temps!</h2>
-            <p class="text-slate-300 font-sans mb-6">Ànim! Repassa les paraules del llibre i torna-ho a intentar.</p>
+            <p class="text-slate-300 font-sans mb-6">Ànim! Practica les paraules del joc i torna-ho a intentar.</p>
             <button onclick="startGame()" class="px-8 py-3.5 bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold text-lg rounded-2xl shadow-lg hover:scale-105 transition-all">
                 <i class="fa-solid fa-rotate-right mr-2"></i> Torna a intentar-ho
             </button>
@@ -479,7 +479,7 @@
                 <i class="fa-solid fa-trophy"></i>
             </div>
             <h2 class="text-3xl md:text-4xl font-black text-white mb-2">¡Enhorabona, Campió/na!</h2>
-            <p class="text-yellow-300 text-lg font-medium mb-6">Has completat tots els exercicis del llibre perfectament!</p>
+            <p class="text-yellow-300 text-lg font-medium mb-6">Has completat tots els reptes de paraules!</p>
 
             <div class="bg-slate-700/60 p-6 rounded-2xl border border-slate-600 mb-8 max-w-md mx-auto space-y-3 font-sans">
                 <div class="flex justify-between items-center text-slate-300">
@@ -516,135 +516,7 @@
         let timer = null;
         let timeLeft = 0;
 
-        // BANCO DE DATOS BASADO ESTRICTAMENTE EN LAS PÁGINAS 71 Y 73 DEL LIBRO
-        const gameData = {
-            // NIVELL 1: SINÒNIMS (Pàg 71 - Exercici 1 i text)
-            level1: [
-                {
-                    sentence: "a) Maria estava ben <strong class='text-yellow-400 underline'>contenta</strong>.",
-                    options: ["participar", "feliç", "atleta", "població"],
-                    correct: "feliç",
-                    hint: "Sinònim de 'contenta'"
-                },
-                {
-                    sentence: "b) Andreu és un <strong class='text-yellow-400 underline'>esportista</strong> complet.",
-                    options: ["atleta", "participar", "població", "feliç"],
-                    correct: "atleta",
-                    hint: "Sinònim de 'esportista'"
-                },
-                {
-                    sentence: "c) Diumenge vaig <strong class='text-yellow-400 underline'>jugar</strong> en un campionat d'escacs.",
-                    options: ["població", "atleta", "participar", "feliç"],
-                    correct: "participar",
-                    hint: "Sinònim de 'jugar'"
-                },
-                {
-                    sentence: "d) Aquell home és l'alcalde de la <strong class='text-yellow-400 underline'>ciutat</strong>.",
-                    options: ["població", "participar", "feliç", "atleta"],
-                    correct: "població",
-                    hint: "Sinònim de 'ciutat'"
-                }
-            ],
-
-            // NIVELL 2: ANTÒNIMS (Pàg 71 - Exercicis 2 i 3)
-            level2: [
-                // Completar la taula (Ex 2)
-                { type: 'pair', word: "abans", options: ["després", "ahir", "sempre", "ara"], correct: "després" },
-                { type: 'pair', word: "alt", options: ["llarg", "baix", "gran", "ample"], correct: "baix" },
-                { type: 'pair', word: "trist", options: ["alegre", "seriós", "calmat", "enfadat"], correct: "alegre" },
-                { type: 'pair', word: "tranquil", options: ["nerviós", "quiet", "pacífic", "lent"], correct: "nerviós" },
-                { type: 'pair', word: "plena", options: ["buida", "neta", "fosca", "oberta"], correct: "buida" },
-                // Canviar destacades (Ex 3)
-                {
-                    type: 'sentence',
-                    prompt: "Canvia la paraula per la seua antònima:",
-                    sentence: "Antoni va <strong class='text-cyan-400'>fer</strong> un castell...",
-                    options: ["desfer", "construir", "pintar", "trencar"],
-                    correct: "desfer"
-                },
-                {
-                    type: 'sentence',
-                    prompt: "Canvia la paraula per la seua antònima:",
-                    sentence: "va fer un castell <strong class='text-cyan-400'>gran</strong>...",
-                    options: ["petit", "enorme", "bonic", "alt"],
-                    correct: "petit"
-                },
-                {
-                    type: 'sentence',
-                    prompt: "Canvia la paraula per la seua antònima:",
-                    sentence: "després va <strong class='text-cyan-400'>obrir</strong> el para-sol.",
-                    options: ["tancar", "guardar", "netejar", "comprar"],
-                    correct: "tancar"
-                }
-            ],
-
-            // NIVELL 3: LEXEMA I MORFEMA (Pàg 73 - Exercicis 1 i 2)
-            level3: [
-                // Identificar el lexema correcte segons el llibre (Ex 2)
-                { word: "dependenta", lexemaCorrect: "depend-", options: ["depend-", "depen-", "dependent-"] },
-                { word: "simpàtica", lexemaCorrect: "simpàt-", options: ["simpàt-", "simpa-", "simpàtic-"] },
-                { word: "encantadora", lexemaCorrect: "encant-", options: ["encant-", "encanta-", "encantar-"] },
-                { word: "pastissets", lexemaCorrect: "pastiss-", options: ["pastiss-", "pasti-", "pastisset-"] },
-                { word: "llibret", lexemaCorrect: "llibr-", options: ["llibr-", "llibre-", "llib-"] },
-                { word: "dotzena", lexemaCorrect: "dotz-", options: ["dotz-", "dotze-", "do-"] },
-                { word: "casolans", lexemaCorrect: "cas-", options: ["cas-", "caso-", "casol-"] }
-            ],
-
-            // NIVELL 4: DETECTIU DE DERIVADES (Pàg 73 - Exercici 3 i 4)
-            level4: [
-                // Exercici 3: Identificar paraules derivades del text del llibre
-                {
-                    sentence: "El veterinari va mirar el <strong class='text-emerald-400'>gosset</strong> atentament.",
-                    options: ["veterinari", "gosset", "atentament", "mirar"],
-                    correct: "gosset",
-                    explanation: "derivada de gos (gos + -et)"
-                },
-                {
-                    sentence: "Agafà un ferret pla damunt la <strong class='text-emerald-400'>taulota</strong>.",
-                    options: ["ferret", "taulota", "damunt", "agafà"],
-                    correct: "taulota",
-                    explanation: "derivada de taula (taul- + -ota)"
-                },
-                {
-                    sentence: "Veus aquests <strong class='text-emerald-400'>numerets</strong>?",
-                    options: ["veus", "aquests", "numerets", "importants"],
-                    correct: "numerets",
-                    explanation: "derivada de número (numer- + -ets)"
-                },
-                {
-                    sentence: "Identificar l'<strong class='text-emerald-400'>animalet</strong>.",
-                    options: ["identificar", "animalet", "diria", "matrícula"],
-                    correct: "animalet",
-                    explanation: "derivada d'animal (animal + -et)"
-                },
-                {
-                    sentence: "Abans d'arribar al <strong class='text-emerald-400'>carreró</strong> dels Fusters...",
-                    options: ["arribar", "carreró", "Fusters", "perdre"],
-                    correct: "carreró",
-                    explanation: "derivada de carrer (carrer + -ó)"
-                },
-                // Exercici 4: Formar derivades (Lexema + Morfema)
-                {
-                    sentence: "Forma una paraula derivada d' <strong>ART</strong> + <strong>-ISTA</strong>:",
-                    options: ["artista", "artístic", "arteria", "artesà"],
-                    correct: "artista"
-                },
-                {
-                    sentence: "Forma una paraula derivada de <strong>FORN</strong> + <strong>-ER</strong>:",
-                    options: ["forner", "fornet", "fornades", "fornàs"],
-                    correct: "forner"
-                }
-            ],
-
-            // NIVELL 5: EL GRAN REPTE FINAL (MEZCLA RÁPIDA DE TODO EL LIBRO)
-            level5: [
-                { prompt: "Quin és el sinònim de 'AMABLE' (Pàg 71)?", options: ["cordial", "antipàtic", "ràpid", "trist"], correct: "cordial" },
-                { prompt: "Quin és l'antònim de 'NOU' (Pàg 71)?", options: ["vell", "jove", "bonic", "net"], correct: "vell" },
-                { prompt: "Quin és el lexema de 'CAMINANTS' (Pàg 73)?", options: ["camin-", "-ants", "camina-", "-ants"], correct: "camin-" },
-                { prompt: "Quina d'aquestes paraules és DERIVADA (Pàg 73)?", options: ["pastissets", "pa", "sol", "mar"], correct: "pastissets" },
-                { prompt: "Quin és el lexema de 'LLIBRET' (Pàg 73)?", options: ["llibr-", "-et", "llibre-", "lli-"], correct: "llibr-" }
-            ]
-        };
+        const gameData = Object.fromEntries([[["La veu d’Àlex sonava \u003cstrong>serena\u003c/strong> a la ràdio.","agitada|llunyana|calmada|ronca","calmada","La veu no mostra nervis ni pressa."],["La mestra ens va demanar que férem una pausa \u003cstrong>breu\u003c/strong>.","curta|llarga|sorollosa|imprevista","curta","La pausa dura poc de temps."],["Carme va mirar el cartell amb molta \u003cstrong>atenció\u003c/strong>.","desordre|pressa|paciència|concentració","concentració","Carme fixa la mirada i no es distrau."],["Vam entrar per una porta \u003cstrong>enorme\u003c/strong>.","estreta|gegant|baixa|fosca","gegant","Busca un adjectiu que indique que la porta és molt gran."]],[["dins","prop|dalt|fora|davall","fora",true],["tou","prim|dur|antic|lleuger","dur",true],["encendre","apagar|pujar|penjar|empenyar","apagar",true],["visible","brillant|llunyà|present|invisible","invisible",true],["humida","seca|freda|llisa|tova","seca",true],["El camí que arriba al pont és \u003cstrong>ample\u003c/strong>.","net|recte|estret|llarg","estret",false],["La tècnica va \u003cstrong>avançar\u003c/strong> deu minuts el rellotge de la plaça.","retardar|parar|marcar|repetir","retardar",false],["Després de la pluja, el corredor estava \u003cstrong>banyat\u003c/strong>.","buit|transparent|suau|eixut","eixut",false]],[["floreta","flor-|flore-|-eta","flor-"],["campaments","campa-|-ments|camp-","camp-"],["paperera","pap-|paper-|-era","paper-"],["geladet","gel-|-adet|gela-","gel-"],["pedreta","pedr-|-eta|pedre-","pedr-"],["sabater","saba-|sabat-|-er","sabat-"],["fusteria","fust-|fus-|-eria","fust-"]],[["Núria va posar un clavell al \u003cstrong>gerret\u003c/strong> de la cuina. Quina paraula ve de «gerra»?","clavell|cuina|gerret|Núria","gerret"],["Un \u003cstrong>nuvolet\u003c/strong> tapava el sol a la vora del riu. Quina paraula ve de «núvol»?","vora|nuvolet|sol|riu","nuvolet"],["Al pati, Vicent va trobar una \u003cstrong>fullassa\u003c/strong> al costat del banc. Quina paraula ve de «fulla»?","pati|banc|costat|fullassa","fullassa"],["Laia va dibuixar un \u003cstrong>casot\u003c/strong> i tres arbres en una postal. Quina paraula ve de «casa»?","casot|postal|arbres|Laia","casot"],["La \u003cstrong>plugeta\u003c/strong> va durar poc i vam tornar al carrer. Quina paraula ve de «pluja»?","carrer|tornar|plugeta|poc","plugeta"],["Quina paraula significa «recipient on tirem papers» i es forma amb «paper» i el sufix «-era»?","paperera|paperet|paperassa|paperot","paperera"],["Si a «vent» li afegim el sufix diminutiu «-et», quina paraula formem?","ventós|ventall|ventada|ventet","ventet"]],[["Quina paraula pot substituir «velocitat» en «El ciclista va guanyar velocitat»?","lentitud|rapidesa|distància|alçària","rapidesa"],["Quina paraula expressa el contrari de «transparent»?","net|clar|opac|llis","opac"],["Quina arrel compartixen «fulla», «fulleta» i «fullassa»?","full-|-assa|fulle-|-eta","full-"],["Quina paraula deriva de «bandera»?","banyera|banc|bany|bandereta","bandereta"],["Quina parella té sentits oposats?","prop i lluny|clar i lluminós|mirar i observar|fort i resistent","prop i lluny"]]].map((r,i)=>["level"+(i+1),r.map(([x,o,y,z])=>{const options=o.split("|");return i===0?{sentence:x,options,correct:y,hint:z}:i===1?z?{type:"pair",word:x,options,correct:y}:{type:"sentence",sentence:x,options,correct:y,prompt:"Tria la paraula de sentit oposat."}:i===2?{word:x,options,lexemaCorrect:y}:i===3?{sentence:x,options,correct:y}:{prompt:x,options,correct:y};})]));
 
         // WEB AUDIO API SINTETIZADO (Efectos sonoros sin dependencias externas)
         const playSound = (type) => {
@@ -719,10 +591,10 @@
             startTimer();
 
             switch(currentLevel) {
-                case 1: // SINÒNIMS (Pàg 71)
+                case 1: // SINÒNIMS
                     const q1 = gameData.level1[currentQuestionIndex];
                     progress.style.width = `${((currentQuestionIndex) / gameData.level1.length) * 100}%`;
-                    prompt.textContent = "Troba el SINÒNIM segons el llibre!";
+                    prompt.textContent = "Tria una paraula que tinga un significat semblant.";
                     subprompt.textContent = "Substitueix la paraula marcada per una del quadre que siga sinònima.";
                     
                     contentArea.innerHTML = `
@@ -741,13 +613,13 @@
                     `;
                     break;
 
-                case 2: // ANTÒNIMS (Pàg 71)
+                case 2: // ANTÒNIMS
                     const q2 = gameData.level2[currentQuestionIndex];
                     progress.style.width = `${((currentQuestionIndex) / gameData.level2.length) * 100}%`;
                     prompt.textContent = "Troba l'ANTÒNIM (Sentit Oposat)!";
                     
                     if (q2.type === 'pair') {
-                        subprompt.textContent = "Completa la parella amb la paraula antònima del llibre:";
+                        subprompt.textContent = "Completa la parella amb una paraula de sentit oposat.";
                         contentArea.innerHTML = `
                             <div class="mb-6 text-center">
                                 <span class="text-slate-400 text-xs uppercase tracking-widest block mb-1">Paraula:</span>
@@ -782,11 +654,11 @@
                     }
                     break;
 
-                case 3: // LEXEMA I MORFEMA (Pàg 73)
+                case 3: // LEXEMA I MORFEMA
                     const q3 = gameData.level3[currentQuestionIndex];
                     progress.style.width = `${((currentQuestionIndex) / gameData.level3.length) * 100}%`;
                     prompt.textContent = "Quin és el LEXEMA o ARREL d'aquesta paraula?";
-                    subprompt.textContent = "Exercici 2 de la pàgina 73 del llibre:";
+                    subprompt.textContent = "Busca la part que dona el significat principal a la paraula.";
 
                     contentArea.innerHTML = `
                         <div class="mb-6 text-center">
@@ -805,7 +677,7 @@
                     `;
                     break;
 
-                case 4: // DETECTIU DE DERIVADES (Pàg 73)
+                case 4: // DETECTIU DE DERIVADES
                     const q4 = gameData.level4[currentQuestionIndex];
                     progress.style.width = `${((currentQuestionIndex) / gameData.level4.length) * 100}%`;
                     prompt.textContent = "Detectiu de Paraules Derivades!";
