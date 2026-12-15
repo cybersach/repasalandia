@@ -121,8 +121,8 @@ body[data-repa-school="playwrite-es"] .visual table{max-width:100%}
 body[data-repa-school="playwrite-es"] .visual svg text{font-family:'Playwrite ES',cursive}
 </style></head><body data-repa-school="playwrite-es" data-repa-look="g1-cast"><header class="wrap bar"><a class="brand" href="1-portada.html">Repasalandia</a><span class="grade" id="grade"></span></header><main class="wrap" id="app"></main><footer class="wrap foot" id="foot"></footer>
 <script>
-const a_es={grade:1,lang:'es',subject:'Castellano · Tema 1',title:'Vocales y palabras',blurb:'Reconoce vocales, separa palabras en sílabas y lee pistas cortas.'};
-const a_va={grade:1,lang:'va',subject:'Valencià · Tema 1',title:'Vocals i paraules del cos',blurb:'Troba vocals, separa síl·labes i aprén paraules del cos.'};
+const a_es={grade:1,lang:'es',subject:'Castellano',title:'Vocales y palabras',blurb:'Reconoce vocales, separa palabras en sílabas y lee pistas cortas.'};
+const a_va={grade:1,lang:'va',subject:'Valencià',title:'Vocals i paraules del cos',blurb:'Troba vocals, separa síl·labes i aprén paraules del cos.'};
 const chosen=a_es;
 const meta={...chosen,mark:'Aa',title:[chosen.title,chosen.title],blurb:[chosen.blurb,chosen.blurb]};
 const vok=['a','e','i','o','u'], same=x=>[x,x], tag=(type,q)=>Object.assign(q,{type}), fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -158,7 +158,7 @@ document.getElementById('foot').innerHTML=t('Repasalandia · Juego creado por Cr
 const btn=(act,text,style='secondary',val='')=>`<button type="button" class="${style}" data-action="${act}" data-value="${val}">${text}</button>`;
 const focusTitle=()=>{const h=app.querySelector('h1');h.focus({preventScroll:true});window.scrollTo(0,0);};
 const clock=()=>{const s=Math.floor((Date.now()-started)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;};
-function home(focus=true){screen='home';app.innerHTML=`<section class="hero">${cover}<div><p class="label">${meta.subject||t('Matemáticas · Tema 1','Matemàtiques · Tema 1')}</p><h1 tabindex="-1">${name()}</h1><p>${t(...meta.blurb)}</p></div></section><h2 class="intro">${ui.menu}</h2><ol class="menu">${acts.map((a,i)=>`<li><button type="button" class="tile" data-action="lesson" data-value="${i}"><span class="badge" aria-hidden="true">0${i+1}</span><strong>${t(...a.title)}</strong><small>${t(...a.teaser)}</small></button></li>`).join('')}</ol>`;if(focus)focusTitle();}
+function home(focus=true){screen='home';app.innerHTML=`<section class="hero">${cover}<div><p class="label">${meta.subject||t('Matemáticas','Matemàtiques')}</p><h1 tabindex="-1">${name()}</h1><p>${t(...meta.blurb)}</p></div></section><h2 class="intro">${ui.menu}</h2><ol class="menu">${acts.map((a,i)=>`<li><button type="button" class="tile" data-action="lesson" data-value="${i}"><span class="badge" aria-hidden="true">0${i+1}</span><strong>${t(...a.title)}</strong><small>${t(...a.teaser)}</small></button></li>`).join('')}</ol>`;if(focus)focusTitle();}
 function lesson(i){screen='lesson';k=i;const a=acts[k];app.innerHTML=`<section class="surface"><div class="toolbar">${btn('home','← '+ui.exit)}<span class="label">${t('Actividad','Activitat')} ${k+1} / ${acts.length}</span></div><h1 tabindex="-1">${t(...a.title)}</h1><p class="instruction">${t(...a.rule)}</p><div class="tutorial"><strong>${ui.example}</strong><p>${t(...a.example)}</p></div><div class="actions">${btn('start',ui.practice,'primary')}</div></section>`;focusTitle();}
 function chooseRound(a){const all=a.bank();const unique=[...new Map(all.map(q=>[`${q.prompt}|${q.visual}|${q.answer}|${q.type||""}|${[...q.options].sort().join("|")}`,q])).values()];if(unique.length<N)throw new Error('Not enough questions');const round=a.mix ? a.mix(unique) : shuffle(unique).slice(0,N);if(round.length!==N)throw new Error("Incomplete round");return round;}
 function start(){items=chooseRound(acts[k]);idx=correct=0;answer=null;started=Date.now();play();}
