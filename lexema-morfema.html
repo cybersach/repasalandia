@@ -469,141 +469,225 @@
 </div>
 
 <script>
-    // Banco de datos basado estrictamente en el contenido proporcionado
     const gameData = {
-        1: [ // Juego 1: Cazador de Lexemas (Encontrar el lexema o raíz)
-            {
-                question: "¿Cuál es el lexema (raíz) de la palabra 'reconstruir'?",
-                options: ["re-", "construir", "con-", "-struir"],
-                correct: 1,
-                explanation: "💡 'construir' es la parte de la palabra que aporta el significado principal (el lexema)."
-            },
-            {
-                question: "¿Cuál es el lexema (raíz) de la palabra 'recetario'?",
-                options: ["recet-", "-ario", "receta-", "-rio"],
-                correct: 0,
-                explanation: "💡 'recet-' es la raíz principal de la que derivan receta, recetario, etc."
-            },
-            {
-                question: "¿Cuál es el lexema (raíz) de la palabra 'cuadernillo'?",
-                options: ["-illo", "cuadern-", "cuaderno", "-ernillo"],
-                correct: 1,
-                explanation: "💡 'cuadern-' es el lexema común en cuaderno, cuadernillo, cuadernos..."
-            },
-            {
-                question: "¿Cuál es el lexema (raíz) de la palabra 'faroles'?",
-                options: ["-oles", "farol-", "farol", "-es"],
-                correct: 1,
-                explanation: "💡 'farol-' es la parte fija o lexema que aporta el significado principal."
-            },
-            {
-                question: "¿Cuál es el lexema (raíz) de la palabra 'deportivo'?",
-                options: ["deport-", "-ivo", "-tivo", "depor-"],
-                correct: 0,
-                explanation: "💡 'deport-' es el lexema principal (deporte, deportivo, deportista)."
-            }
-        ],
-        2: [ // Juego 2: Flexivos vs Derivativos
-            {
-                question: "En la palabra 'gatera', ¿qué tipo de morfema es '-era'?",
-                options: ["Morfema flexivo de género", "Morfema derivativo (sufijo)", "Lexema principal", "Morfema flexivo de número"],
-                correct: 1,
-                explanation: "💡 Los sufijos como '-era' son morfemas derivativos que se añaden al lexema para formar nuevas palabras."
-            },
-            {
-                question: "En la palabra 'gato', ¿qué indica el morfema flexivo '-o'?",
-                options: ["Género masculino", "Género femenino", "Un sufijo derivativo", "El lexema de la palabra"],
-                correct: 0,
-                explanation: "💡 Los morfemas flexivos expresan género, número o tiempo. En 'gato', '-o' indica género masculino."
-            },
-            {
-                question: "De la siguiente pareja de palabras, ¿cuál contiene un morfema derivativo según la ficha? (flores / florero)",
-                options: ["flores", "florero", "Ambas por igual", "Ninguna de las dos"],
-                correct: 1,
-                explanation: "💡 'florero' añade el sufijo derivativo '-ero' al lexema 'flor-'."
-            },
-            {
-                question: "¿Qué hacen los morfemas derivativos al unirse al lexema?",
-                options: ["Indican exclusivamente el género masculino o femenino", "Forman otras palabras nuevas", "Indican solo el número plural", "No modifican el significado"],
-                correct: 1,
-                explanation: "💡 Los prefijos y sufijos son morfemas derivativos que se añaden al lexema para formar otras palabras."
-            },
-            {
-                question: "En la pareja (cucharilla / cucharas), ¿qué palabra contiene un sufijo derivativo?",
-                options: ["cucharas", "cucharilla", "Ambas", "Ninguna"],
-                correct: 1,
-                explanation: "💡 'cucharilla' contiene el sufijo derivativo '-illa'. 'cucharas' lleva un morfema flexivo de número."
-            }
-        ],
-        3: [ // Juego 3: Clasificación interactiva rápida
-            {
-                question: "Clasifica correctamente: ¿Qué tipo de morfema es '-dor' en la palabra 'nadadora'?",
-                options: ["Morfema derivativo (sufijo)", "Morfema flexivo", "Lexema", "Prefijo de tiempo"],
-                correct: 0,
-                explanation: "💡 '-dor' / '-ora' es un sufijo (morfema derivativo) que sirve para formar nuevas palabras."
-            },
-            {
-                question: "Si a la raíz 'camp-' le añadimos '-amento' para formar 'campamento', ¿qué tipo de elemento es '-amento'?",
-                options: ["Morfema derivativo", "Lexema principal", "Morfema flexivo de número", "Una vocal temática"],
-                correct: 0,
-                explanation: "💡 Es un morfema derivativo (sufijo) que permite crear una nueva palabra a partir del lexema."
-            },
-            {
-                question: "¿Qué indican los morfemas flexivos añadidos a un lexema?",
-                options: ["Género, número, tiempo...", "Nuevas palabras independientes", "Únicamente el lugar de origen", "La categoría gramatical exclusiva del verbo"],
-                correct: 0,
-                explanation: "💡 Los morfemas flexivos expresan accidentes gramaticales como el género, el número o el tiempo."
-            },
-            {
-                question: "En la palabra 'niñez', a partir del lexema 'niñ-', ¿qué tipo de morfema es '-ez'?",
-                options: ["Morfema derivativo (sufijo)", "Morfema flexivo de género", "Morfema flexivo de número", "Lexema secundario"],
-                correct: 0,
-                explanation: "💡 '-ez' es un sufijo derivativo que forma un sustantivo abstracto a partir del lexema 'niñ-'."
-            }
-        ],
-        4: [ // Juego 4: El Gran Reto Final (Mixto avanzado)
-            {
-                question: "Selecciona la afirmación VERDADERA sobre las unidades de las palabras:",
-                options: [
-                    "El lexema aporta el significado principal de la palabra.",
-                    "Los morfemas derivativos solo indican género y número.",
-                    "El lexema siempre va colocado al final de la palabra.",
-                    "No existen palabras formadas por lexema y morfema."
-                ],
-                correct: 0,
-                explanation: "💡 ¡Exacto! El lexema o raíz es la parte de la palabra que aporta el significado principal."
-            },
-            {
-                question: "¿Cuál de las siguientes opciones contiene un prefijo o sufijo (morfema derivativo)?",
-                options: ["gatera (-era)", "gatos (-os)", "niños (-os)", "gato (-o)"],
-                correct: 0,
-                explanation: "💡 '-era' es un sufijo derivativo, mientras que '-os' u '-o' son morfemas flexivos."
-            },
-            {
-                question: "Si observamos las palabras 'desmontar' y 'reconstruir', ¿qué parte común o prefijo destaca su formación?",
-                options: ["Tienen morfemas derivativos (prefijos)", "Son morfemas flexivos de número", "Carecen de lexema", "Son palabras simples sin morfemas"],
-                correct: 0,
-                explanation: "💡 'des-' y 're-' son prefijos, que actúan como morfemas derivativos al unirse al inicio del lexema."
-            },
-            {
-                question: "¿Qué diferencia principal hay entre morfema flexivo y derivativo?",
-                options: [
-                    "El flexivo indica género/número/tiempo y el derivativo forma nuevas palabras.",
-                    "El derivativo indica género y el flexivo crea palabras compuestas.",
-                    "No hay ninguna diferencia.",
-                    "El flexivo solo se usa en verbos y el derivativo en nombres."
-                ],
-                correct: 0,
-                explanation: "💡 El flexivo modifica aspectos gramaticales básicos (género, número, tiempo) y el derivativo crea palabras nuevas."
-            },
-            {
-                question: "En la palabra 'rojizo', a partir del lexema 'roj-', ¿qué función cumple '-izo'?",
-                options: ["Morfema derivativo (sufijo)", "Morfema flexivo de género masculino", "Lexema principal", "Indicador de número plural"],
-                correct: 0,
-                explanation: "💡 '-izo' es un sufijo (morfema derivativo) añadido al lexema 'roj-' para formar un adjetivo."
-            }
-        ]
-    };
+  "1": [
+    {
+      "question": "¿Qué raíz comparten «jardín», «jardines» y «jardinero»?",
+      "options": [
+        "jardin-",
+        "-ero",
+        "-es",
+        "jar-"
+      ],
+      "correct": 0,
+      "explanation": "La raíz es «jardin-». La tilde de «jardín» cambia al añadir terminaciones porque cambia la sílaba tónica."
+    },
+    {
+      "question": "¿Qué parte aporta el significado común en «zapato», «zapatero» y «zapatería»?",
+      "options": [
+        "-ería",
+        "zapat-",
+        "-ero",
+        "za-"
+      ],
+      "correct": 1,
+      "explanation": "«Zapat-» es la raíz común. Cada terminación añade información o ayuda a formar otra palabra."
+    },
+    {
+      "question": "Compara «montaña», «montañero» y «montañoso». ¿Cuál es la raíz común?",
+      "options": [
+        "-oso",
+        "mon-",
+        "-ero",
+        "montañ-"
+      ],
+      "correct": 3,
+      "explanation": "«Montañ-» es la raíz de esa familia. «-ero» y «-oso» son terminaciones que forman palabras nuevas."
+    },
+    {
+      "question": "¿Cuál es la raíz que se repite en «salto», «saltar» y «saltador»?",
+      "options": [
+        "sal-",
+        "-ador",
+        "salt-",
+        "-ar"
+      ],
+      "correct": 2,
+      "explanation": "«Salt-» conserva el significado que comparten las tres palabras."
+    },
+    {
+      "question": "¿Qué raíz comparten «nube» y «nuboso»?",
+      "options": [
+        "nub-",
+        "-oso",
+        "nu-",
+        "-be"
+      ],
+      "correct": 0,
+      "explanation": "«Nub-» es la parte común que aporta la idea de nube."
+    }
+  ],
+  "2": [
+    {
+      "question": "¿Qué cambia cuando escribes «cometa» en plural?",
+      "options": [
+        "Se añade el prefijo «com-».",
+        "Se añade el sufijo derivativo «-eta».",
+        "Se añade la marca de plural «-s».",
+        "Se cambia la raíz."
+      ],
+      "correct": 2,
+      "explanation": "«Cometa» y «cometas» son dos formas del mismo sustantivo. La «-s» indica plural."
+    },
+    {
+      "question": "¿Qué tipo de pieza se añade en «casa» → «casita»?",
+      "options": [
+        "Una marca de plural.",
+        "Una marca de tiempo.",
+        "Un prefijo.",
+        "Un sufijo que forma un diminutivo."
+      ],
+      "correct": 3,
+      "explanation": "El sufijo diminutivo añade una idea de tamaño pequeño o de cariño."
+    },
+    {
+      "question": "En «cantos» y «cantó», ¿qué palabra lleva una marca de plural?",
+      "options": [
+        "Cantos.",
+        "Cantó.",
+        "Las dos.",
+        "Ninguna."
+      ],
+      "correct": 0,
+      "explanation": "En «cantos», la «-s» marca plural. «Cantó» es una forma del verbo cantar."
+    },
+    {
+      "question": "¿Qué pareja muestra el cambio de género de un mismo adjetivo?",
+      "options": [
+        "rico / riqueza",
+        "cortos / corto",
+        "verde / verdor",
+        "alto / alta"
+      ],
+      "correct": 3,
+      "explanation": "«Alto» y «alta» son formas del mismo adjetivo y cambian para concordar con el sustantivo."
+    },
+    {
+      "question": "¿Qué palabra nueva se forma con un prefijo delante de «leer»?",
+      "options": [
+        "leemos",
+        "releer",
+        "leían",
+        "leído"
+      ],
+      "correct": 1,
+      "explanation": "«Releer» añade «re-» para expresar que se lee otra vez."
+    }
+  ],
+  "3": [
+    {
+      "question": "En «desorden», ¿qué tipo de morfema es «des-»?",
+      "options": [
+        "Sufijo diminutivo.",
+        "Marca de plural.",
+        "Raíz.",
+        "Prefijo derivativo."
+      ],
+      "correct": 3,
+      "explanation": "«Des-» va delante de la base «orden» y forma una palabra con otro significado."
+    },
+    {
+      "question": "En «fiestón», ¿qué función tiene «-ón»?",
+      "options": [
+        "Forma un aumentativo.",
+        "Marca el plural.",
+        "Es el prefijo.",
+        "Indica el tiempo verbal."
+      ],
+      "correct": 0,
+      "explanation": "El sufijo forma un aumentativo: presenta la fiesta como grande."
+    },
+    {
+      "question": "En «corremos» y «corríamos», ¿qué distingue a la segunda forma?",
+      "options": [
+        "El animal del que deriva.",
+        "El tiempo verbal.",
+        "Un prefijo de oposición.",
+        "El plural de un sustantivo."
+      ],
+      "correct": 1,
+      "explanation": "«Corríamos» presenta la acción en el pasado; «corremos» puede expresarla en presente."
+    },
+    {
+      "question": "¿Qué forma añade a «luz» un sufijo para nombrar un objeto pequeño?",
+      "options": [
+        "luces",
+        "lucen",
+        "lucecita",
+        "luz propia"
+      ],
+      "correct": 2,
+      "explanation": "«Lucecita» añade un diminutivo. El cambio de «z» a «c» mantiene la escritura del sonido ante «e»."
+    }
+  ],
+  "4": [
+    {
+      "question": "¿Qué relación hay entre «color», «colorido» y «colorista»?",
+      "options": [
+        "Son tres formas del plural.",
+        "Tienen un prefijo en común.",
+        "Comparten una raíz.",
+        "Son palabras de significado opuesto."
+      ],
+      "correct": 2,
+      "explanation": "«Color-» es la raíz común; las terminaciones forman palabras distintas."
+    },
+    {
+      "question": "En «injusto», ¿qué significa el prefijo «in-»?",
+      "options": [
+        "Debajo.",
+        "Otra vez.",
+        "Muy grande.",
+        "No."
+      ],
+      "correct": 3,
+      "explanation": "«Injusto» significa «que no es justo». El prefijo añade la negación."
+    },
+    {
+      "question": "¿Qué ejemplo añade una terminación para formar otra palabra, y no solo para marcar plural?",
+      "options": [
+        "reloj → relojes",
+        "papel → papelera",
+        "gol → goles",
+        "pino → pinos"
+      ],
+      "correct": 1,
+      "explanation": "«Papelera» añade un sufijo y nombra otra cosa. Los otros cambios son plurales."
+    },
+    {
+      "question": "¿Cuál de estas parejas conserva el significado de la palabra y cambia solo el número?",
+      "options": [
+        "mar → marea",
+        "azul → azulado",
+        "lago → lagos",
+        "calor → caluroso"
+      ],
+      "correct": 2,
+      "explanation": "«Lago» y «lagos» son singular y plural del mismo sustantivo."
+    },
+    {
+      "question": "Si «orbit-» aparece en «órbita», «orbitar» y «orbital», ¿qué papel tiene?",
+      "options": [
+        "Es la raíz.",
+        "Es un prefijo.",
+        "Es un sufijo.",
+        "Indica el plural."
+      ],
+      "correct": 0,
+      "explanation": "La raíz conserva el significado común de la familia. La tilde de «órbita» depende de la acentuación de esa palabra."
+    }
+  ]
+};
 
     let currentGameId = 1;
     let currentQuestionIndex = 0;
