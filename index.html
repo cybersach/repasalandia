@@ -1,69 +1,12 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Múltiplos y divisores · Repasalandia</title>
-<style>
-:root{color-scheme:light;--ds-page:#fbf8f4;--ds-ink:#262727;--ds-ink-2:#575856;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{background:var(--ds-page);color:var(--ds-ink);font-size:16px;line-height:1.5}main{max-width:760px;margin:auto;padding:clamp(18px,5vw,46px)}h1{margin:0;line-height:1.12;font-size:clamp(33px,7vw,54px);letter-spacing:-.03em}.fact,.section-label{color:#315e50;font-weight:700}.fact{margin:0 0 10px}.intro{margin:14px 0 23px}section{border:1px solid #d4c8be;background:#fffdf9;border-radius:10px;padding:clamp(14px,4vw,25px)}.section-label{margin:0}.action{min-height:44px;border-radius:5px;padding:8px 14px;border:1px solid #316150;background:#275748;color:white;font:inherit;font-weight:700;cursor:pointer}.secondary{background:#fffdf9;color:#275748}.action:focus-visible{outline:2px solid #3e6f60;outline-offset:3px}
-html,body,#root{margin:0;min-height:100%}
-body{background:var(--ds-page)}
-.rp-focus{font-size:22px;line-height:1.25;margin:12px 0 16px;overflow-wrap:anywhere}
-.rp-modes,.rp-options,.rp-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
-.rp-pick{min-height:44px;max-width:100%;padding:8px 12px;color:var(--ds-ink);font:inherit;font-weight:600;border:1px solid #847c7f;border-radius:4px;background:var(--ds-page);cursor:pointer;text-align:left}
-.rp-pick[aria-pressed=true],.rp-pick[data-correct=true]{background:#e3f1eb;border-color:#3e6f60;color:#234c3e}
-.rp-pick[data-picked=true]{box-shadow:inset 0 0 0 1px currentColor}
-.rp-pick[aria-disabled=true]{cursor:default}
-.rp-pick:focus-visible,.rp-focus:focus-visible{outline:2px solid #3e6f60;outline-offset:3px}
-.rp-options .rp-pick{flex:1 1 52px;text-align:center}
-.rp-progress{margin:0;color:var(--ds-ink-2)}
-.rp-note{background:#f4efec;padding:10px 12px;margin:0 0 16px;border-radius:4px}
-</style></head><body><main><header><p class="fact">Matemáticas · 5.º de Primaria</p><h1>Múltiplos y divisores</h1><p class="intro">Practica con 10 preguntas y comprueba cada respuesta al momento.</p></header><section aria-label="Juego de repaso"><p class="section-label">Juego de repaso</p><div id="game"></div></section><footer id="game-credit" style="box-sizing:border-box;text-align:center;padding:0.9rem 1rem 1.2rem;font:600 0.875rem/1.4 system-ui,sans-serif;color:#394848;overflow-wrap:anywhere"><span class="repa-game-credit" style="overflow-wrap:anywhere;text-transform:none;line-height:1.55"><strong>Repasalandia</strong><br><span>Creado por Cristian</span> · <a href="mailto:c.yustevalero@edu.gva.es" style="color:inherit;text-decoration:underline">c.yustevalero@edu.gva.es</a><br><small>Con ayuda de la IA</small><br><span>¿Has encontrado un error? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdGcfKS-8CvFoUIbZtor-l2Pl9MSr7b0TuOJNG9Vsk4ovqXQQ/viewform?usp=pp_url&amp;entry.1482585863=M%C3%BAltiplos+y+divisores" style="color:inherit;text-decoration:underline">Avísanos con este formulario.</a></span></span></footer></main><script>
-'use strict';
-const n = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
-const shuffle = (array) => { const a = [...array]; for (let i = a.length - 1; i > 0; i--) {
-    const j = n(0, i);
-    [a[i], a[j]] = [a[j], a[i]];
-} return a; };
-const ROUND = 10;
-function make(mode) {
-    const modes = mode === 'mix' ? shuffle([...Array(5).fill('multiples'), ...Array(5).fill('divisors')]) : Array(ROUND).fill(mode);
-    const seen = new Set();
-    return modes.map(kind => {
-        let base, factor, product, key;
-        do {
-            base = n(3, 12);
-            factor = n(2, 12);
-            product = base * factor;
-            key = kind === 'multiples' || kind === 'next' ? `${kind}-${base}-${product}` : `${kind}-${product}`;
-        } while (seen.has(key));
-        seen.add(key);
-        if (kind === 'next') {
-        const next = product + base;
-        return {text:`¿Qué múltiplo de ${base} viene justo después de ${product}?`,options:shuffle([next,product+1,next+base]),answer:next,reason:`Suma ${base} a ${product}: ${product} + ${base} = ${next}.`,hint:`Avanza un paso en la tabla del ${base}.`};
-    }
-    if (kind === 'pairs') {
-        return {text:`¿Qué número forma con ${base} una pareja de factores de ${product}?`,options:shuffle([factor,factor+1,factor+2]),answer:factor,reason:`${base} × ${factor} = ${product}; los dos son factores de ${product}.`,hint:`Busca qué número multiplicado por ${base} da ${product}.`};
-    }
-    if (kind === 'multiples') {
-            return { text: `¿Cuál de estos números es múltiplo de ${base}?`, options: shuffle([product, product - 1, product + 1]), answer: product, reason: `${base} × ${factor} = ${product}. Por eso ${product} es múltiplo de ${base}.`, hint: `Busca el número que esté en la tabla del ${base}.` };
-        }
-        const wrong = shuffle(Array.from({ length: 15 }, (_, i) => i + 2).filter(x => product % x !== 0)).slice(0, 2);
-        return { text: `¿Cuál de estos números es divisor de ${product}?`, options: shuffle([base, ...wrong]), answer: base, reason: `${product} ÷ ${base} = ${factor}, sin resto. Por eso ${base} es divisor de ${product}.`, hint: `Al dividir ${product} por el número correcto, el resto es 0.` };
-    });
-}
-
-const game=document.getElementById('game');
-const modes=[['mix','Mezcla de los dos'],['multiples','Solo múltiplos'],['divisors','Solo divisores'],['next','El múltiplo siguiente'],['pairs','Parejas de factores']];
-let mode='mix', questions=[], step=0, score=0, started=0, elapsed=0;
-function add(parent,tag,text='',cls=''){const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;}
-function button(parent,text,cls,fn){const b=add(parent,'button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}
-function group(cls,label){const p=add(game,'div','',cls);p.setAttribute('role','group');p.setAttribute('aria-label',label);return p;}
-function heading(text,focus){const h=add(game,'h2',text,'rp-focus');h.tabIndex=-1;if(focus)h.focus();}
-function start(){questions=make(mode);step=score=0;started=performance.now();elapsed=0;render(true);}
-const duration=ms=>{const n=Math.floor(ms/1000);return `${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`};
-setInterval(()=>{const label=document.querySelector('#round-time');if(label)label.textContent='Tiempo: '+duration(performance.now()-started);},500);
-function render(focus=false){game.replaceChildren();if(!questions.length){heading('¿Qué quieres practicar?',focus);const p=group('rp-modes','Tipo de ejercicio');for(const [id,name] of modes){const b=button(p,name,'rp-pick',()=>{mode=id;[...p.children].forEach(k=>k.setAttribute('aria-pressed',String(k===b)));});b.setAttribute('aria-pressed',String(id===mode));}button(game,'Empezar','action',start);return;}
-const q=questions[step];if(!q){heading(`Resultado: ${score} de ${ROUND}`,focus);add(game,'p',`Tiempo: ${duration(elapsed)}`);const medalla=score>=9?'oro':score>=7?'plata':score>=5?'bronce':'';if(medalla)add(game,'p',`Medalla de ${medalla}`,'rp-note');add(game,'p',score===ROUND?'¡Las has acertado todas!':'Puedes probar otra ronda con preguntas distintas.');const p=add(game,'div','','rp-actions');button(p,'Jugar otra vez','action',start);button(p,'Cambiar tipo de ejercicio','action secondary',()=>{questions=[];render(true);});return;}
-add(game,'p',`Pregunta ${step+1} de ${ROUND} · Aciertos: ${score}`,'rp-progress');const clock=add(game,'p','Tiempo: '+duration(performance.now()-started),'rp-progress');clock.id='round-time';heading(q.text,focus);const options=group('rp-options','Respuestas');const feedback=add(game,'div');feedback.setAttribute('aria-live','polite');feedback.setAttribute('aria-atomic','true');let answered=false,showHint=false;
-const explain=(label,desc)=>{feedback.replaceChildren();const p=add(feedback,'p','','rp-note');add(p,'strong',label);p.append(' '+desc);};
-const ctl=add(game,'div');const clue=button(ctl,'Ver pista','action secondary',()=>{showHint=!showHint;clue.textContent=showHint?'Ocultar pista':'Ver pista';if(showHint)explain('Pista:',q.hint);else feedback.replaceChildren();});
-for(const number of q.options){button(options,String(number),'rp-pick',()=>{if(answered)return;answered=true;const right=number===q.answer;score+=Number(right);for(const b of options.children){const v=Number(b.textContent);b.setAttribute('aria-disabled','true');b.dataset.correct=String(v===q.answer);b.dataset.picked=String(v===number);if(v===q.answer)b.setAttribute('aria-label',`${v}, respuesta correcta`);}explain(right?'¡Bien hecho!':'Esta vez no.',q.reason);ctl.replaceChildren();button(ctl,step===ROUND-1?'Ver resultado':'Siguiente pregunta','action',()=>{step++;if(step===ROUND)elapsed=performance.now()-started;render(true);});});}}
-render();
-</script></body></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0; url=1-portada.html">
+  <title>Repasalandia</title>
+</head>
+<body>
+  <main><p><a href="1-portada.html">Abrir la portada de Repasalandia</a></p></main>
+</body>
+</html>
