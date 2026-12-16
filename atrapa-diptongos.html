@@ -53,6 +53,32 @@
   .overlay p {line-height:1.4}
   @media(max-width:360px){.overlay{gap:10px;padding:16px}.overlay .big{font-size:2rem}.overlay p{font-size:.88rem}h1{font-size:1.08rem}}
   .hidden { display:none !important; }
+
+/* Movement controls */
+.movement-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:9px auto 0}
+.move-wheel{
+  --wheel-accent:#f9daff; flex:none; width:138px;height:138px;padding:2px;
+  display:grid;grid-template:repeat(3,44px)/repeat(3,44px);place-content:center;
+  position:relative;isolation:isolate;border:1px solid #fff5;border-radius:50%;
+  background:radial-gradient(circle at 48% 36%,#fff2,#fff1 56%,#0003 100%);
+  box-shadow:inset 0 0 0 3px #0002,0 4px 12px #0003;
+  touch-action:none;user-select:none;
+}
+.move-wheel.move-wheel--two{width:108px;height:108px;grid-template-columns:46px 10px 46px;grid-template-rows:1fr 46px 1fr}
+.move-wheel::before{content:'';position:absolute;width:11px;height:11px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--wheel-accent);opacity:.58;pointer-events:none}
+.move-wheel.move-wheel--two::before{width:7px;height:7px}
+.move-wheel button{
+  width:100%;height:100%;padding:0;border:1px solid #fff6;display:grid;place-items:center;
+  background:#080b19b3;color:var(--wheel-accent);border-radius:50%;
+  font:900 23px/1 system-ui,sans-serif;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;
+}
+.move-wheel button:active,.move-wheel button[data-held]{background:var(--wheel-accent);color:#111722}
+.move-wheel button:focus-visible,.move-extra:focus-visible{outline:3px solid #fff;outline-offset:1px;z-index:1}
+.move-wheel .move-up{grid-area:1/2}
+.move-wheel .move-left{grid-area:2/1}
+.move-wheel .move-right{grid-area:2/3}
+.move-wheel .move-down{grid-area:3/2}
+.move-extra{font:750 .93rem system-ui,sans-serif;min-width:64px;min-height:44px;padding:7px 14px;border:1px solid #fff6;border-radius:999px;color:#fff;background:#080b19b3;cursor:pointer}
 </style>
 </head>
 <body>
@@ -66,7 +92,7 @@
     <h2>Atrapa diptongos</h2>
     <p>Mueve la cesta y atrapa <b>solo las palabras con diptongo</b> (dos vocales juntas en la misma sílaba, como <i>cie-lo</i>).<br><br>
     Deja pasar las palabras sin diptongo. Atrapa 5 diptongos por nivel. Pierdes una vida si se te escapa uno o recoges otra palabra.<br><br>
-    Usa las flechas o arrastra el dedo.</p>
+    Usa las flechas del teclado, mantén pulsado un lado del mando o arrastra el dedo por el tablero.</p>
     <button class="play" id="btnStart">¡A JUGAR!</button>
   </div>
   <div id="over" class="overlay hidden">
@@ -76,6 +102,10 @@
     <button class="play" id="btnAgain">Jugar otra vez</button>
   </div>
 </div>
+<div class="movement-row"><div id="move-pad" class="move-wheel move-wheel--two" role="group" aria-label="Controles de movimiento">
+  <button type="button" class="move-left" data-d="left" aria-label="Izquierda">←</button>
+  <button type="button" class="move-right" data-d="right" aria-label="Derecha">→</button>
+</div></div>
 <div class="toolbar"><button type="button" id="pace" aria-pressed="false">Ritmo: normal</button><span id="clock">Tiempo 0:00</span><button id="pause" type="button" disabled>Pausa</button></div>
 <footer>Repasalandia · repasalandia.es<br>Juego creado por Cristian con ayuda de la IA · c.yustevalero@edu.gva.es</footer>
 <script>
@@ -140,8 +170,8 @@ function levelUp(){
 function update(now,delta){
   // basket movement
   var sp=6.2*delta;
-  if(keys.left) basket.x-=sp;
-  if(keys.right) basket.x+=sp;
+  if(keys.left||held.left!==undefined) basket.x-=sp;
+  if(keys.right||held.right!==undefined) basket.x+=sp;
   basket.x=Math.max(0,Math.min(W-basket.w,basket.x));
 
   if(now-lastSpawn>spawnMs/motion){ lastSpawn=now; spawnWord(now); }
@@ -249,7 +279,7 @@ var paceBtn=document.getElementById('pace');
 paceBtn.addEventListener('click',()=>{motion=motion===1?.64:1;paceBtn.setAttribute('aria-pressed',String(motion!==1));paceBtn.textContent=motion===1?'Ritmo: normal':'Ritmo: tranquilo';});
 var pauseBtn=document.getElementById('pause'), clock=document.getElementById('clock');
 function setClock(){var sec=Math.floor(elapsed/1000); clock.textContent='Tiempo '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
-function togglePause(){if(!running) return; paused=!paused; lastTs=0; pauseBtn.textContent=paused?'Continuar':'Pausa'; if(!paused){document.getElementById('toast').classList.remove('show');}else toast('Partida en pausa',700);}
+function togglePause(){if(!running) return; paused=!paused; clearHeld(); lastTs=0; pauseBtn.textContent=paused?'Continuar':'Pausa'; if(!paused){document.getElementById('toast').classList.remove('show');}else toast('Partida en pausa',700);}
 pauseBtn.addEventListener('click',togglePause);
 document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused)togglePause();});
 window.addEventListener('blur',function(){if(running&&!paused)togglePause();});
@@ -279,6 +309,7 @@ function gameOver(won){
 
 function start(){
   if(running) return;
+  clearHeld();
   paused=false; elapsed=0;setClock();pauseBtn.disabled=false;pauseBtn.textContent='Pausa';
   document.getElementById('menu').classList.add('hidden');
   document.getElementById('over').classList.add('hidden');
@@ -298,6 +329,26 @@ document.addEventListener('keyup',function(e){
   if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;
   if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;
 });
+// Hold either side to move; a quick tap gives a small nudge.
+var held={};
+function nudge(d){
+  if(!running||paused)return;
+  basket.x=Math.max(0,Math.min(W-basket.w,basket.x+(d==='left'?-22:22)));
+}
+document.querySelectorAll('#move-pad button').forEach(b=>{
+  const d=b.dataset.d;
+  function release(e){
+    if(held[d]!==e.pointerId)return;
+    delete held[d];b.removeAttribute('data-held');
+  }
+  b.addEventListener('pointerdown',e=>{
+    if(e.button!==0||!running||paused||held[d]!==undefined)return;
+    b.setPointerCapture(e.pointerId);held[d]=e.pointerId;b.setAttribute('data-held','');nudge(d);
+  });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,release));
+  b.addEventListener('click',e=>{if(e.detail===0)nudge(d);});
+});
+function clearHeld(){held={};document.querySelectorAll('#move-pad [data-held]').forEach(b=>b.removeAttribute('data-held'));}
 // pointer drag
 var dragging=false;
 function pointerX(e){
@@ -308,7 +359,7 @@ function pointerX(e){
 cvs.addEventListener('pointerdown',function(e){ if(!running||paused)return; cvs.setPointerCapture(e.pointerId); dragging=true; basket.x=Math.max(0,Math.min(W-basket.w,pointerX(e)-basket.w/2)); e.preventDefault(); });
 cvs.addEventListener('pointermove',function(e){ if(dragging&&running&&!paused){ basket.x=Math.max(0,Math.min(W-basket.w,pointerX(e)-basket.w/2)); e.preventDefault(); } });
 ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cvs.addEventListener(ev,()=>dragging=false));
-window.addEventListener('blur',()=>{keys={};dragging=false;});
+window.addEventListener('blur',()=>{keys={};dragging=false;clearHeld();});
 
 reset();
 draw();
