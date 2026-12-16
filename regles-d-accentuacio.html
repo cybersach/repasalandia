@@ -506,7 +506,7 @@
             .game-container { min-height: 100vh; border-radius: 0; }
             body { padding: 0; }
         }
-    </style>
+    .rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 
@@ -1144,16 +1144,38 @@
 
         function showFeedback(isCorrect, message) {
             feedbackEl.className = `feedback-message show ${isCorrect ? 'correct' : 'wrong'}`;
-            feedbackEl.innerHTML = `<i class="fa-solid fa-${isCorrect ? 'circle-check' : 'circle-xmark'}"></i> <span>${message}</span>`;
+            feedbackEl.innerHTML = `<i class="fa-solid fa-${isCorrect ? 'circle-check' : 'circle-xmark'}"></i> <span>${isCorrect?'':`<strong class="rep-legacy-tip">Pista: ${extraLegacyHints[currentMode-1]}</strong>`}${message}</span>`;
         }
 
         function hideFeedback() {
             feedbackEl.className = 'feedback-message';
         }
 
-        function endGame() {
+        
+const localBadgeId="regles-d-accentuacio";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insígnia del joc');
+ const title=document.createElement('h3');title.textContent='Insígnia del joc';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has acabat tots els reptes d’este joc.':`Reptes acabats en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Només es guarda si tu vols, en este navegador. Altres persones que usen el mateix perfil poden vore-la. No s’usen galetes per a les insígnies ni s’envien al lloc web. Pots esborrar-les des de la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guarda la insígnia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insígnia guardada. Pots vore-la des de la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha pogut guardar la insígnia. Pots continuar jugant.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const extraLegacyHints=["Digues la paraula en veu alta i escolta en quina síl·laba recau el colp de veu més fort.", "Troba la síl·laba tònica i compta des del final: l’última, la penúltima o l’antepenúltima.", "Fixa’t en la posició de la tònica i en com acaba la paraula. Aplica la regla que corresponga.", "Classifica primer la paraula segons la posició de la tònica. Després mira com acaba per a decidir si porta accent.", "Separa l’exemple de la regla que afirma la frase. Aplica la regla a l’exemple i comprova si el resultat coincidix."];
+function endGame() {
             screenGame.classList.remove('active');
             screenResults.classList.add('active');
+            if(roundCounter>=TOTAL_ROUNDS)legacyBadge(screenResults,currentMode,5);
 
             document.getElementById('final-score').textContent = score;
 
