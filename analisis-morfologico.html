@@ -31,7 +31,7 @@ button:hover{background:#00695c}
 .hide{display:none}
 footer{position:fixed;left:0;right:0;bottom:0;background:#004d40;color:#fff;text-align:center;padding:8px 10px;font-size:.85rem}
 .med-list{font-size:1.5rem}
-</style></head><body>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style></head><body>
 <div class="wrap">
 <div class="banner"><span class="t">Análisis morfológico: sustantivos y adjetivos</span><span style="font-size:2rem;opacity:.9" aria-hidden="true">🔎</span></div>
 
@@ -265,9 +265,32 @@ function answer(btn,t){
  else{streak=0;btn.classList.add("ko");msg=say(pick(MSG.ko))}
  $("msg").textContent=msg;$("score").textContent=score;
  var fb=$("fb");fb.innerHTML=(ok?"✅ ":"❌ ")+"<b>Respuesta: "+q.ans+".</b> "+q.why;fb.style.display="block";
+ if(!ok){const tip=document.createElement('span');tip.className='rep-legacy-tip';tip.textContent='Pista: '+legacyTips[cur];fb.prepend(tip);}
  var n=$("next");n.textContent=idx===9?"Ver resultado 🏁":"Siguiente ▶";n.classList.remove("hide");
 }
 $("next").onclick=function(){if(idx===9){finish()}else{idx++;ask()}};
+
+const localBadgeId="analisis-morfologico";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const legacyTips=["Decide si es un nombre propio. Si es común, comprueba si nombra a un solo ser o a un grupo.", "Pregunta si puedes percibirlo con los sentidos. Sentimientos e ideas suelen ser abstractos.", "Localiza el sustantivo y comprueba si habla de uno o de varios, y si es masculino o femenino.", "Identifica qué cualidad expresa y con qué sustantivo concuerda. Fíjate en las palabras que indican comparación o intensidad.", "Localiza el núcleo y comprueba por separado la clase, el género y el número que pide el ejercicio."];
+
 function finish(){
  clearInterval(timer);$("bar").style.width="100%";
  var perfect=hits===10;if(perfect)score+=20;
@@ -279,12 +302,12 @@ function finish(){
  $("emedal").textContent=m;
  $("etitle").textContent=hits>=9?"¡Fantástico, "+nombre+"!":hits>=7?"¡Muy bien, "+nombre+"!":hits>=5?"¡Bien hecho, "+nombre+"!":"¡Sigue practicando, "+nombre+"!";
  $("etext").innerHTML="Aciertos: <b>"+hits+" de 10</b>"+(perfect?" (¡pleno! +20 puntos)":"")+"<br>Puntos: <b>"+score+"</b><br>Tiempo: <b>"+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+"</b><br>"+(mt?"Medalla de "+mt+".":"Con 5 aciertos consigues la medalla de bronce. ¡Inténtalo otra vez!");
- show("s-end");
+ show("s-end");legacyBadge($("s-end"),ACT[cur].id,ACT.length);
 }
 $("again").onclick=function(){start(cur)};
 $("tomenu").onclick=function(){renderMenu();show("s-menu")};
 function begin(){nombre="Estudiante";renderMenu();show("s-menu")}
-$("go").onclick=begin;$("nombre").addEventListener("keydown",function(e){if(e.key==="Enter")begin()});
+$("go").onclick=begin;
 
 
 </script>
