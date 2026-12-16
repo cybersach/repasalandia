@@ -203,7 +203,7 @@
         .container { box-shadow: none; border: none; max-width: none; padding: 0; }
         header, #welcome-screen, #dashboard-screen, #quiz-screen, #safe-screen, .no-print, .modal, #confetti { display: none !important; }
     }
-</style>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}@media print{.rep-legacy-badge{display:none!important}}</style>
 </head>
 <body>
 
@@ -753,7 +753,7 @@ function makeQuestion(b, d) { return GENERATORS[b](d); }
             cur.retry = false;
         } else {
             s.bad++; st.streak = 0; cur.slotFailed = true; cur.retry = true;
-            html = `<span class="error">¡Incorrecto!</span> La respuesta correcta era <b>${esc(correctText)}</b>.<div class="explain">💡 ${q.explanation}</div><div>El oráculo ha preparado una pregunta nueva, con otras cifras, para que lo intentes otra vez.</div>`;
+            html = `<span class="error">¡Incorrecto!</span> La respuesta correcta era <b>${esc(correctText)}</b>.<div class="explain"><strong>Pista: </strong>${q.explanation}</div><div>El oráculo ha preparado una pregunta nueva, con otras cifras, para que lo intentes otra vez.</div>`;
             cur.q = makeUnique();
             label = 'Probar la nueva pregunta ➡️';
         }
@@ -825,10 +825,31 @@ function makeQuestion(b, d) { return GENERATORS[b](d); }
         }).join('');
         return `<table class="stats"><tr><th>Bloque</th><th>A la primera</th><th>Fallos</th><th>Acierto</th></tr>${rows}</table>`;
     }
-    function renderDiploma() {
+    
+const localBadgeId="escape-room-t1";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has superado las seis pruebas y abierto la caja fuerte.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+function renderDiploma() {
         const r = rankFor(st.points), date = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
         $('diploma-content').innerHTML = `<div style="font-size:48px;">🏛️</div><h2>Diploma Imperial</h2><p>El emperador Cristianus I otorga este diploma</p><div class="name">al noble discente</div><p>por abrir la caja fuerte superando las 6 pruebas matemáticas del Imperio Romano.</p><p style="font-size:22px;margin:10px 0;">${r.i} Rango: <b>${r.n}</b> · ⭐ ${st.points} puntos · 🔥 Mejor racha: ${st.best}</p>${statsTable()}<p style="font-size:13px;color:#665;">5º de Primaria · ${date}</p>`;
         showScreen('diploma');
+        if(st.safeOpen&&st.done.every(Boolean))legacyBadge($('diploma-content'),'caja-abierta',1);
     }
     
 
