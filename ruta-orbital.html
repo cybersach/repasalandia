@@ -1,0 +1,49 @@
+<!doctype html><html lang="ca-valencia"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ruta orbital · Repasalandia</title>
+<style>
+  .domain{letter-spacing:.015em;text-transform:none;color:#d7f3ff;font-weight:850;}
+  .kicker,header p{line-height:1.5;}
+*{box-sizing:border-box}body{margin:0;color:#eff6ff;font:500 15px/1.45 system-ui;background:radial-gradient(ellipse at 40% 0%,#182d57,#0b1227 65%);min-height:100dvh}main{width:min(700px,100%);margin:auto;padding:18px 12px;text-align:center}header p{color:#a4c9ff;font-size:.69rem;letter-spacing:.18em;font-weight:800;margin:0}h1{font-size:clamp(2rem,9vw,3rem);letter-spacing:-.065em;line-height:1.03;margin:.22em 0 .3em}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #ffbf69;outline-offset:3px}.primary{border:0;padding:12px 20px;min-height:44px;background:#b6edff;color:#0e2238;border-radius:12px;font-weight:850}.muted{color:#bfcee5}.panel{padding:24px 18px;border:1px solid #5b78a3;background:#152746;border-radius:18px;margin:12px auto;max-width:540px}.panel h2{margin-top:0}.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}.stats span{background:#192b4b;border:1px solid #526e97;padding:4px 9px;border-radius:9px;font-size:.78rem;font-weight:750}.board{display:grid;gap:3px;grid-template-columns:repeat(9,minmax(0,1fr));width:min(620px,100%);margin:auto;padding:5px;border:1px solid #4b6694;border-radius:12px;background:#091225}.cell{min-width:0;border:1px solid #263b63;border-radius:5px;background:#172648;min-height:30px;aspect-ratio:1.2;display:grid;place-content:center;padding:0;line-height:1}.cell:disabled{cursor:default}.wall{border-color:#273652;background:repeating-linear-gradient(135deg,#263655,#263655 5px,#1c2b49 5px,#1c2b49 9px)}.port{border-color:#517cae;background:#233c66;font-weight:800}.port b{font-size:clamp(.54rem,1.8vw,.86rem);letter-spacing:-.02em}.ship{background:#22637a;border:2px solid #9ceaff;color:white}.done{opacity:.65}.hint{outline:2px solid #ffc478;outline-offset:-2px}.planet{display:block;width:clamp(8px,2.9vw,21px);height:clamp(8px,2.9vw,21px);background:var(--p);border-radius:50%;margin:0 auto 3px;box-shadow:inset -3px -3px 0 #0003}.panel[hidden],section[hidden]{display:none}#tip{min-height:2.8em;color:#b6edff;margin:7px 0 3px;font-weight:700;font-size:.89rem}.controls{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.controls button{font-weight:750;min-width:42px;min-height:44px;border:1px solid #54729f;background:#203a5e;border-radius:9px;padding:5px 8px}.controls .primary{background:#b6edff;border-color:#b6edff;color:#132a3d}.strip{font-size:.77rem;color:#d8e7ff;margin:9px 0}.strip strong{color:#ffce8a}footer{color:#b7c8e0;font-size:.72rem;margin:13px 0 0;overflow-wrap:anywhere}@media(max-width:390px){main{padding:11px 6px}.controls button{min-width:37px;font-size:.77rem;padding:4px 6px}.board{gap:2px}.port b{font-size:.54rem}}
+</style>
+<main><header><p>REPASALANDIA · <span class="domain">repasalandia.es</span><br>MEDI · 5é DE PRIMÀRIA</p><h1>Ruta orbital</h1></header>
+<div id="intro" class="panel"><h2>Cap a Neptú!</h2><p>Porta la nau de Mercuri a Neptú en l'ordre dels planetes des del Sol. Els corredors canvien en cada partida.</p><p>Esquiva les barreres i tria un camí curt: cada casella gasta una unitat de combustible. Quan arribes a un planeta, prem <b>Acobla</b> per a segellar-lo.</p><p class="muted">5 mapes. Juga amb les fletxes o toca una casella veïna. Sense límit de temps.</p><button id="start" class="primary">Inicia la missió</button></div>
+<section id="game" hidden><div class="stats"><span id="stage"></span><span id="fuel"></span><span id="points"></span><span id="clock"></span></div><div class="board" id="board" role="group" aria-label="Mapa de la nau"></div><p id="tip" role="status"></p><div class="controls"><button data-d="-1" aria-label="Esquerra">←</button><button data-d="-9" aria-label="Amunt">↑</button><button data-d="9" aria-label="Avall">↓</button><button data-d="1" aria-label="Dreta">→</button><button id="land" class="primary">Acobla</button><button id="hint">Pista</button><button id="retry">Reinicia mapa</button></div><p class="strip" id="strip"></p></section>
+<div id="over" class="panel" hidden><h2 id="result"></h2><p id="summary"></p><button class="primary" id="again"></button></div>
+<footer>Repasalandia · repasalandia.es<br>Joc creat per Cristian amb ajuda de la IA · c.yustevalero@edu.gva.es</footer></main>
+<script>(()=>{
+'use strict';
+const planets=['Mercuri','Venus','Terra','Mart','Júpiter','Saturn','Urà','Neptú'], color=['#aaa8b6','#eec578','#57b9fa','#f77c63','#ffba8c','#ffe2a3','#9eeaf0','#7798ff'];
+const $=id=>document.getElementById(id), rand=n=>Math.floor(Math.random()*n);
+let map, ports, pos, expected, stage=1, pts=0, fuel, budget, usedHints, time=0, started=0, live=false, hintCell=-1, buttons=[];
+function links(i){return [i%9?i-1:-1,i%9<8?i+1:-1,i-9,i+9].filter(j=>j>=0&&j<63);}
+function route(from,to){let seen=new Map([[from,-1]]),q=[from];for(let i=0;i<q.length;i++){const c=q[i];if(c===to){let out=[];for(let n=c;n!==from;n=seen.get(n))out.unshift(n);return out;}for(const n of links(c))if(map[n]&&!seen.has(n)){seen.set(n,c);q.push(n);}}return null;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let k=rand(i+1);[a[i],a[k]]=[a[k],a[i]];}return a;}
+function build(){for(let attempt=0;attempt<160;attempt++){
+  map=Array.from({length:63},()=>Math.random()>.16-stage*.027); map[27]=true;
+  ports=shuffle(map.flatMap((v,i)=>v&&i!==27?[i]:[])).slice(0,8);
+  let dist=0,prev=27;
+  if(ports.length===8&&ports.every(p=>{let r=route(prev,p);if(!r)return false;dist+=r.length;prev=p;return true;})&&dist>=23&&dist<=57){budget=dist+28-stage*4;return;}
+ }map=Array(63).fill(true);ports=[29,31,33,35,53,50,47,45];budget=54;}
+function top(){return time+(live?Date.now()-started:0)}
+function clock(){const s=Math.floor(top()/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function stop(){if(live){time+=Date.now()-started;live=false;}}
+function deadline(){if(fuel===0&&!(pos===ports[7]&&expected===7)){fail();return true;}return false;}
+function message(t){$('tip').textContent=t;}
+function draw(){if(!buttons.length){for(let i=0;i<63;i++){const b=document.createElement('button');b.type='button';b.onclick=()=>go(i);$('board').appendChild(b);buttons.push(b);}}
+ buttons.forEach((b,i)=>{const p=ports.indexOf(i);b.className='cell'+(!map[i]?' wall':'')+(p>=0?' port':'')+(pos===i?' ship':'')+(p>=0&&p<expected?' done':'')+(hintCell===i?' hint':'');b.disabled=!map[i]||(!links(pos).includes(i)&&i!==pos);b.setAttribute('aria-label', (pos===i?'Nau. ':'')+(p>=0?planets[p]:map[i]?'Corredor':'Barrera'));b.innerHTML=(pos===i?'<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d7f9ff" d="M12 1c3 3 5 8 4 13l4 5-5-1-3 2-3-2-5 1 4-5C7 9 9 4 12 1z"/><path fill="#ffc478" d="m12 18 2 2-2 4-2-4z"/><circle cx="12" cy="9" r="2.5" fill="#22637a"/></svg>' :p>=0?'<i class="planet" style="--p:'+color[p]+'"></i>':'')+(p>=0?'<b>'+planets[p]+'</b>':'');});
+ $('stage').textContent='Mapa '+stage+'/5';$('fuel').textContent='Combustible '+fuel+'/'+budget;$('points').textContent='Punts '+(pts+expected*10);$('clock').textContent='Temps '+clock();
+ $('strip').innerHTML='Quadern de ruta: '+planets.slice(0,expected).map(s=>'<strong>'+s+'</strong>').join(' · ')+(expected===0?'encara sense segells':'');
+}
+function enter(){stop();pos=27;expected=0;fuel=budget;hintCell=-1;usedHints=0;started=Date.now();live=true;$('intro').hidden=true;$('over').hidden=true;$('game').hidden=false;message('Primer destí: el planeta més pròxim al Sol.');draw();}
+function go(i){if(!live||!links(pos).includes(i)||!map[i])return;pos=i;fuel--;hintCell=-1;draw();deadline();}
+function land(){if(!live)return;const p=ports.indexOf(pos);if(p<0){message('Porta la nau fins a una casella amb un planeta.');return;}if(p<expected){message('Ja tens el segell de '+planets[p]+'.');return;}if(p!==expected){message(planets[p]+' no és el següent planeta en la ruta des del Sol.');return;}
+ expected++;if(expected===8){pts+=80+Math.max(0,fuel-usedHints*3);stop();result(true);return;}
+ message('Segell: '+planets[p]+'. Busca el planeta següent, cap a l’exterior.');draw();}
+function fail(){stop();result(false);}
+function result(won){$('game').hidden=true;$('over').hidden=false;$('result').textContent=!won?'T’has quedat sense combustible':stage===5?'Ruta orbital completada!':'Mapa '+stage+' completat!';$('summary').textContent='Punts acumulats: '+pts+' · Temps: '+clock()+(won?' · Has segellat els huit planetes.':' · Pots tornar a provar el mateix mapa.');$('again').textContent=!won?'Torna a provar':stage===5?'Nova partida':'Mapa següent';$('again').onclick=()=>{if(won&&stage===5){start();return;}if(won){stage++;build();}enter();};$('again').focus();}
+function start(){stage=1;pts=0;time=0;build();enter();$('hint').focus();}
+$('start').onclick=start;$('land').onclick=land;$('retry').onclick=enter;
+$('hint').onclick=()=>{if(!live)return;const dirs=route(pos,ports[expected]);if(!dirs)return;hintCell=dirs[0]??pos;usedHints++;message('Pista: ara toca '+planets[expected]+'. Segueix la casella marcada.');draw();};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>go(pos+Number(b.dataset.d)));
+document.addEventListener('keydown',e=>{if(!live)return;const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-9,ArrowDown:9}[e.key];if(step!==undefined){e.preventDefault();go(pos+step);}else if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();land();}});
+setInterval(()=>{if(live)$('clock').textContent='Temps '+clock();},1000);
+})();</script></html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ca-valencia">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La cursa de l'accentuació · Repasalandia</title>
+<style>
+  .domain{letter-spacing:.015em;text-transform:none;color:#d7f3ff;font-weight:850;}
+  .kicker,header p{line-height:1.5;}
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:system-ui, sans-serif;
+    background:linear-gradient(160deg,#7a1f2b 0%,#b3382e 55%,#e8813a 100%);
+    display:flex; flex-direction:column; align-items:center;
+    min-height:100vh; padding:10px 6px 14px; color:#fff; touch-action:manipulation;
+  }
+  h1 { font-size:clamp(1.1rem,4.5vw,1.6rem); text-align:center; margin:4px 0 8px; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+  #wrap { position:relative; width:min(96vw,430px); }
+  canvas { display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.4); background:#4a1418; touch-action:none; }
+  .overlay {
+    position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center; padding:22px;
+    background:rgba(60,14,16,.94); z-index:5;
+  }
+  .overlay h2 { font-size:clamp(1.3rem,5vw,1.8rem); color:#ffd94a; }
+  .overlay p { font-size:clamp(.9rem,3.4vw,1.02rem); line-height:1.5; max-width:36ch; }
+  .overlay .big { font-size:2.6rem; }
+  button.play {
+    font-family:inherit; font-size:1.15rem; font-weight:700; color:#7a1f2b;
+    background:linear-gradient(180deg,#ffd94a,#ffaf3c); border:none; border-radius:999px;
+    padding:13px 42px; cursor:pointer; box-shadow:0 5px 0 #b8770b, 0 8px 18px rgba(0,0,0,.35);
+    transition:transform .08s;
+  }
+  button.play:active { transform:translateY(3px); box-shadow:0 2px 0 #b8770b; }
+  #toast {
+    position:absolute; left:50%; top:26%; transform:translate(-50%,-50%);
+    background:rgba(0,0,0,.82); padding:10px 18px; border-radius:14px; font-size:.98rem;
+    max-width:88%; text-align:center; z-index:4; opacity:0; transition:opacity .25s; pointer-events:none;
+  }
+  #toast.show { opacity:1; }
+  footer { margin-top:12px; font-size:.72rem; opacity:.85; text-align:center; line-height:1.5; max-width:430px; }
+  .kicker {font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#fff9;text-align:center;margin:4px 0}
+  h1{letter-spacing:-.035em;line-height:1.15;margin:2px 0 10px;}
+  @media(max-width:390px){.toolbar button{padding:5px 8px}}
+  .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;width:min(96vw,430px);font-size:.82rem;color:#fff;font-weight:650}
+  .toolbar button {font:inherit;min-height:44px;padding:6px 14px;border:1px solid #ffffff66;border-radius:999px;color:#fff;background:#0007;cursor:pointer}
+  @media(max-width:440px){.toolbar{gap:6px;font-size:.75rem}.toolbar button{padding:5px 9px}}
+  @media(max-width:350px){.toolbar{flex-wrap:wrap;justify-content:center}.toolbar button{padding:4px 8px}}
+  @media(max-width:350px){.toolbar{gap:7px}.toolbar button{padding-left:8px;padding-right:8px}}
+  button:focus-visible {outline:3px solid white;outline-offset:3px}
+  #wrap {width:min(96vw,430px)}
+  .overlay {overflow:auto;}
+  .big svg {width:49px;height:49px;display:block}
+  #clock{white-space:nowrap}
+  .toolbar button{white-space:nowrap;}
+  .overlay p {line-height:1.4}
+  @media(max-width:360px){.overlay{gap:10px;padding:16px}.overlay .big{font-size:2rem}.overlay p{font-size:.88rem}h1{font-size:1.08rem}}
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="kicker">REPASALANDIA · <span class="domain">repasalandia.es</span><br>VALENCIÀ · ARCADE · 5é</div>
+<h1>La cursa de l'accentuació</h1>
+<div id="wrap">
+  <canvas id="game" width="420" height="514"></canvas>
+  <div id="toast" role="status"></div>
+  <div id="menu" class="overlay">
+    <div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="38" cy="9" r="6" fill="#ffdb6a"/><path d="m22 25 12-9 10 10 10-3m-21-6-9 19 15 8-6 14m-9-22-9 16H5" fill="none" stroke="#ffdb6a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>La cursa de l'accentuació</h2>
+    <p>Corre pels tres carrils i passa <b>sempre per la paraula escrita correctament</b>.<br><br>
+    Perds una vida si passes per una forma incorrecta. Supera 5 portes per volta i completa les 5 voltes.<br><br>
+    Canvia de carril amb les fletxes o tocant la pista. Esquiva les tanques o salta amb espai.</p>
+    <button class="play" id="btnStart">A JUGAR!</button>
+  </div>
+  <div id="over" class="overlay hidden">
+    <div class="big" id="medalEmoji">●</div>
+    <h2>Fi de la cursa!</h2>
+    <p id="finalText"></p>
+    <button class="play" id="btnAgain">Torna a jugar</button>
+  </div>
+</div>
+<div class="toolbar"><button type="button" id="pace" aria-pressed="false">Ritme: normal</button><span id="clock">Temps 0:00</span><button id="jump" type="button">Salta</button><button id="pause" type="button" disabled>Pausa</button></div>
+<footer>Repasalandia · repasalandia.es<br>Joc creat per Cristian amb ajuda de la IA · c.yustevalero@edu.gva.es</footer>
+<script>
+(function(){
+"use strict";
+var W=420,H=514;
+var LANES=[W/6,W/2,W*5/6];
+var RUNNER_Y=H-110;
+var cvs=document.getElementById('game'),ctx=cvs.getContext('2d');
+
+var R_ESD="És una paraula esdrúixola: sempre porta accent.";
+var R_AGV="És aguda acabada en vocal: porta accent.";
+var R_AGS="És aguda acabada en vocal seguida de -s: porta accent.";
+var R_PLC="És plana i no acaba en vocal, vocal seguida de -s, -en ni -in: porta accent.";
+var R_PLV="És plana acabada en vocal: no porta accent.";
+var R_AGR="És aguda acabada en -r: no porta accent.";
+
+var ITEMS=[
+ {c:"música",w:["músíca","musíca"],r:R_ESD},
+ {c:"història",w:["hístoria","historía"],r:R_ESD},
+ {c:"màquina",w:["màquína","maquína"],r:R_ESD},
+ {c:"pàgina",w:["pàgína","pagína"],r:R_ESD},
+ {c:"càmera",w:["camera","camerà"],r:R_ESD},
+ {c:"mèdic",w:["medic","médic"],r:R_PLC},
+ {c:"pel·lícula",w:["pel·licula","pel·liculà"],r:R_ESD},
+ {c:"camí",w:["cami","càmi"],r:R_AGV},
+ {c:"cançó",w:["canço","cançò"],r:R_AGV},
+ {c:"estació",w:["estacio","èstacio"],r:R_AGV},
+ {c:"atenció",w:["atèncio","atenciò"],r:R_AGV},
+ {c:"televisió",w:["televisio","telèvisio"],r:R_AGV},
+ {c:"meló",w:["melò","mèlo"],r:R_AGV},
+ {c:"sofà",w:["sofa","sòfa"],r:R_AGV},
+ {c:"balcó",w:["balco","bàlco"],r:R_AGV},
+ {c:"avió",w:["avio","àvio"],r:R_AGV},
+ {c:"camió",w:["camio","càmio"],r:R_AGV},
+ {c:"també",w:["tambe","tàmbe"],r:R_AGV},
+ {c:"perquè",w:["perque","pèrque"],r:R_AGV},
+ {c:"però",w:["pero","pèro"],r:R_AGV},
+ {c:"això",w:["aixo","àixo"],r:R_AGV},
+ {c:"després",w:["despres","dèspres"],r:R_AGS},
+ {c:"fàcil",w:["facil","facíl"],r:R_PLC},
+ {c:"difícil",w:["dificil","dificíl"],r:R_PLC},
+ {c:"ràpid",w:["rapid","rapíd"],r:R_PLC},
+ {c:"àcid",w:["acid","acíd"],r:R_PLC},
+ {c:"títol",w:["titol","titól"],r:R_PLC},
+ {c:"túnel",w:["tunel","tunèl"],r:R_PLC},
+ {c:"núvol",w:["nuvol","nuvól"],r:R_PLC},
+ {c:"àngel",w:["angel","angél"],r:R_PLC},
+ {c:"màgia",w:["magia","magià"],r:R_ESD},
+ {c:"ciència",w:["ciencia","ciencià"],r:R_ESD},
+ {c:"consciència",w:["conscìencia","consciëncia"],r:R_ESD},
+ {c:"aigua",w:["àigua","aiguà"],r:R_PLV},
+ {c:"escola",w:["èscola","escolà"],r:R_PLV},
+ {c:"finestra",w:["finèstra","finestrà"],r:R_PLV},
+ {c:"llibre",w:["llíbre","llibré"],r:R_PLV},
+ {c:"paraigua",w:["paràigua","paraiguà"],r:R_PLV},
+ {c:"guitarra",w:["guitàrra","guitarrà"],r:R_PLV},
+ {c:"ordinador",w:["ordinàdor","ordinadór"],r:R_AGR}
+];
+
+var MEDALS=[{min:250,e:'●',t:"Medalla d'OR! Domines l'accentuació."},
+            {min:150, e:'◈',t:'Medalla de PLATA! Molt bon treball.'},
+            {min:50,e:'◆',t:'Medalla de bronze. Continua practicant.'},{min:0, e:'↻',t:'Torna-ho a provar. Cada partida és diferent.'}];
+var PRAISE=['Molt bé!','Genial!','Efectiu!','Imparable!','Excel·lent!'];
+
+var jumpEnd=0, hurdles=[], cleared, lane, gates, score, lives, speed, gap, dist, lastGate, running, lastTs, usedItems;
+
+function rand(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+
+function reset(){
+  cleared=0; lane=1; gates=[]; hurdles=[]; jumpEnd=0; score=0; lives=3; speed=2.1; gap=245; dist=240; lastGate=0; usedItems=[];
+}
+
+function spawnGate(){
+  var pool=[];
+  for(var i=0;i<ITEMS.length;i++) if(usedItems.indexOf(i)<0) pool.push(i);
+  if(!pool.length) usedItems=[];
+  if(!pool.length){ for(var j=0;j<ITEMS.length;j++) pool.push(j); }
+  var idx=pool[rand(0,pool.length-1)];
+  usedItems.push(idx);
+  var it=ITEMS[idx];
+  var words=[it.c,it.w[0],it.w[1]];
+  for(var s=words.length-1;s>0;s--){ var j2=rand(0,s); var t=words[s]; words[s]=words[j2]; words[j2]=t; }
+  gates.push({y:-60,words:words,correct:words.indexOf(it.c),item:it,passed:false});
+  if(cleared>=2) hurdles.push({y:-60+132,lane:rand(0,2),passed:false});
+}
+
+function toast(msg,ms){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');}, ms||1700);
+}
+
+function loseLife(msg){
+  lives--;
+  toast(msg,2100);
+  if(lives<=0) gameOver();
+}
+
+function move(d){
+  if(!running||paused) return;
+  lane=Math.max(0,Math.min(2,lane+d));
+}
+
+function jump(){if(running&&!paused&&elapsed>=jumpEnd)jumpEnd=elapsed+600;}
+document.getElementById('jump').onclick=jump;
+function update(delta){
+  for(var h of hurdles){h.y+=speed*delta;if(!h.passed&&h.y>=RUNNER_Y){h.passed=true;if(lane===h.lane&&elapsed>=jumpEnd){loseLife('Has entropessat amb una tanca.');if(!running)return;}}}
+  hurdles=hurdles.filter(h=>h.y<H+40);
+  dist+=speed*delta;
+  if(dist-lastGate>gap){ lastGate=dist; spawnGate(); }
+  for(var i=gates.length-1;i>=0;i--){
+    var g=gates[i];
+    g.y+=speed*delta;
+    if(!g.passed && g.y>=RUNNER_Y){
+      g.passed=true;
+      if(lane===g.correct){
+        score+=10; cleared++;
+        if(cleared===25){gameOver(true);return;}
+        toast(PRAISE[rand(0,PRAISE.length-1)]+' +10',800);
+        if(cleared%5===0){speed+=0.28;gap-=9;}
+      } else {
+        loseLife('La forma correcta és «'+g.item.c+'». '+g.item.r);
+        if(!running) return;
+      }
+    }
+    if(g.y>H+60) gates.splice(i,1);
+  }
+}
+
+function drawHeart(x,y,s,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.beginPath();
+  ctx.moveTo(0,3);
+  ctx.bezierCurveTo(-5,-3,-10,1,0,10);
+  ctx.bezierCurveTo(10,1,5,-3,0,3);
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
+}
+
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function draw(){
+  // track
+  ctx.fillStyle='#5d1a1e'; ctx.fillRect(0,0,W,H);
+  // HUD
+  ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(0,0,W,44);
+  ctx.fillStyle='#fff'; ctx.font='700 16px system-ui'; ctx.textAlign='left';
+  ctx.fillText('Punts: '+score,12,29);
+  ctx.textAlign='center'; ctx.fillStyle='#ffd94a';
+  ctx.fillText('Volta '+Math.min(5,1+Math.floor(cleared/5))+'/5',W/2,29);
+  for(var i=0;i<3;i++) drawHeart(W-26-i*26,18,1.5,i<lives?'#ff8a9a':'#6a3a3e');
+  // lanes
+  for(var l=0;l<3;l++){
+    ctx.fillStyle=l===lane?'rgba(255,217,74,.10)':'rgba(255,255,255,.03)';
+    ctx.fillRect(l*(W/3)+2,44,W/3-4,H-44);
+    if(l<2){
+      ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.lineWidth=2; ctx.setLineDash([14,14]);
+      ctx.beginPath(); ctx.moveTo((l+1)*(W/3),44); ctx.lineTo((l+1)*(W/3),H); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+  // gates
+  for(var gi=0;gi<gates.length;gi++){
+    var g=gates[gi];
+    if(g.y<68)continue;
+    for(var k=0;k<3;k++){
+      var gw=W/3-16, gx=k*(W/3)+8;
+      roundRect(gx,g.y-22,gw,44,10);
+      ctx.fillStyle=g.passed&&k===g.correct?'#7ddb4f':'rgba(255,255,255,.94)';
+      ctx.fill();
+      ctx.lineWidth=2; ctx.strokeStyle='#b3382e'; ctx.stroke();
+      ctx.fillStyle='#5d1a1e';
+      ctx.font='700 '+(g.words[k].length>9?14:19)+'px system-ui';
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.fillText(g.words[k],gx+gw/2,g.y+1);
+    }
+  }
+  ctx.textBaseline='alphabetic';
+  for(var h of hurdles){
+    const hx=LANES[h.lane];ctx.fillStyle='#401219';roundRect(hx-37,h.y-11,74,24,5);ctx.fill();
+    ctx.fillStyle='#ffbb57';for(let j=0;j<5;j++)ctx.fillRect(hx-30+j*13,h.y-4,7,8);
+  }
+  // runner
+  var rx=LANES[lane];
+  ctx.save(); ctx.translate(rx,RUNNER_Y-(elapsed<jumpEnd?20+Math.sin((jumpEnd-elapsed)/600*Math.PI)*27:0));
+  // shadow
+  ctx.fillStyle='rgba(0,0,0,.3)';
+  ctx.beginPath(); ctx.ellipse(0,26,20,6,0,0,Math.PI*2); ctx.fill();
+  // body
+  ctx.fillStyle='#ffd94a';
+  ctx.beginPath(); ctx.arc(0,-6,14,0,Math.PI*2); ctx.fill(); // head
+  roundRect(-11,8,22,26,9); ctx.fill(); // torso
+  // eyes
+  ctx.fillStyle='#5d1a1e';
+  ctx.beginPath(); ctx.arc(-5,-8,2.4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(5,-8,2.4,0,Math.PI*2); ctx.fill();
+  // legs (running)
+  var t=Date.now()/120;
+  ctx.strokeStyle='#ffd94a'; ctx.lineWidth=6; ctx.lineCap='round';
+  ctx.beginPath(); ctx.moveTo(-4,32); ctx.lineTo(-4+Math.sin(t)*10,48); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(4,32); ctx.lineTo(4-Math.sin(t)*10,48); ctx.stroke();
+  ctx.restore();
+}
+
+var paused=false, elapsed=0, motion=1;
+var paceBtn=document.getElementById('pace');
+paceBtn.addEventListener('click',()=>{motion=motion===1?.64:1;paceBtn.setAttribute('aria-pressed',String(motion!==1));paceBtn.textContent=motion===1?'Ritme: normal':'Ritme: tranquil';});
+var pauseBtn=document.getElementById('pause'), clock=document.getElementById('clock');
+function setClock(){var sec=Math.floor(elapsed/1000); clock.textContent='Temps '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function togglePause(){if(!running) return; paused=!paused; lastTs=0; pauseBtn.textContent=paused?'Continua':'Pausa'; if(!paused){document.getElementById('toast').classList.remove('show');}else toast('Partida en pausa',700);}
+pauseBtn.addEventListener('click',togglePause);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused)togglePause();});
+window.addEventListener('blur',function(){if(running&&!paused)togglePause();});
+
+function loop(ts){
+  if(!running) return;
+  if(paused){requestAnimationFrame(loop);return;}
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(ts-lastTs,70); elapsed+=dt;setClock(); lastTs=ts;
+  var steps=dt*motion/16.667;
+  update(steps);
+  draw();
+  if(running) requestAnimationFrame(loop);
+}
+
+function gameOver(won){
+  pauseBtn.disabled=true;
+  running=false;
+  var m=MEDALS[2];
+  for(var i=0;i<MEDALS.length;i++) if(score>=MEDALS[i].min){ m=MEDALS[i]; break; }
+  document.getElementById('medalEmoji').textContent=m.e;
+  document.getElementById('finalText').innerHTML='Puntuació: <b>'+score+'</b><br>'+clock.textContent+'<br>'+m.t;
+  document.getElementById('over').classList.remove('hidden');
+  document.querySelector('#over h2').textContent=won?'Meta aconseguida!':'Fi de la partida';
+  document.getElementById('btnAgain').focus({preventScroll:true});
+}
+
+function start(){
+  if(running) return;
+  paused=false; elapsed=0;setClock();pauseBtn.disabled=false;pauseBtn.textContent='Pausa';
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('over').classList.add('hidden');
+  reset(); running=true; lastTs=0;
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('btnStart').addEventListener('click',start);
+document.getElementById('btnAgain').addEventListener('click',start);
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){move(-1);e.preventDefault();}
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){move(1);e.preventDefault();}
+  if(e.code==='Space'&&running&&e.target.tagName!=='BUTTON'){jump();e.preventDefault();}
+  if((e.key===' '||e.key==='Enter')&&!running&&e.target.tagName!=='BUTTON'){start();e.preventDefault();}
+});
+cvs.addEventListener('pointerdown',function(e){
+  var r=cvs.getBoundingClientRect();
+  var cx=(e.clientX-r.left)*(W/r.width);
+  if(running&&!paused) lane=Math.max(0,Math.min(2,Math.floor(3*cx/W)));
+  e.preventDefault();
+});
+
+reset();
+draw();
+})();
+</script>
+</body>
+</html>

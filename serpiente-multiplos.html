@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La serpiente de los múltiplos · Repasalandia</title>
+<style>
+  .domain{letter-spacing:.015em;text-transform:none;color:#d7f3ff;font-weight:850;}
+  .kicker,header p{line-height:1.5;}
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body {
+    font-family:system-ui, sans-serif;
+    background:linear-gradient(160deg,#0e3b2e 0%,#125c43 55%,#1b7a55 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+    min-height:100vh; padding:10px 6px 14px; color:#fff; touch-action:manipulation;
+  }
+  h1 { font-size:clamp(1.15rem,4.5vw,1.7rem); text-align:center; margin:4px 0 8px; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+  #wrap { position:relative; width:min(96vw,430px); }
+  canvas { display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.4); background:#0b2e23; touch-action:none; }
+  .overlay {
+    position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center; padding:22px;
+    background:rgba(6,32,24,.93); z-index:5;
+  }
+  .overlay h2 { font-size:clamp(1.3rem,5vw,1.8rem); color:#ffe27a; }
+  .overlay p { font-size:clamp(.9rem,3.4vw,1.02rem); line-height:1.5; max-width:34ch; }
+  .overlay .big { font-size:2.6rem; }
+  button.play {
+    font-family:inherit; font-size:1.15rem; font-weight:700; color:#0b3d2c;
+    background:linear-gradient(180deg,#ffe27a,#ffc93c); border:none; border-radius:999px;
+    padding:13px 42px; cursor:pointer; box-shadow:0 5px 0 #b8860b, 0 8px 18px rgba(0,0,0,.35);
+    transition:transform .08s;
+  }
+  button.play:active { transform:translateY(3px); box-shadow:0 2px 0 #b8860b; }
+  #toast {
+    position:absolute; left:50%; top:38%; transform:translate(-50%,-50%);
+    background:rgba(0,0,0,.78); padding:10px 18px; border-radius:14px; font-size:1.02rem;
+    max-width:86%; text-align:center; z-index:4; opacity:0; transition:opacity .25s; pointer-events:none;
+  }
+  #toast.show { opacity:1; }
+  #pad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:216px; margin:10px auto 0; }
+  #pad button {
+    font-family:inherit; font-size:1.25rem; padding:9px 0; border:none; border-radius:12px;
+    background:rgba(255,255,255,.16); color:#fff; cursor:pointer; user-select:none; touch-action:manipulation;
+  }
+  #pad button:active { background:rgba(255,255,255,.38); }
+  #pad{grid-template-columns:repeat(4,1fr)} #pad .up{grid-column:2} #pad .l{grid-column:1;grid-row:1} #pad .r{grid-column:4;grid-row:1} #pad .d{grid-column:3;grid-row:1}
+  footer { margin-top:12px; font-size:.72rem; opacity:.85; text-align:center; line-height:1.5; max-width:430px; }
+  .kicker {font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#fff9;text-align:center;margin:4px 0}
+  h1{letter-spacing:-.035em;line-height:1.15;margin:2px 0 10px;}
+  .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;width:min(96vw,430px);font-size:.82rem;color:#fff;font-weight:650}
+  .toolbar button {font:inherit;min-height:44px;padding:6px 14px;border:1px solid #ffffff66;border-radius:999px;color:#fff;background:#0007;cursor:pointer}
+  @media(max-width:350px){.toolbar{gap:7px}.toolbar button{padding-left:8px;padding-right:8px}}
+  button:focus-visible {outline:3px solid white;outline-offset:3px}
+  #wrap {width:min(96vw,430px)}
+  .overlay {overflow:auto;}
+  .big svg {width:49px;height:49px;display:block}
+  #clock{white-space:nowrap}
+  .toolbar button{white-space:nowrap;}
+  #pad button {min-height:44px}
+  .overlay p {line-height:1.4}
+  @media(max-width:360px){.overlay{gap:10px;padding:16px}.overlay .big{font-size:2rem}.overlay p{font-size:.88rem}h1{font-size:1.08rem}}
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="kicker">REPASALANDIA · <span class="domain">repasalandia.es</span><br>MATEMÁTICAS · ARCADE · 5.º</div>
+<h1>La serpiente de los múltiplos</h1>
+<div id="wrap">
+  <canvas id="game" width="408" height="620"></canvas>
+  <div id="toast" role="status"></div>
+  <div id="menu" class="overlay">
+    <div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 49h28c14 0 14-15 0-15H26c-14 0-14-16 0-16h18" fill="none" stroke="#89eb70" stroke-width="10" stroke-linecap="round"/><rect x="39" y="9" width="19" height="18" rx="7" fill="#89eb70"/><circle cx="51" cy="14" r="2.3" fill="#133723"/><circle cx="51" cy="22" r="2.3" fill="#133723"/></svg></div>
+    <h2>La serpiente de los múltiplos</h2>
+    <p>Guía a la serpiente y come <b>solo los números de la misión</b>: busca múltiplos o divisores según indique el tablero.<br><br>
+    Recoge 5 números por nivel para llegar a la meta. Cuidado con los números trampa, los muros y tu propia cola.<br><br>
+    Usa las flechas, los botones o desliza el dedo. El movimiento empieza en cuanto elijas una dirección.</p>
+    <button class="play" id="btnStart">¡A JUGAR!</button>
+  </div>
+  <div id="over" class="overlay hidden">
+    <div class="big" id="medalEmoji">●</div>
+    <h2>¡Fin del juego!</h2>
+    <p id="finalText"></p>
+    <button class="play" id="btnAgain">Jugar otra vez</button>
+  </div>
+</div>
+<div id="pad">
+  <button class="up" data-d="up" aria-label="Arriba">▲</button>
+  <button class="l" data-d="left" aria-label="Izquierda">◀</button>
+  <button class="r" data-d="right" aria-label="Derecha">▶</button>
+  <button class="d" data-d="down" aria-label="Abajo">▼</button>
+</div>
+<div class="toolbar"><button type="button" id="pace" aria-pressed="false">Ritmo: normal</button><span id="clock">Tiempo 0:00</span><button id="pause" type="button" disabled>Pausa</button></div>
+<footer>Repasalandia · repasalandia.es<br>Juego creado por Cristian con ayuda de la IA · c.yustevalero@edu.gva.es</footer>
+<script>
+(function(){
+"use strict";
+var COLS=15, ROWS=12, CELL=28;
+var HUD_H=154;
+var cvs=document.getElementById('game'), ctx=cvs.getContext('2d');
+var W=COLS*CELL, H=HUD_H+ROWS*CELL;
+cvs.width=W; cvs.height=H;
+
+var TARGETS=[[2,3,5],[4,6,7],[18,24,30],[8,9,11],[36,42,48]], ready=false;
+var MEDALS=[{min:250,e:'●',t:'¡Medalla de ORO! Eres un crack de los múltiplos.'},
+            {min:150,e:'◈',t:'¡Medalla de PLATA! Muy buen trabajo.'},
+            {min:50,e:'◆',t:'Medalla de bronce. Sigue practicando.'},{min:0, e:'↻',t:'Vuelve a intentarlo. Cada partida es distinta.'}];
+var PRAISE=['¡Genial!','¡Muy bien!','¡Increíble!','¡Eres una máquina!','¡Fantástico!'];
+
+var snake, dir, nextDir, pellets, target, score, lives, level, correctStreak, stepMs, alive, acc, lastTs, running;
+
+function rand(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+
+function resetGame(){
+  snake=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];
+  dir={x:1,y:0}; nextDir={x:1,y:0};
+  score=0; lives=3; level=0; correctStreak=0;
+  stepMs=300; alive=true; acc=0; ready=false;
+  newRound();
+}
+
+function freeCell(){
+  var x,y,ok,tries=0;
+  do{
+    ok=true; x=rand(0,COLS-1); y=rand(0,ROWS-1); tries++;
+    for(var i=0;i<snake.length;i++) if(snake[i].x===x&&snake[i].y===y){ok=false;break;}
+    if(ok) for(var j=0;j<pellets.length;j++) if(pellets[j].x===x&&pellets[j].y===y){ok=false;break;}
+  }while(!ok&&tries<200);
+  return {x:x,y:y};
+}
+
+function newRound(){
+  var group=TARGETS[level], options=group.filter(function(n){return n!==target;});
+  target=options[rand(0,options.length-1)];
+  var yes=[],no=[];
+  for(var i=2;i<=99;i++) ((level===2||level===4 ? target%i===0 : i%target===0)?yes:no).push(i);
+  var correct=yes[rand(0,yes.length-1)], first=no.splice(rand(0,no.length-1),1)[0];
+  var vals=[correct,first,no[rand(0,no.length-1)]];
+  // shuffle values
+  for(var i=vals.length-1;i>0;i--){ var j=rand(0,i); var t=vals[i]; vals[i]=vals[j]; vals[j]=t; }
+  pellets=[];
+  for(var k=0;k<3;k++){ var c=freeCell(); pellets.push({x:c.x,y:c.y,v:vals[k],ok:vals[k]===correct}); }
+}
+
+function toast(msg,ms){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');}, ms||1400);
+}
+
+function setDir(d){
+  if(!running||paused||!alive) return;
+  var nd={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];
+  if(!nd) return;
+  if(nd.x===-dir.x&&nd.y===-dir.y) return; // no reverse
+  nextDir=nd; ready=true;
+}
+
+function loseLife(msg){
+  lives--;
+  toast(msg,1600);
+  if(lives<=0){ gameOver(); return; }
+  // reset snake to center
+  snake=[{x:8,y:6},{x:7,y:6},{x:6,y:6}];
+  dir={x:1,y:0}; nextDir={x:1,y:0};
+  ready=false; acc=0; newRound();
+}
+
+function step(){
+  dir=nextDir;
+  var head={x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS){ loseLife('¡Chocaste con la pared!'); return; }
+  for(var i=0;i<snake.length-1;i++) if(snake[i].x===head.x&&snake[i].y===head.y){ loseLife('¡Te mordiste la cola!'); return; }
+  snake.unshift(head);
+  var ate=false;
+  for(var p=0;p<pellets.length;p++){
+    if(pellets[p].x===head.x&&pellets[p].y===head.y){
+      ate=true;
+      if(pellets[p].ok){
+        score+=10; correctStreak++;
+        if(correctStreak===25){gameOver(true);return;}
+        if(correctStreak%5===0){
+          level++;
+          stepMs=300-level*22;
+          toast(PRAISE[rand(0,PRAISE.length-1)]+' Nivel '+(level+1),1800);
+        } else {
+          toast('+10 · '+pellets[p].v+((level===2||level===4)?' sí divide a ':' es múltiplo de ')+target,900);
+        }
+        newRound();
+      } else {
+        snake.pop();
+        loseLife(pellets[p].v+((level===2||level===4)?' no divide a ':' no es múltiplo de ')+target+'.');
+      }
+      break;
+    }
+  }
+  if(!ate) snake.pop();
+}
+
+function drawHeart(x,y,s,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.beginPath();
+  ctx.moveTo(0,3);
+  ctx.bezierCurveTo(-5,-3,-10,1,0,10);
+  ctx.bezierCurveTo(10,1,5,-3,0,3);
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
+}
+
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // HUD
+  ctx.fillStyle='#082018'; ctx.fillRect(0,0,W,HUD_H);
+  ctx.fillStyle='#ffe27a'; ctx.textAlign='center';
+  ctx.font='700 21px system-ui';
+  ctx.fillText(((level===2||level===4)?'Come los divisores de…':'Come los múltiplos de…'), W/2, 34);
+  ctx.font='700 52px system-ui';
+  ctx.fillText(String(target), W/2, 92);
+  if(!ready){ctx.font='600 15px system-ui';ctx.fillText('Pulsa una flecha para moverte',W/2,111);}
+  ctx.font='400 17px system-ui'; ctx.fillStyle='#fff'; ctx.textAlign='left';
+  ctx.fillText('Puntos: '+score, 14, 132);
+  ctx.textAlign='right'; ctx.fillText('Nivel '+(level+1)+'/5', W-14, 132);
+  for(var i=0;i<3;i++) drawHeart(W-24-i*26, 140, 1.5, i<lives?'#ff5a76':'#3a5248');
+  // board
+  ctx.save(); ctx.translate(0,HUD_H);
+  for(var y=0;y<ROWS;y++) for(var x=0;x<COLS;x++){
+    ctx.fillStyle=((x+y)%2===0)?'#0d3a2b':'#0b3427';
+    ctx.fillRect(x*CELL,y*CELL,CELL,CELL);
+  }
+  // pellets
+  for(var p=0;p<pellets.length;p++){
+    var pl=pellets[p], cx=pl.x*CELL+CELL/2, cy=pl.y*CELL+CELL/2;
+    ctx.beginPath(); ctx.arc(cx,cy,CELL*0.46,0,Math.PI*2);
+    ctx.fillStyle='#ffd94a'; ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle='rgba(0,0,0,.3)'; ctx.stroke();
+    ctx.fillStyle='#222'; ctx.font='700 '+(pl.v<10?17:15)+'px system-ui';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(String(pl.v),cx,cy+1);
+  }
+  ctx.textBaseline='alphabetic';
+  // snake
+  for(var s=snake.length-1;s>=0;s--){
+    var seg=snake[s];
+    var green=s===0?'#7ddb4f':'#4fae3a';
+    ctx.fillStyle=green;
+    roundRect(seg.x*CELL+2,seg.y*CELL+2,CELL-4,CELL-4,s===0?8:6); ctx.fill();
+    if(s===0){
+      ctx.fillStyle='#0b2e23';
+      var ex=seg.x*CELL+CELL/2+dir.x*5, ey=seg.y*CELL+CELL/2+dir.y*5;
+      ctx.beginPath(); ctx.arc(ex-3*dir.y,ey-3*dir.x,2.4,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(ex+3*dir.y,ey+3*dir.x,2.4,0,Math.PI*2); ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+
+var paused=false, elapsed=0, motion=1;
+var paceBtn=document.getElementById('pace');
+paceBtn.addEventListener('click',()=>{motion=motion===1?.64:1;paceBtn.setAttribute('aria-pressed',String(motion!==1));paceBtn.textContent=motion===1?'Ritmo: normal':'Ritmo: tranquilo';});
+var pauseBtn=document.getElementById('pause'), clock=document.getElementById('clock');
+function setClock(){var sec=Math.floor(elapsed/1000); clock.textContent='Tiempo '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function togglePause(){if(!running) return; paused=!paused; lastTs=0; pauseBtn.textContent=paused?'Continuar':'Pausa'; if(!paused){document.getElementById('toast').classList.remove('show');}else toast('Partida en pausa',700);}
+pauseBtn.addEventListener('click',togglePause);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused)togglePause();});
+window.addEventListener('blur',function(){if(running&&!paused)togglePause();});
+
+function loop(ts){
+  if(!running) return;
+  if(paused||!ready){draw();requestAnimationFrame(loop);return;}
+  if(!lastTs) lastTs=ts;
+  var frame=Math.min(ts-lastTs,70); elapsed+=frame; setClock(); acc+=frame*motion; lastTs=ts;
+  while(acc>=stepMs){ acc-=stepMs; if(alive){ step(); } draw(); if(!alive) break; }
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function gameOver(won){
+  pauseBtn.disabled=true;
+  alive=false; running=false;
+  var m=MEDALS[2];
+  for(var i=0;i<MEDALS.length;i++) if(score>=MEDALS[i].min){ m=MEDALS[i]; break; }
+  document.getElementById('medalEmoji').textContent=m.e;
+  document.getElementById('finalText').innerHTML='Puntuación: <b>'+score+'</b><br>'+clock.textContent+'<br>'+m.t;
+  document.getElementById('over').classList.remove('hidden');
+  document.querySelector('#over h2').textContent=won?'¡Reto superado!':'Fin de la partida';
+  document.getElementById('btnAgain').focus({preventScroll:true});
+  draw();
+}
+
+function start(){
+  if(running) return;
+  paused=false; elapsed=0;setClock();pauseBtn.disabled=false;pauseBtn.textContent='Pausa';
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('over').classList.add('hidden');
+  resetGame(); running=true; lastTs=0;
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('btnStart').addEventListener('click',start);
+document.getElementById('btnAgain').addEventListener('click',start);
+document.querySelectorAll('#pad button').forEach(function(b){
+  b.addEventListener('click',function(){setDir(b.dataset.d);});
+});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowUp'||k==='w'||k==='W'){setDir('up');e.preventDefault();}
+  else if(k==='ArrowDown'||k==='s'||k==='S'){setDir('down');e.preventDefault();}
+  else if(k==='ArrowLeft'||k==='a'||k==='A'){setDir('left');e.preventDefault();}
+  else if(k==='ArrowRight'||k==='d'||k==='D'){setDir('right');e.preventDefault();}
+  else if((k===' '||k==='Enter')&&!running&&e.target.tagName!=='BUTTON'){start();e.preventDefault();}
+});
+// swipe
+var tsx=0,tsy=0;
+cvs.addEventListener('touchstart',function(e){ tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; },{passive:true});
+cvs.addEventListener('touchmove',function(e){
+  var dx=e.touches[0].clientX-tsx, dy=e.touches[0].clientY-tsy;
+  if(Math.abs(dx)<24&&Math.abs(dy)<24) return;
+  if(Math.abs(dx)>Math.abs(dy)) setDir(dx>0?'right':'left'); else setDir(dy>0?'down':'up');
+  tsx=e.touches[0].clientX; tsy=e.touches[0].clientY; e.preventDefault();
+},{passive:false});
+
+resetGame();
+draw();
+})();
+</script>
+</body>
+</html>

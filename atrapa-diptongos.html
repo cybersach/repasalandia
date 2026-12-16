@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atrapa diptongos · Repasalandia</title>
+<style>
+  .domain{letter-spacing:.015em;text-transform:none;color:#d7f3ff;font-weight:850;}
+  .kicker,header p{line-height:1.5;}
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family:system-ui, sans-serif;
+    background:linear-gradient(160deg,#2b1055 0%,#4a2a85 55%,#7597de 100%);
+    display:flex; flex-direction:column; align-items:center;
+    min-height:100vh; padding:10px 6px 14px; color:#fff; touch-action:manipulation;
+  }
+  h1 { font-size:clamp(1.15rem,4.5vw,1.7rem); text-align:center; margin:4px 0 8px; text-shadow:0 2px 6px rgba(0,0,0,.35); }
+  #wrap { position:relative; width:min(96vw,430px); }
+  canvas { display:block; width:100%; height:auto; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.4); background:#1b0f38; touch-action:none; }
+  .overlay {
+    position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:14px; text-align:center; padding:22px;
+    background:rgba(20,10,45,.94); z-index:5;
+  }
+  .overlay h2 { font-size:clamp(1.3rem,5vw,1.8rem); color:#ffd94a; }
+  .overlay p { font-size:clamp(.9rem,3.4vw,1.02rem); line-height:1.5; max-width:34ch; }
+  .overlay .big { font-size:2.6rem; }
+  button.play {
+    font-family:inherit; font-size:1.15rem; font-weight:700; color:#3a1c71;
+    background:linear-gradient(180deg,#ffd94a,#ffaf3c); border:none; border-radius:999px;
+    padding:13px 42px; cursor:pointer; box-shadow:0 5px 0 #b8770b, 0 8px 18px rgba(0,0,0,.35);
+    transition:transform .08s;
+  }
+  button.play:active { transform:translateY(3px); box-shadow:0 2px 0 #b8770b; }
+  #toast {
+    position:absolute; left:50%; top:30%; transform:translate(-50%,-50%);
+    background:rgba(0,0,0,.8); padding:10px 18px; border-radius:14px; font-size:1rem;
+    max-width:88%; text-align:center; z-index:4; opacity:0; transition:opacity .25s; pointer-events:none;
+  }
+  #toast.show { opacity:1; }
+  footer { margin-top:12px; font-size:.72rem; opacity:.85; text-align:center; line-height:1.5; max-width:430px; }
+  .kicker {font-size:.68rem;font-weight:850;letter-spacing:.13em;color:#fff9;text-align:center;margin:4px 0}
+  h1{letter-spacing:-.035em;line-height:1.15;margin:2px 0 10px;}
+  .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 0;width:min(96vw,430px);font-size:.82rem;color:#fff;font-weight:650}
+  .toolbar button {font:inherit;min-height:44px;padding:6px 14px;border:1px solid #ffffff66;border-radius:999px;color:#fff;background:#0007;cursor:pointer}
+  @media(max-width:350px){.toolbar{gap:7px}.toolbar button{padding-left:8px;padding-right:8px}}
+  button:focus-visible {outline:3px solid white;outline-offset:3px}
+  #wrap {width:min(96vw,430px)}
+  .overlay {overflow:auto;}
+  .big svg {width:49px;height:49px;display:block}
+  #clock{white-space:nowrap}
+  .toolbar button{white-space:nowrap;}
+  .overlay p {line-height:1.4}
+  @media(max-width:360px){.overlay{gap:10px;padding:16px}.overlay .big{font-size:2rem}.overlay p{font-size:.88rem}h1{font-size:1.08rem}}
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="kicker">REPASALANDIA · <span class="domain">repasalandia.es</span><br>CASTELLANO · ARCADE · 5.º</div>
+<h1>Atrapa diptongos</h1>
+<div id="wrap">
+  <canvas id="game" width="420" height="514"></canvas>
+  <div id="toast" role="status"></div>
+  <div id="menu" class="overlay">
+    <div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 35a20 20 0 0 1 40 0" fill="none" stroke="#ffd689" stroke-width="5"/><path d="M6 33h52l-5 20a6 6 0 0 1-6 5H17a6 6 0 0 1-6-5z" fill="#f1b972"/><path d="M19 42h26m-24 8h22" stroke="#91551f" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <h2>Atrapa diptongos</h2>
+    <p>Mueve la cesta y atrapa <b>solo las palabras con diptongo</b> (dos vocales juntas en la misma sílaba, como <i>cie-lo</i>).<br><br>
+    Deja pasar las palabras sin diptongo. Atrapa 5 diptongos por nivel. Pierdes una vida si se te escapa uno o recoges otra palabra.<br><br>
+    Usa las flechas o arrastra el dedo.</p>
+    <button class="play" id="btnStart">¡A JUGAR!</button>
+  </div>
+  <div id="over" class="overlay hidden">
+    <div class="big" id="medalEmoji">●</div>
+    <h2>¡Fin del juego!</h2>
+    <p id="finalText"></p>
+    <button class="play" id="btnAgain">Jugar otra vez</button>
+  </div>
+</div>
+<div class="toolbar"><button type="button" id="pace" aria-pressed="false">Ritmo: normal</button><span id="clock">Tiempo 0:00</span><button id="pause" type="button" disabled>Pausa</button></div>
+<footer>Repasalandia · repasalandia.es<br>Juego creado por Cristian con ayuda de la IA · c.yustevalero@edu.gva.es</footer>
+<script>
+(function(){
+"use strict";
+var W=420,H=514;
+var cvs=document.getElementById('game'),ctx=cvs.getContext('2d');
+
+var WORDS_D=["agua","aire","abuelo","bautizo","bueno","causa","cielo","ciudad","cuaderno","cuatro","cuento","deuda","escuela","estudio","fiesta","fuego","gloria","guardia","hueso","idioma","iglesia","lengua","limpio","lluvia","miedo","monstruo","nieve","nueve","piano","piedra","pausa","puerta","radio","rueda","ruido","serio","siete","suelo","tiempo","tierra","viaje","historia","memoria","victoria","cuidado","juicio","pañuelo","anuncio","precio","medio"];
+var WORDS_H=["día","frío","río","tío","mío","María","país","maíz","raíz","baúl","búho","grúa","oído","caída","poesía","sonríe","leía","creía","poeta","teatro","real","leal","museo","aéreo","héroe","heroína","pelea","tarea","mareo","feo","leo","traer","caer","oasis","vehículo"];
+var WORDS_N=["casa","perro","mesa","libro","sol","luna","árbol","zapato","gato","ordenador","ventana","pelota","jardín","montaña","cocina","cuchara","estrella","bicicleta","tomate","camiseta","papel","botella","espejo","jirafa","elefante","ratón","mochila","muñeca","lápiz","silla","coche","tren","chocolate","teléfono","delfín","tortuga","mariposa","compañero","cumpleaños","sombrero","pantalón","manzana","gente","nube","bosque","parque","regalo","dedo"];
+
+var MEDALS=[{min:250,e:'●',t:'¡Medalla de ORO! Dominas los diptongos.'},
+            {min:150, e:'◈',t:'¡Medalla de PLATA! Muy buen ojo.'},
+            {min:50,e:'◆',t:'Medalla de bronce. Sigue practicando.'},{min:0, e:'↻',t:'Vuelve a intentarlo. Cada partida es distinta.'}];
+
+var bags={}, basket, words, particles, score, lives, level, caught, spawnMs, lastSpawn, fallSpeed, running, lastTs, keys;
+
+function rand(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function pick(arr){ return arr[rand(0,arr.length-1)]; }
+
+function reset(){
+  basket={x:W/2-45,w:90,h:26,y:H-70};
+  words=[]; particles=[]; score=0; lives=3; level=1; caught=0;
+  spawnMs=1900; fallSpeed=1.75; lastSpawn=-3600; keys={}; bags={}; dragging=false;
+}
+
+function spawnWord(now){
+  var cat=words.length===0 && caught===0 ? 'd' : (Math.random()<0.52?'d':Math.random()<0.55?'h':'n');
+  var source=cat==='d'?WORDS_D:cat==='h'?WORDS_H:WORDS_N;
+  if(!bags[cat]||!bags[cat].length) bags[cat]=source.slice();
+  var text=bags[cat].splice(rand(0,bags[cat].length-1),1)[0];
+  ctx.font='700 20px system-ui';
+  var tw=ctx.measureText(text).width;
+  var w=tw+28;
+  words.push({text:text,cat:cat,x:rand(4,W-4-w),y:47,w:w,h:30,vy:fallSpeed});
+}
+
+function toast(msg,ms){
+  var el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(function(){el.classList.remove('show');}, ms||1500);
+}
+
+function burst(x,y,color){
+  for(var i=0;i<14;i++){
+    particles.push({x:x,y:y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.9)*5,life:28,color:color});
+  }
+}
+
+function loseLife(msg){
+  lives--;
+  toast(msg,1700);
+  if(lives<=0) gameOver();
+}
+
+function levelUp(){
+  level++; fallSpeed=fallSpeed+0.23; spawnMs=spawnMs-70;
+  toast('¡Nivel '+level+'! ¡Más rápido!',1300);
+}
+
+function update(now,delta){
+  // basket movement
+  var sp=6.2*delta;
+  if(keys.left) basket.x-=sp;
+  if(keys.right) basket.x+=sp;
+  basket.x=Math.max(0,Math.min(W-basket.w,basket.x));
+
+  if(now-lastSpawn>spawnMs/motion){ lastSpawn=now; spawnWord(now); }
+
+  for(var i=words.length-1;i>=0;i--){
+    var wd=words[i];
+    wd.y+=wd.vy*delta;
+    // catch check
+    if(wd.y+wd.h>=basket.y && wd.y+wd.h<=basket.y+basket.h+14 &&
+       wd.x+wd.w>basket.x && wd.x<basket.x+basket.w){
+      if(wd.cat==='d'){
+        score+=10; caught++;
+        burst(wd.x+wd.w/2,basket.y,'#7ddb4f');
+        toast('¡+10! «'+wd.text+'» tiene diptongo',900);
+        if(caught===25){gameOver(true);return;}
+        if(caught%5===0) levelUp();
+      } else {
+        burst(wd.x+wd.w/2,basket.y,'#ff5a76');
+        loseLife(wd.cat==='h' ? '«'+wd.text+'» tiene hiato, no diptongo' : '«'+wd.text+'» no tiene diptongo');
+        if(!running) return;
+      }
+      words.splice(i,1);
+      continue;
+    }
+    if(wd.y>H){
+      if(wd.cat==='d'){
+        loseLife('Se escapó «'+wd.text+'»: sí tiene diptongo.');
+        if(!running) return;
+      }
+      words.splice(i,1);
+    }
+  }
+  for(var p=particles.length-1;p>=0;p--){
+    var pt=particles[p];
+    pt.x+=pt.vx; pt.y+=pt.vy; pt.vy+=0.18; pt.life--;
+    if(pt.life<=0) particles.splice(p,1);
+  }
+}
+
+function drawHeart(x,y,s,color){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s,s);
+  ctx.beginPath();
+  ctx.moveTo(0,3);
+  ctx.bezierCurveTo(-5,-3,-10,1,0,10);
+  ctx.bezierCurveTo(10,1,5,-3,0,3);
+  ctx.closePath(); ctx.fillStyle=color; ctx.fill(); ctx.restore();
+}
+
+function roundRect(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function draw(){
+  // sky
+  var g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#241047'); g.addColorStop(1,'#3c2470');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  // stars
+  ctx.fillStyle='rgba(255,255,255,.5)';
+  for(var s=0;s<24;s++){ ctx.fillRect((s*97)%W,(s*53)%H,2,2); }
+  // HUD
+  ctx.fillStyle='rgba(0,0,0,.35)'; ctx.fillRect(0,0,W,44);
+  ctx.fillStyle='#fff'; ctx.font='700 16px system-ui'; ctx.textAlign='left';
+  ctx.fillText('Puntos: '+score,12,29);
+  ctx.textAlign='center'; ctx.fillStyle='#ffd94a';
+  ctx.fillText('Nivel '+level+'/5',W/2,29);
+  for(var i=0;i<3;i++) drawHeart(W-26-i*26,18,1.5,i<lives?'#ff5a76':'#4a3a6a');
+  // rule reminder
+  ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='400 13px system-ui'; ctx.textAlign='center';
+  ctx.fillText('Atrapa solo palabras con DIPTONGO',W/2,62);
+  // words
+  for(var w=0;w<words.length;w++){
+    var wd=words[w];
+    roundRect(wd.x,wd.y,wd.w,wd.h,14);
+    ctx.fillStyle='rgba(255,255,255,.94)'; ctx.fill();
+    ctx.lineWidth=2; ctx.strokeStyle='#7a5cc0'; ctx.stroke();
+    ctx.fillStyle='#2b1055'; ctx.font='700 20px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(wd.text,wd.x+wd.w/2,wd.y+wd.h/2+1);
+  }
+  ctx.textBaseline='alphabetic';
+  // particles
+  for(var p=0;p<particles.length;p++){
+    var pt=particles[p];
+    ctx.globalAlpha=Math.max(0,pt.life/28);
+    ctx.fillStyle=pt.color;
+    ctx.fillRect(pt.x-2,pt.y-2,4,4);
+  }
+  ctx.globalAlpha=1;
+  // basket
+  ctx.fillStyle='#c97b2f';
+  roundRect(basket.x,basket.y,basket.w,basket.h,8); ctx.fill();
+  ctx.strokeStyle='#8a4f17'; ctx.lineWidth=3; ctx.stroke();
+  ctx.beginPath(); ctx.arc(basket.x+basket.w/2,basket.y+2,basket.w/2-6,Math.PI,0);
+  ctx.strokeStyle='#8a4f17'; ctx.lineWidth=4; ctx.stroke();
+}
+
+var paused=false, elapsed=0, motion=1;
+var paceBtn=document.getElementById('pace');
+paceBtn.addEventListener('click',()=>{motion=motion===1?.64:1;paceBtn.setAttribute('aria-pressed',String(motion!==1));paceBtn.textContent=motion===1?'Ritmo: normal':'Ritmo: tranquilo';});
+var pauseBtn=document.getElementById('pause'), clock=document.getElementById('clock');
+function setClock(){var sec=Math.floor(elapsed/1000); clock.textContent='Tiempo '+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');}
+function togglePause(){if(!running) return; paused=!paused; lastTs=0; pauseBtn.textContent=paused?'Continuar':'Pausa'; if(!paused){document.getElementById('toast').classList.remove('show');}else toast('Partida en pausa',700);}
+pauseBtn.addEventListener('click',togglePause);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&running&&!paused)togglePause();});
+window.addEventListener('blur',function(){if(running&&!paused)togglePause();});
+
+function loop(ts){
+  if(!running) return;
+  if(paused){requestAnimationFrame(loop);return;}
+  if(!lastTs) lastTs=ts;
+  var dt=Math.min(ts-lastTs,70); elapsed+=dt;setClock(); lastTs=ts;
+  var steps=dt*motion/16.667;
+  update(elapsed,steps);
+  draw();
+  if(running) requestAnimationFrame(loop);
+}
+
+function gameOver(won){
+  pauseBtn.disabled=true;
+  running=false;
+  var m=MEDALS[2];
+  for(var i=0;i<MEDALS.length;i++) if(score>=MEDALS[i].min){ m=MEDALS[i]; break; }
+  document.getElementById('medalEmoji').textContent=m.e;
+  document.getElementById('finalText').innerHTML='Puntuación: <b>'+score+'</b><br>'+clock.textContent+'<br>'+m.t;
+  document.getElementById('over').classList.remove('hidden');
+  document.querySelector('#over h2').textContent=won?'¡Reto superado!':'Fin de la partida';
+  document.getElementById('btnAgain').focus({preventScroll:true});
+}
+
+function start(){
+  if(running) return;
+  paused=false; elapsed=0;setClock();pauseBtn.disabled=false;pauseBtn.textContent='Pausa';
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('over').classList.add('hidden');
+  reset(); running=true; lastTs=0;
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('btnStart').addEventListener('click',start);
+document.getElementById('btnAgain').addEventListener('click',start);
+document.addEventListener('keydown',function(e){
+  if(!keys) return;
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){keys.left=true;e.preventDefault();}
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){keys.right=true;e.preventDefault();}
+  if((e.key===' '||e.key==='Enter')&&!running&&e.target.tagName!=='BUTTON'){start();e.preventDefault();}
+});
+document.addEventListener('keyup',function(e){
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;
+});
+// pointer drag
+var dragging=false;
+function pointerX(e){
+  var r=cvs.getBoundingClientRect();
+  var cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+  return cx*(W/r.width);
+}
+cvs.addEventListener('pointerdown',function(e){ if(!running||paused)return; cvs.setPointerCapture(e.pointerId); dragging=true; basket.x=Math.max(0,Math.min(W-basket.w,pointerX(e)-basket.w/2)); e.preventDefault(); });
+cvs.addEventListener('pointermove',function(e){ if(dragging&&running&&!paused){ basket.x=Math.max(0,Math.min(W-basket.w,pointerX(e)-basket.w/2)); e.preventDefault(); } });
+['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cvs.addEventListener(ev,()=>dragging=false));
+window.addEventListener('blur',()=>{keys={};dragging=false;});
+
+reset();
+draw();
+})();
+</script>
+</body>
+</html>
