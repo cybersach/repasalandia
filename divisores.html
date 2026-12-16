@@ -41,7 +41,7 @@ button:disabled{cursor:default}
 .medal{font-size:3.5rem;text-align:center}
 footer{text-align:center;padding:12px;font-size:.85rem;color:#37474f}
 .hide{display:none}
-</style>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}.medal:empty{display:none}</style>
 </head>
 <body>
 <header><b>Divisores</b><small>Matemáticas · 5.º de Primaria · Repasalandia</small></header>
@@ -309,6 +309,7 @@ function pregunta(){
     document.getElementById("pt").textContent="⭐ "+A.pts;
     var fb=document.getElementById("fb");
     fb.innerHTML='<div class="fb '+(bien?"good":"wrong")+'"><b>'+(bien?msg(ANIMO_OK):msg(ANIMO_MAL))+'</b><br>'+esc(q.explain)+'</div><br><button id="sig">'+(A.i<9?"Siguiente":"Ver resultado")+'</button>';
+    if(!bien){const tip=document.createElement('span');tip.className='rep-legacy-tip';tip.textContent='Pista: '+legacyTips[A.act.id-1];fb.firstElementChild.prepend(tip);}
     document.getElementById("sig").onclick=function(){A.i++;if(A.i<10)pregunta();else final()};
   }
   if(q.kind==="choice"){
@@ -355,15 +356,38 @@ function pregunta(){
 }
 
 
+
+const localBadgeId="divisores";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const legacyTips=["Divide el número entre la opción. Si el resto es cero, has encontrado un divisor.", "Si una división es exacta, el número que se divide es múltiplo del divisor, no al revés.", "Busca parejas de factores cuyo producto sea el número. No olvides el 1 ni el propio número.", "Prueba con un ejemplo pequeño. Si encuentras uno que contradiga la afirmación, es falsa.", "Imagina el reparto en grupos iguales. Solo valen las opciones que no dejan nada sin repartir."];
+
 function final(){
   clearInterval(timer);
   var A=S.actual,p=A.pts,icon,tit;
-  if(p>=90){icon="🥇";tit="Medalla de oro"}else if(p>=70){icon="🥈";tit="Medalla de plata"}else if(p>=50){icon="🥉";tit="Medalla de bronce"}else{icon="💪";tit="Sigue practicando"}
+  if(p>=90){icon="🥇";tit="Medalla de oro"}else if(p>=70){icon="🥈";tit="Medalla de plata"}else if(p>=50){icon="🥉";tit="Medalla de bronce"}else{icon="";tit="Sigue practicando"}
   var prev=S.medallas[A.act.id];
   if(!prev||p>prev.pts||(p===prev.pts&&A.t<prev.t))S.medallas[A.act.id]={pts:p,t:A.t,icon:icon};
   var frase=p>=90?"¡Increíble, "+S.nombre+"! Dominas los divisores.":p>=70?"¡Muy bien, "+S.nombre+"! Un poco más y consigues el oro.":p>=50?"¡Buen trabajo, "+S.nombre+"! Repite y mejorarás.":"No te rindas, "+S.nombre+". Repasa el recordatorio y vuelve a intentarlo, ¡cada partida es distinta!";
   app.innerHTML='<div class="card"><div class="medal">'+icon+'</div><h2 style="text-align:center">'+tit+'</h2><p style="text-align:center;font-size:1.2rem">'+frase+'</p>'+
    '<p style="text-align:center"><b>Puntos: '+p+' de 100</b> · Tiempo: '+fmt(A.t)+'</p><div style="text-align:center"><button id="otra">Jugar otra vez</button><button class="alt" id="men">Menú</button></div></div>';
+  legacyBadge(app.querySelector('.card'),A.act.id,ACTIVIDADES.length);
   document.getElementById("otra").onclick=function(){jugar(A.act.id)};
   document.getElementById("men").onclick=menu;
 }
