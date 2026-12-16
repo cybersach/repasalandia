@@ -368,7 +368,7 @@
             .container { padding: 16px; }
             .options-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    .rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 
@@ -753,7 +753,7 @@
         const q = questions[qIndex];
         const fb = document.getElementById('feedback-box');
         fb.className = 'feedback-box wrong show';
-        fb.innerText = `⏰ ¡Tiempo agotado! ${q.explanation}`;
+        fb.innerText = `⏰ ¡Tiempo agotado! Pista: ${approximateTip()} ${q.explanation}`;
 
         highlightCorrectAnswer();
         document.getElementById('btn-next').style.display = 'inline-block';
@@ -781,7 +781,7 @@
         } else {
             btnClicked.classList.add('wrong');
             fb.className = 'feedback-box wrong show';
-            fb.innerText = `❌ No es correcto. ${q.explanation}`;
+            fb.innerText = `❌ No es correcto. Pista: ${approximateTip()} ${q.explanation}`;
             
             if (currentLevel === 4) lives--;
             highlightCorrectAnswer();
@@ -811,7 +811,29 @@
         loadQuestion();
     }
 
-    function finishGame() {
+    
+const localBadgeId="aproximaciones";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const approximateTip=()=>currentLevel===3?'Haz tú el redondeo y compara cada cifra con la del robot.':'Localiza el orden pedido. Mira la cifra de su derecha: si es 5 o más, sube una unidad de ese orden y pon ceros detrás. Si no, conserva la cifra y pon ceros detrás.';
+
+function finishGame() {
         clearInterval(timerInterval);
         totalTimeSpent = Math.round((Date.now() - startTime) / 1000);
 
@@ -842,6 +864,9 @@
         }
 
         showScreen('screen-results');
+        const finalHost=document.getElementById('screen-results');
+        finalHost.querySelector('.rep-legacy-badge')?.remove();
+        if(qIndex>=questions.length)legacyBadge(finalHost,currentLevel,4);
     }
 </script>
 </body>
