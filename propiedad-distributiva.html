@@ -51,7 +51,7 @@ body{padding:12px;margin:0;background:#f7f9fc}
 .repat-products label i{width:1px;height:11px;background:#56736b;margin-top:2px}
 .repat-products>span{height:44px;display:grid;place-items:center}
 @media(max-width:540px){.repat-distrib{font-size:15px}}
-</style></head><body><main class="repat-distrib" id="app"></main><script>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style></head><body><main class="repat-distrib" id="app"></main><script>
 const va=new URLSearchParams(location.search).get('idioma')==='va';
 const LANG=va?'ca':'es';
 document.documentElement.lang=va?'ca-valencia':'es';
@@ -87,6 +87,28 @@ function renderDemo(stage){
   stage.querySelectorAll('select').forEach((sel,i)=>{sel.value=[n,a,b][i];sel.onchange=()=>{if(sel.dataset.k==='n')n=Number(sel.value);else if(sel.dataset.k==='a')a=Number(sel.value);else b=Number(sel.value);draw();};});
   draw();
 }
+
+const localBadgeId="propiedad-distributiva";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label',tr("Insignia del juego","Insígnia del joc"));
+ const title=document.createElement('h3');title.textContent=tr("Insignia del juego","Insígnia del joc");s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?tr("Has terminado todos los retos de este juego.","Has acabat tots els reptes d’este joc."):tr(`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`,`Reptes acabats en esta visita: ${localBadgeModes.size} de ${total}.`);s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent=tr("Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.","Només es guarda si tu vols, en este navegador. Altres persones que usen el mateix perfil poden vore-la. No s’usen galetes per a les insígnies ni s’envien al lloc web. Pots esborrar-les des de la portada.");
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent=tr("Guardar insignia en este navegador","Guarda la insígnia en este navegador");
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent=tr("Insignia guardada. Puedes verla desde la portada.","Insígnia guardada. Pots vore-la des de la portada.");b.disabled=true;}catch{msg.textContent=tr("Este navegador no ha podido guardar la insignia. Puedes seguir jugando.","Este navegador no ha pogut guardar la insígnia. Pots continuar jugant.");}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const legacyTips=[["Usa las flechas: el factor de fuera se repite en los dos productos; conserva el signo del paréntesis.", "Usa les fletxes: el factor de fora es repetix en els dos productes; conserva el signe del parèntesi."], ["Busca el número que aparece en los dos productos. Sácalo fuera y deja dentro los otros dos, unidos por el mismo signo.", "Busca el nombre que apareix en els dos productes. Trau-lo fora i deixa dins els altres dos, units pel mateix signe."], ["Comprueba primero que los dos números de dentro dan el factor original al sumarlos o restarlos. Después multiplica cada uno.", "Comprova primer que els dos nombres de dins donen el factor original en sumar-los o restar-los. Després multiplica cada un."], ["Identifica lo que se repite en cada grupo y lo que cambia. Reparte la multiplicación antes de sumar o restar.", "Identifica el que es repetix en cada grup i el que canvia. Repartix la multiplicació abans de sumar o restar."]];
+
 function renderPractice(stage,m){
   let pos=0,vals=[],right=false;
   const [es,ca]=notes[m-1];
@@ -131,11 +153,12 @@ function renderPractice(stage,m){
     right=ok;
     const st=stage.querySelector('.repat-status');
     st.dataset.state=ok?'right':'wrong';
-    st.textContent=(ok?tr('Correcto.','Correcte.'):tr('Todavía no. Vuelve al ejemplo y prueba otra vez.','Encara no. Torna a l’exemple i prova-ho de nou.'))+(ok&&m===4?' '+tr(q().calcSteps,q().calcCa):'');
+    st.textContent=(ok?tr('Correcto.','Correcte.'):tr('Todavía no. Pista: ','Encara no. Pista: ')+tr(...legacyTips[m-1]))+(ok&&m===4?' '+tr(q().calcSteps,q().calcCa):'');
     if(ok){
       stage.querySelectorAll('input').forEach(i=>i.disabled=true);
       stage.querySelectorAll('[data-opt]').forEach(b=>{b.disabled=true;});
       const nx=stage.querySelector('.repat-next');
+      if(pos===9)legacyBadge(stage,m,4);
       nx.innerHTML=`<button type="button" class="repat-primary">${pos===9?tr('Volver al primer ejercicio','Torna al primer exercici'):tr('Siguiente ejercicio','Exercici següent')}</button>`;
       nx.querySelector('button').onclick=()=>{pos=(pos+1)%10;paint();};
     }
