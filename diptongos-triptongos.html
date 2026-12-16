@@ -36,7 +36,7 @@ button{font-family:inherit;cursor:pointer}
 .hidden{display:none}
 footer{text-align:center;font-size:.85rem;padding:12px;background:#2b4acb;color:#fff}
 .score-big{font-size:2.4rem;font-weight:800;color:#2b4acb}
-</style>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 <main id="app"><div class="card center"><h1>📚 Diptongos y triptongos</h1><div class="enun">Pulsa «Empezar» para repasar las reglas de acentuación de diptongos y triptongos.</div><button class="btn" id="go">Empezar</button></div></main>
@@ -124,7 +124,7 @@ function start(){
   clearInterval(timer);
   app.innerHTML='<div class="card center"><h1>📚 Diptongos y triptongos</h1><div class="enun">Pulsa «Empezar» para repasar las reglas de acentuación de diptongos y triptongos.</div><button class="btn" id="go">Empezar</button></div>';
   const go=()=>{nombre="Estudiante";menu();};
-  document.getElementById("go").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();};
+  document.getElementById("go").onclick=go;
 }
 function menu(){
   clearInterval(timer);const st=store();let tot=0,gold=0;
@@ -165,10 +165,33 @@ function answer(k){
   if(good){G.ok++;G.streak++;G.pts+=10+Math.min(G.streak-1,5)*2;m=msgOk(nombre,G.streak);}else{G.streak=0;m=msgBad(nombre);}
   const last=G.n===9;
   document.getElementById("fb").innerHTML='<div class="fb"><strong>'+esc(m)+'</strong>'+esc(q.explain)+'</div><div class="center"><button class="btn" id="nx">'+(last?"Ver resultados":"Siguiente")+'</button></div>';
+  if(!good){const tip=document.createElement('span');tip.className='rep-legacy-tip';tip.textContent='Pista: '+legacyTips[G.i];document.querySelector('#fb .fb').prepend(tip);}
   const t=document.querySelectorAll(".bar span")[2];if(t)t.textContent="⭐ "+G.pts;
   document.getElementById("nx").onclick=()=>{if(last)fin();else{G.n++;question();}};
   document.getElementById("nx").focus();
 }
+
+const localBadgeId="diptongos-triptongos";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const legacyTips=["Separa la palabra en sílabas y comprueba si las dos vocales quedan juntas.", "Di la palabra y localiza dónde suena más fuerte: al final, en la sílaba anterior o una antes.", "Busca la sílaba tónica y aplica la regla según el final de la palabra. Después localiza la vocal en la que iría la tilde.", "Lee la palabra completa con cada opción. Si el diptongo lleva tilde, mira cuál de sus dos vocales debe llevarla.", "Di la forma verbal en voz alta. Comprueba si las vocales quedan en una misma sílaba y localiza dónde recae la fuerza."];
+
 function fin(){
   clearInterval(timer);
   const m=medalOf(G.ok),bonus=G.ok===10?20:0;G.pts+=bonus;
@@ -178,6 +201,7 @@ function fin(){
   const fr=m===3?"¡Increíble, "+nombre+"! Eres un crack de los diptongos. 🏆":m===2?"¡Muy bien, "+nombre+"! Casi llegas al oro, ¡repite y lo consigues! 💪":m===1?"¡Buen trabajo, "+nombre+"! Con un poco más de práctica conseguirás más medallas. 🌟":"¡Ánimo, "+nombre+"! Lee las reglas y vuelve a intentarlo, mejorarás seguro. 🌱";
   app.innerHTML='<div class="card center"><h2>Resultado: '+esc(G.a.nom)+'</h2><div class="enun">Has terminado la actividad. Mira tu puntuación y tu medalla. Puedes repetirla: ¡saldrán ejercicios distintos!</div><div class="medal" style="font-size:4rem">'+(MED[m]||"💪")+'</div><div class="score-big">'+G.pts+' puntos</div><p>Aciertos: <b>'+G.ok+' de 10</b>'+(bonus?" (incluye +20 de bonus por pleno)":"")+' · Tiempo: <b>'+mmss(G.sec)+'</b></p><p><b>'+esc(fr)+'</b></p><button class="btn" id="rep">Repetir actividad</button><button class="btn sec" id="mn">Volver al menú</button></div>';
 app.insertAdjacentHTML("beforeend","<p style=\"margin:.6rem 0\"><a class=\"repsiguiente\" style=\"display:inline-block;margin:.8rem 0;padding:.65rem .85rem;border:2px solid #17486e;border-radius:10px;color:#17486e;background:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere\" href=\"2-hiatos-y-diptongos.html\">Siguiente actividad: Hiatos y diptongos</a></p>");
+  legacyBadge(app.querySelector('.card'),G.a.id,ACTS.length);
   document.getElementById("rep").onclick=()=>play(G.i);
   document.getElementById("mn").onclick=menu;
 }
