@@ -41,7 +41,7 @@ button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:12px 1
 .best{font-size:.9rem;color:#456}
 footer{background:#0d47a1;color:#fff;text-align:center;padding:12px;font-size:.9rem}
 mark{background:#fff59d;padding:0 4px;border-radius:4px;font-weight:bold}
-</style>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 <header><h1>El sustantivo y el adjetivo 📘</h1><div id="hud" style="display: none;"><span id="hq">Pregunta 1/10</span><span id="hs">⭐ 0</span><span id="ht">⏱ 0:00</span></div></header>
@@ -186,7 +186,7 @@ function home(){
  stop();hud.style.display="none";
  app.innerHTML='<div class="card center"><h2>¡Hola! 👋 Vamos a repasar</h2><div class="enun">Repasa el <b>sustantivo</b> y el <b>adjetivo</b> con 5 actividades. Pulsa «Empezar».</div><button class="big" id="go">Empezar ▶</button></div>';
  function go(){name="Estudiante";menu()}
- document.getElementById("go").onclick=go;i.onkeydown=function(e){if(e.key=="Enter")go()}}
+ document.getElementById("go").onclick=go}
 function menu(){
  stop();hud.style.display="none";
  var h='<div class="card"><h2>Menú de actividades</h2><div class="enun">'+esc(name)+', elige una actividad. Cada vez que juegues, las preguntas cambian. ¡Consigue la medalla de oro! 🥇</div><div class="menu">';
@@ -219,9 +219,30 @@ function answer(b){
  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(x){x.disabled=true;if(q.o[+x.getAttribute("data-k")]==q.a)x.className+=" ok"});
  var fb=document.getElementById("fb");
  if(ok){S.sc+=10;S.ok++;fb.className="ok";fb.innerHTML="✅ "+esc(nm(OKM[Math.floor(Math.random()*OKM.length)]))+" "+esc(q.e)}
- else{b.className+=" ko";fb.className="ko";fb.innerHTML="❌ "+esc(nm(KOM[Math.floor(Math.random()*KOM.length)]))+" La respuesta correcta es <b>"+esc(q.a)+"</b>. "+esc(q.e)}
+ else{b.className+=" ko";fb.className="ko";fb.innerHTML="❌ "+esc(nm(KOM[Math.floor(Math.random()*KOM.length)]))+" La respuesta correcta es <b>"+esc(q.a)+"</b>. "+esc(q.e);const tip=document.createElement("span");tip.className="rep-legacy-tip";tip.textContent="Pista: "+legacyTips[S.a.id-1];fb.prepend(tip);}
  document.getElementById("hs").textContent="⭐ "+S.sc;
  document.getElementById("nx").style.display="inline-block";document.getElementById("nx").focus()}
+
+const localBadgeId="sustantivo-adjetivo";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const legacyTips=["Si la palabra nombra algo, busca un sustantivo. Si dice cómo es o está, busca un adjetivo.", "Fíjate en las opciones: puede importar si nombra algo único, un grupo o algo que se percibe con los sentidos.", "Imagina el grupo y elige cómo se llama uno solo de sus miembros.", "Cambia primero el sustantivo. Después cambia el adjetivo para que concuerde con él.", "Busca señales como tan, más, menos o muy. Si no hay comparación ni intensidad especial, fíjate en la forma simple."];
 function end(){
  stop();hud.style.display="none";
  var o=S.ok,m,mm,t;
@@ -233,6 +254,7 @@ function end(){
  
  app.innerHTML='<div class="card center"><div class="medal">'+m+'</div><h2>'+mm+'</h2><p style="font-size:1.2rem">'+esc(t)+'</p><p><b>'+o+' de 10</b> aciertos · ⭐ '+S.sc+' puntos · ⏱ '+fmt(S.t)+'</p><div class="row"><button class="big" id="again">Jugar otra vez 🔄</button><button class="sec" id="mn">Menú</button></div></div>';
 app.insertAdjacentHTML("beforeend","<p style=\"margin:.6rem 0\"><a class=\"repsiguiente\" style=\"display:inline-block;margin:.8rem 0;padding:.65rem .85rem;border:2px solid #17486e;border-radius:10px;color:#17486e;background:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere\" href=\"1-sintagma-nominal.html\">Siguiente actividad: Dentro del sintagma nominal</a></p>");
+ legacyBadge(app,S.a.id,ACTS.length);
  var id=S.a.id;
  document.getElementById("again").onclick=function(){start(id)};
  document.getElementById("mn").onclick=menu}
