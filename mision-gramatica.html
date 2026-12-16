@@ -368,7 +368,7 @@
             header { display: flex; flex-direction: column; align-items: center; }
             .options-grid { grid-template-columns: 1fr; }
         }
-    </style>
+    .rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 
@@ -564,8 +564,32 @@
         document.getElementById('header-title').innerText = 'Misión Gramática';
     }
 
-    function startGame(gameId) {
+    
+const localBadgeId="mision-gramatica";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+let localBadgeMission=1;
+const extraLegacyHints=["Prueba a cambiar la palabra al plural o al femenino. Si cambia de forma, hay una pista de que es variable.", "Lee el papel de la palabra en la frase: ¿nombra, describe, expresa una acción o une otras palabras?", "Busca la parte que comparte con su familia. Mira qué partículas se añaden antes o después y qué aportan.", "Lee bien la consigna y decide si pregunta por la clase de palabra, por cómo cambia o por cómo está formada."];
+
+function startGame(gameId) {
         currentGame = gameData[gameId];
+        localBadgeMission=gameId;
         currentQIndex = 0;
         score = 0;
         lives = 3;
@@ -706,7 +730,7 @@
             }
 
             fb.className = 'feedback-area incorrect';
-            fb.innerHTML = `❌ Casi... <br><small>💡 ${q.exp}</small>`;
+            fb.innerHTML = `❌ Casi... <br><strong class="rep-legacy-tip">Pista: ${extraLegacyHints[localBadgeMission-1]}</strong><small>${q.exp}</small>`;
         }
 
         checkGameStatus();
@@ -739,6 +763,9 @@
         document.getElementById('screen-game').classList.remove('active');
         document.getElementById('screen-results').classList.add('active');
 
+        const badgeHost=document.getElementById('screen-results');
+        badgeHost.querySelector('.rep-legacy-badge')?.remove();
+        if(currentQIndex>=shuffledQuestions.length)legacyBadge(badgeHost,localBadgeMission,4);
         const totalAnswered = correctCount + incorrectCount;
         const accuracy = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
 
