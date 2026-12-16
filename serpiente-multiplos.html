@@ -91,8 +91,9 @@
   <div id="menu" class="overlay">
     <div class="big"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 49h28c14 0 14-15 0-15H26c-14 0-14-16 0-16h18" fill="none" stroke="#89eb70" stroke-width="10" stroke-linecap="round"/><rect x="39" y="9" width="19" height="18" rx="7" fill="#89eb70"/><circle cx="51" cy="14" r="2.3" fill="#133723"/><circle cx="51" cy="22" r="2.3" fill="#133723"/></svg></div>
     <h2>La serpiente de los múltiplos</h2>
-    <p>Guía a la serpiente y come <b>solo los números de la misión</b>: busca múltiplos o divisores según indique el tablero.<br><br>
-    Recoge 5 números por nivel para llegar a la meta. Cuidado con los números trampa, los muros y tu propia cola.<br><br>
+    <p>Guía a la serpiente y come <b>solo los múltiplos del número de la misión</b>.<br><br>
+    Empieza con los múltiplos de 2 y sube poco a poco: 5, 10, 3, 9, 4, 6, 8, 7 y 11. El múltiplo se mantiene durante todo el nivel: recoge 5 números correctos para subir.<br><br>
+    Cuidado con los números trampa, los muros y tu propia cola.<br><br>
     Usa las flechas, los botones o desliza el dedo. El movimiento empieza en cuanto elijas una dirección.</p>
     <button class="play" id="btnStart">¡A JUGAR!</button>
   </div>
@@ -120,10 +121,10 @@ var cvs=document.getElementById('game'), ctx=cvs.getContext('2d');
 var W=COLS*CELL, H=HUD_H+ROWS*CELL;
 cvs.width=W; cvs.height=H;
 
-var TARGETS=[[2,3,5],[4,6,7],[18,24,30],[8,9,11],[36,42,48]], ready=false;
-var MEDALS=[{min:250,e:'●',t:'¡Medalla de ORO! Eres un crack de los múltiplos.'},
-            {min:150,e:'◈',t:'¡Medalla de PLATA! Muy buen trabajo.'},
-            {min:50,e:'◆',t:'Medalla de bronce. Sigue practicando.'},{min:0, e:'↻',t:'Vuelve a intentarlo. Cada partida es distinta.'}];
+var LEVELS=[2,5,10,3,9,4,6,8,7,11], ready=false;
+var MEDALS=[{min:400,e:'●',t:'¡Medalla de ORO! Eres un crack de los múltiplos.'},
+            {min:250,e:'◈',t:'¡Medalla de PLATA! Muy buen trabajo.'},
+            {min:100,e:'◆',t:'Medalla de bronce. Sigue practicando.'},{min:0, e:'↻',t:'Vuelve a intentarlo. Cada partida es distinta.'}];
 var PRAISE=['¡Genial!','¡Muy bien!','¡Increíble!','¡Eres una máquina!','¡Fantástico!'];
 
 var snake, dir, nextDir, pellets, target, score, lives, level, correctStreak, stepMs, alive, acc, lastTs, running;
@@ -149,10 +150,9 @@ function freeCell(){
 }
 
 function newRound(){
-  var group=TARGETS[level], options=group.filter(function(n){return n!==target;});
-  target=options[rand(0,options.length-1)];
+  target=LEVELS[level];
   var yes=[],no=[];
-  for(var i=2;i<=99;i++) ((level===2||level===4 ? target%i===0 : i%target===0)?yes:no).push(i);
+  for(var i=2;i<=99;i++) (i%target===0?yes:no).push(i);
   var correct=yes[rand(0,yes.length-1)], first=no.splice(rand(0,no.length-1),1)[0];
   var vals=[correct,first,no[rand(0,no.length-1)]];
   // shuffle values
@@ -197,18 +197,18 @@ function step(){
       ate=true;
       if(pellets[p].ok){
         score+=10; correctStreak++;
-        if(correctStreak===25){gameOver(true);return;}
+        if(correctStreak===LEVELS.length*5){gameOver(true);return;}
         if(correctStreak%5===0){
           level++;
-          stepMs=300-level*22;
-          toast(PRAISE[rand(0,PRAISE.length-1)]+' Nivel '+(level+1),1800);
+          stepMs=Math.max(140,300-level*22);
+          toast(PRAISE[rand(0,PRAISE.length-1)]+' Nivel '+(level+1)+': múltiplos de '+LEVELS[level],1800);
         } else {
-          toast('+10 · '+pellets[p].v+((level===2||level===4)?' sí divide a ':' es múltiplo de ')+target,900);
+          toast('+10 · '+pellets[p].v+' es múltiplo de '+target,900);
         }
         newRound();
       } else {
         snake.pop();
-        loseLife(pellets[p].v+((level===2||level===4)?' no divide a ':' no es múltiplo de ')+target+'.');
+        loseLife(pellets[p].v+' no es múltiplo de '+target+'.');
       }
       break;
     }
@@ -241,13 +241,13 @@ function draw(){
   ctx.fillStyle='#082018'; ctx.fillRect(0,0,W,HUD_H);
   ctx.fillStyle='#ffe27a'; ctx.textAlign='center';
   ctx.font='700 21px system-ui';
-  ctx.fillText(((level===2||level===4)?'Come los divisores de…':'Come los múltiplos de…'), W/2, 34);
+  ctx.fillText('Come los múltiplos de…', W/2, 34);
   ctx.font='700 52px system-ui';
   ctx.fillText(String(target), W/2, 92);
   if(!ready){ctx.font='600 15px system-ui';ctx.fillText('Pulsa una flecha para moverte',W/2,111);}
   ctx.font='400 17px system-ui'; ctx.fillStyle='#fff'; ctx.textAlign='left';
   ctx.fillText('Puntos: '+score, 14, 132);
-  ctx.textAlign='right'; ctx.fillText('Nivel '+(level+1)+'/5', W-14, 132);
+  ctx.textAlign='right'; ctx.fillText('Nivel '+(level+1)+'/'+LEVELS.length, W-14, 132);
   for(var i=0;i<3;i++) drawHeart(W-24-i*26, 140, 1.5, i<lives?'#ff5a76':'#3a5248');
   // board
   ctx.save(); ctx.translate(0,HUD_H);
