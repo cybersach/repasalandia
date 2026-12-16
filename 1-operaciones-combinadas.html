@@ -42,7 +42,7 @@ button.sec{background:#e3e8f5;color:#1d2b4f;border:0;border-radius:14px;padding:
 .wrap{max-width:880px}.menu,.opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .inputRow{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.inputRow label{display:grid;gap:6px;font-weight:bold;flex:1 1 150px}.inputRow input{width:100%;max-width:17rem;border:2px solid #8195bf;border-radius:10px;padding:10px 12px;font:inherit;color:inherit;min-height:44px}
 .inputRow .main{margin-top:0}.inputRow input[aria-invalid=true]{border-color:#b91c1c}.err{color:#a51d1d;margin:.5rem 0}.fb p{margin:.35em 0}.problems{font-weight:normal;letter-spacing:0;line-height:1.45;word-break:normal}.act:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #33478b;outline-offset:3px}.act:focus-visible{outline-offset:4px}.hint{margin:.85rem 0;line-height:1.4}.hint summary{cursor:pointer;font-weight:bold}
-.lesson-panel{line-height:1.55}.lesson-panel h2{margin:.15em 0 .65em}.lesson-panel h2:focus{outline:none}.lesson-panel h3{margin:.55em 0 .3em;font-size:1.06rem}.lesson-panel p{margin:.25em 0 .8em}.lesson-worked{border-left:5px solid #087d68;background:#e6f6f0;border-radius:9px;padding:10px 14px;margin:12px 0;color:#183b3b}.lesson-worked p{margin:.4em 0 0}.lesson-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}</style>
+.lesson-panel{line-height:1.55}.lesson-panel h2{margin:.15em 0 .65em}.lesson-panel h2:focus{outline:none}.lesson-panel h3{margin:.55em 0 .3em;font-size:1.06rem}.lesson-panel p{margin:.25em 0 .8em}.lesson-worked{border-left:5px solid #087d68;background:#e6f6f0;border-radius:9px;padding:10px 14px;margin:12px 0;color:#183b3b}.lesson-worked p{margin:.4em 0 0}.lesson-actions{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -205,9 +205,30 @@ function answer(ok){
   app.querySelector('.prog i').style.width=((st.i+1)/TOT*100)+'%';
   const fb=document.getElementById("fb");
   fb.innerHTML='<div class="fb '+(ok?"ok":"bad")+'"><b>'+(ok?pick(MSG_OK)+" +"+gain+" puntos":pick(MSG_BAD))+'</b><br>'+st.q.expl+'</div><button class="main" id="nx">'+(st.i+1>=TOT?"Ver resultado":"Siguiente")+'</button>';
+  if(!ok){const tip=document.createElement('span');tip.className='rep-legacy-tip';tip.textContent='Pista: '+st.q.hint;fb.firstElementChild.prepend(tip);}
   document.getElementById("nx").onclick=()=>{st.i++;next()};
   document.getElementById("nx").focus();
 }
+
+const localBadgeId="1-operaciones-combinadas";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
 function finish(){
   clearInterval(timerH);st.done=true;
   const secs=Math.round((Date.now()-st.t0)/1000);
@@ -221,6 +242,7 @@ function finish(){
   h+='<div style="text-align:center"><button class="main" id="again">Jugar otra vez</button> <button class="sec" id="menu">Menú</button></div></div>'+footer();
   app.innerHTML=h;
   app.insertAdjacentHTML("beforeend","<p style=\"margin:.6rem 0\"><a class=\"repsiguiente\" style=\"display:inline-block;margin:.8rem 0;padding:.65rem .85rem;border:2px solid #17486e;border-radius:10px;color:#17486e;background:#fff;font-weight:700;text-decoration:none;overflow-wrap:anywhere\" href=\"repaso-t2.html\">Siguiente actividad: Reto de multiplicación y potencias</a></p>");
+  legacyBadge(app.querySelector(".card"),st.act.id,ACTS.length);
   document.getElementById("again").onclick=()=>start(st.act.id);
   document.getElementById("menu").onclick=()=>{st=null;home()};
 }
