@@ -266,7 +266,7 @@
       cursor: pointer;
     }
     .menu-card:focus-visible,.card:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-  </style>
+  .rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}#winModal .modal-content{max-height:calc(100dvh - 1rem);overflow:auto}</style>
 </head>
 <body>
 
@@ -312,7 +312,7 @@
       <div>Encerts: <span id="g1-score">0</span>/10</div>
       <div>Intents: <span id="g1-attempts">0</span></div>
     </div>
-    <div class="game-board" id="g1-board"></div>
+    <div class="game-board" id="g1-board"></div><p id="legacy-match-tip" role="status"></p>
   </div>
 
   <!-- JOC 2: TRIVIAL -->
@@ -438,6 +438,7 @@
     }
 
     function openGame(gameId) {
+      localBadgeGame=gameId;
       navigationTurn++; roundLocked=false; started = performance.now(); playing = true;
       document.querySelector(`#${gameId}-screen .game-time`).textContent = 'Temps: 0:00';
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -450,11 +451,35 @@
       if (gameId === 'game5') initGame5();
     }
 
-    function showWinModal(msg, correct) {
+    
+const localBadgeId="planetes";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insígnia del joc');
+ const title=document.createElement('h3');title.textContent='Insígnia del joc';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has acabat tots els reptes d’este joc.':`Reptes acabats en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Només es guarda si tu vols, en este navegador. Altres persones que usen el mateix perfil poden vore-la. No s’usen galetes per a les insígnies ni s’envien al lloc web. Pots esborrar-les des de la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guarda la insígnia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insígnia guardada. Pots vore-la des de la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha pogut guardar la insígnia. Pots continuar jugant.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+let localBadgeGame=null;
+
+function showWinModal(msg, correct) {
       playing = false;
       const medal = correct >= 9 ? 'Medalla d’or' : correct >= 7 ? 'Medalla de plata' : correct >= 5 ? 'Medalla de bronze' : 'Encara no has guanyat cap medalla';
       document.getElementById('winMessage').innerText = `${msg}\nTemps: ${clock()} · ${medal}`;
-      document.getElementById('winModal').style.display = 'flex';
+      const modal=document.getElementById('winModal');
+      modal.style.display='flex';
+      if(localBadgeGame)legacyBadge(document.getElementById('winMessage').parentElement,localBadgeGame,5);
     }
 
     /* --- JOC 1: PARELLES --- */
@@ -463,6 +488,7 @@
     function initGame1() {
       const board = document.getElementById('g1-board');
       board.innerHTML = '';
+      document.getElementById('legacy-match-tip').textContent='';
       g1Score = 0; g1Attempts = 0; g1Selected = []; g1Lock = false;
       document.getElementById('g1-score').innerText = 0;
       document.getElementById('g1-attempts').innerText = 0;
@@ -498,6 +524,7 @@
               }, 400);
             } else {
               g1Selected.forEach(s => s.classList.add('wrong'));
+              document.getElementById('legacy-match-tip').textContent='Pista: busca una targeta amb el nom del planeta i una altra que en descriga la posició o una característica.';
               pause(() => {
                 g1Selected.forEach(s => s.classList.remove('selected', 'wrong'));
                 g1Selected = []; g1Lock = false;
@@ -554,10 +581,9 @@
         btn.classList.add('btn-option');
         btn.innerText = opt;
         btn.onclick = () => {
-          if (opt === q.a) g2Score++;
-          document.getElementById('g2-score').innerText = g2Score;
-          g2Index++;
-          loadG2Question();
+          if(roundLocked)return;
+          if(opt===q.a){g2Score++;document.getElementById('g2-score').innerText=g2Score;g2Index++;loadG2Question();}
+          else{roundLocked=true;[...optsContainer.children].forEach(x=>x.disabled=true);document.getElementById('g2-question').textContent='Pista: fixa’t si et pregunten per la posició, els anells, l’ambient o la superfície. La resposta era '+q.a+'.';pause(()=>{roundLocked=false;g2Index++;loadG2Question();},2600);}
         };
         optsContainer.appendChild(btn);
       });
@@ -601,8 +627,8 @@
         pause(() => { roundLocked=false; g3Index++; loadG3Clue(); }, 1200);
       } else {
         fb.style.color = "var(--wrong)";
-        fb.innerText = `Incorrecte. Era ${g3List[g3Index].nom}.`;
-        pause(() => { roundLocked=false; g3Index++; loadG3Clue(); }, 1600);
+        fb.innerText = `Pista: fixa’t en la posició o característica de la descripció. Era ${g3List[g3Index].nom}.`;
+        pause(() => { roundLocked=false; g3Index++; loadG3Clue(); }, 2600);
       }
     }
 
@@ -650,7 +676,7 @@
         fb.innerText = "Molt bé! Resposta encertada.";
       } else {
         fb.style.color = "var(--wrong)";
-        fb.innerText = "Oh, t'has equivocat!";
+        fb.innerText = 'Pista: comprova per separat el planeta i el detall que afirma la frase. '+(current.isTrue?'L’afirmació és vertadera.':'L’afirmació és falsa.');
       }
       pause(() => {
         roundLocked=false; g4Index++;
@@ -685,8 +711,8 @@
           by('g5-points').textContent = `Punts: ${g5Score}`;
           b.style.background = ok ? 'var(--correct)' : 'var(--wrong)';
           b.style.color = ok ? '#111' : '#fff';
-          by('g5-question').textContent = ok ? `Correcte! És ${q.a}.` : `La resposta és ${q.a}.`;
-          pause(() => { roundLocked=false; g5Index++; loadG5(); }, 1500);
+          by('g5-question').textContent = ok ? `Correcte! És ${q.a}.` : `Pista: llig de nou el detall clau de la pregunta i compara’l amb les opcions. La resposta és ${q.a}.`;
+          pause(() => { roundLocked=false; g5Index++; loadG5(); }, ok?1500:2600);
         };
         by('g5-options').append(b);
       });
