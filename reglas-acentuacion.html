@@ -70,7 +70,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-</style>
+.rep-legacy-badge{max-width:45rem;margin:1rem auto;padding:1rem;box-sizing:border-box;border:1px solid #9bbcaf;border-radius:1rem;background:#e9f5ee;color:#153a2b}.rep-legacy-badge p{margin:.4rem 0}.rep-legacy-badge [role=status]:empty{display:none}.rep-legacy-badge button{font:inherit;border-radius:.6rem;padding:.6rem;cursor:pointer}.rep-legacy-badge h3{font-size:1.15rem;margin:.25rem 0}.rep-legacy-tip{font-weight:750;display:block;margin-bottom:.35rem}.rep-legacy-badge h3{font-weight:750}.rep-legacy-badge button{border:1px solid #155143;background:#155143;color:white;font-weight:700}.rep-legacy-badge button:focus-visible{outline:3px solid #946000;outline-offset:3px}.rep-legacy-badge button:disabled{opacity:.6;cursor:default}</style>
     <!-- FontAwesome Icons -->
     <style>
 /*!
@@ -1115,23 +1115,46 @@
 
         function showFeedback(isCorrect, message) {
             feedbackEl.className = `feedback-message show ${isCorrect ? 'correct' : 'wrong'}`;
-            feedbackEl.innerHTML = `<i class="fa-solid fa-${isCorrect ? 'circle-check' : 'circle-xmark'}"></i> <span>${message}</span>`;
+            feedbackEl.innerHTML = `<i class="fa-solid fa-${isCorrect ? 'circle-check' : 'circle-xmark'}"></i> <span>${isCorrect?'':`<strong class="rep-legacy-tip">Pista: ${extraLegacyHints[currentMode-1]}</strong>`}${message}</span>`;
         }
 
         function hideFeedback() {
             feedbackEl.className = 'feedback-message';
         }
 
-        function endGame() {
+        
+const localBadgeId="reglas-acentuacion";
+const localBadgeKey='repasalandia:insignias:v1';
+const localBadgeModes=new Set();
+function legacyBadge(host,mode,total){
+ localBadgeModes.add(mode);
+ host.querySelector('.rep-legacy-badge')?.remove();
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
+ const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ if(localBadgeModes.size===total){
+  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  s.append(note,b,msg);
+ }
+ host.append(s);
+}
+
+const extraLegacyHints=["Pronuncia la palabra y escucha qué sílaba suena más fuerte.", "Encuentra la sílaba tónica y cuenta desde el final: última, penúltima o antepenúltima.", "Fíjate en dónde cae la fuerza y en qué letras acaba la palabra. Aplica la regla que le corresponde.", "Clasifica primero la palabra según su sílaba tónica. Después mira cómo termina para decidir si se escribe con tilde.", "Separa el ejemplo de la regla. Aplica la regla al ejemplo y comprueba si la afirmación acierta."];
+
+function endGame() {
             screenGame.classList.remove('active');
             screenResults.classList.add('active');
+            if(roundCounter>=TOTAL_ROUNDS)legacyBadge(screenResults,currentMode,5);
 
             document.getElementById('final-score').textContent = score;
 
             const evalEl = document.getElementById('final-eval');
             if (score >= 90) {
                 evalEl.textContent = "¡Extraordinario! Tienes un dominio perfecto de las reglas de acentuación. 🌟";
-                confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 } });
+                if(typeof confetti==='function')confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 } });
             } else if (score >= 50) {
                 evalEl.textContent = "¡Muy buen trabajo! Estás muy cerca de la perfección. Sigue practicando. 👍";
             } else {
