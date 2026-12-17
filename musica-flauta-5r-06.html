@@ -122,7 +122,7 @@ header img{width:96px;height:106px;object-fit:contain;filter:drop-shadow(0 5px 4
       var renderer = new VF.Renderer(div, VF.Renderer.Backends.SVG);
       renderer.resize(SYS_W, SYS_H);
       var ctx = renderer.getContext();
-      var x = 12, sysNotes = [];
+      var x = 12, sysNotes = [], tiePending = null, systemTies = [];
       for (var mi2 = start; mi2 < end; mi2++) {
         systemForBar[mi2] = div;
         var first = (mi2 === start), w = widths[mi2-start];
@@ -159,12 +159,18 @@ header img{width:96px;height:106px;object-fit:contain;filter:drop-shadow(0 5px 4
         new VF.Formatter().joinVoices([voice]).format([voice], w - (first ? 72 : 24));
         voice.draw(ctx, stave);
         beams.forEach(function (beam) { beam.setContext(ctx).draw(); });
-        var firstTie = notes.find(function(n){return n.__slur==='start';});
-        var lastTie = notes.find(function(n){return n.__slur==='stop';});
-        if (firstTie && lastTie) new VF.StaveTie({firstNote:firstTie,lastNote:lastTie,firstIndexes:[0],lastIndexes:[0]}).setContext(ctx).draw();
+        notes.forEach(function(n) {
+          if (n.__slur==='start') tiePending=n;
+          else if (n.__slur==='stop' && tiePending) {systemTies.push([tiePending,n]); tiePending=null;}
+        });
         notes.forEach(function (n) { if (n.__ev) { sysNotes.push(n); } });
         x += w;
       }
+      systemTies.forEach(function(pair) {
+        ctx.openGroup('score-tie');
+        new VF.StaveTie({firstNote:pair[0],lastNote:pair[1],firstIndexes:[0],lastIndexes:[0]}).setContext(ctx).draw();
+        ctx.closeGroup();
+      });
       var svg = div.querySelector('svg');
       var names = new Set(Object.values(NOTE_NAMES));
       svg.querySelectorAll('text').forEach(function (el) {
