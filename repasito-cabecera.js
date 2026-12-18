@@ -93,6 +93,52 @@
  main#app.wrap > section.surface .feedback{max-inline-size:72ch}
 }`;document.head.append(desktopStyle);
  }
+ // Public games on the book template. Other layout families keep their existing widths.
+ if(new Set(`
+  1-acaba-en-z-o-en-d.html 1-adverbios-en-accion.html 1-angulos-que-se-encuentran.html 1-atajos-sumar-y-restar.html
+  1-comas-y-punto-y-coma.html 1-construye-el-programa.html 1-demostrativos-y-posesivos.html 1-detectives-del-relato.html
+  1-dos-puntos-tres-pistas.html 1-encuentra-el-punto.html 1-escribe-para-cada-situacion.html 1-familias-y-campos.html
+  1-fracciones-leer-y-comparar.html 1-la-h-por-dentro.html 1-la-h-que-no-suena.html 1-laboratorio-de-enunciados.html
+  1-mismas-partes.html 1-multiplica-por-columnas.html 1-numerales-e-indefinidos.html 1-poesia-ritmo-y-rima.html
+  1-pronombres-en-su-sitio.html 1-sintagma-nominal.html 1-textos-que-informan.html 1-tiempo-de-los-verbos.html
+  1-tres-retos-con-datos.html 1-una-c-o-dos.html 1-verbo-pieza-a-pieza.html 1-verbos-regulares-e-irregulares.html
+  2-areas-en-planos-y-recortes.html 2-atajos-multiplicar-y-dividir.html 2-cinco-tipos-de-graficos.html 2-de-la-lectura-a-la-presentacion.html
+  2-del-reloj-al-horario.html 2-divide-con-decimales.html 2-division-dos-cifras.html 2-entre-vinetas-y-bambalinas.html
+  2-generos-y-medida-del-verso.html 2-hiatos-y-diptongos.html 2-investiga-y-cuenta.html 2-laboratorio-de-soluciones.html
+  2-numeros-grandes.html 2-porcentajes-en-accion.html 2-preposiciones-y-conjunciones.html 2-programa-paso-a-paso.html
+  2-refleja-y-desplaza.html 2-reto-de-la-ll.html 2-trazos-en-la-circunferencia.html 2-una-lengua-para-presentar.html
+  2-verbos-deseos-ordenes-y-hechos.html 3-division-tres-cifras.html 3-piensa-antes-de-compartir.html 3-problemas-paso-a-paso.html
+  3-rayas-comillas-y-parentesis.html analisis-morfologico.html diptongos-triptongos.html el-cuaderno-del-observatorio.html
+  el-diario-del-banco-rojo.html el-estudio-del-microfono-verde.html el-jardi-dels-versos-menuts.html el-laboratorio-de-las-preguntas.html
+  el-mirador-de-les-histories-propies.html el-mural-del-fondo-azul.html el-pati-de-les-veus-diverses.html el-tablon-de-las-buenas-razones.html
+  el-taller-del-riu-que-sona.html el-taller-dels-missatges-perduts.html el-taulell-de-les-pistes-clares.html l-observatori-de-les-veus.html
+  la-biblioteca-de-les-petjades.html la-cabina-de-las-historias.html la-cocina-de-las-palabras.html la-fabrica-de-voces-y-recuerdos.html
+  la-imprenta-de-medianoche.html la-pista-de-les-paraules.html la-placa-dels-cartells-que-ajuden.html la-redaccio-del-cel-canviant.html
+  la-redaccio-del-rellotge.html la-sala-de-los-avisos-raros.html la-ultima-fila-cuenta.html mates-5-area-del-circulo.html
+  mates-5-areas-de-poligonos.html mates-5-areas-y-recortes.html mates-5-azar-y-frecuencia.html mates-5-capacidad-en-decimales.html
+  mates-5-circulos-y-rectas.html mates-5-clasificar-poligonos.html mates-5-comparar-medidas.html mates-5-convertir-capacidad.html
+  mates-5-convertir-longitudes.html mates-5-convertir-masa.html mates-5-convertir-superficie.html mates-5-decimales-lectura-y-comparacion.html
+  mates-5-equivalencias-y-mixtos.html mates-5-fracciones-en-decimales.html mates-5-frecuencias-media-y-moda.html mates-5-grandes-unidades-de-masa.html
+  mates-5-media-y-moda.html mates-5-medir-angulos.html mates-5-porcentajes-y-fracciones.html mates-5-precios-decimales.html
+  mates-5-probabilidad-como-fraccion.html mates-5-problemas-de-medidas.html mates-5-productos-decimales.html mates-5-redondea-decimales.html
+  mates-5-registros-y-estimaciones.html mates-5-suma-resta-decimales.html mates-5-suma-resta-fracciones.html mates-5-tiempo-y-cronometro.html
+  mates-5-viajes-y-tiempo.html mates-6-angulos-sexagesimales.html mates-6-caras-aristas-y-vertices.html mates-6-circunferencia-y-circulo.html
+  mates-6-comparar-y-redondear-decimales.html mates-6-criterios-de-divisibilidad.html mates-6-dividir-decimales.html mates-6-escalas-en-planos.html
+  mates-6-figuras-a-escala.html mates-6-fraccion-a-decimal.html mates-6-fracciones-y-mixtos.html mates-6-mcm-y-mcd.html
+  mates-6-media-mediana-moda-y-rango.html mates-6-medidas-de-capacidad.html mates-6-medidas-de-longitud.html mates-6-multiplicar-decimales.html
+  mates-6-numeros-enteros.html mates-6-numeros-grandes.html mates-6-numeros-romanos.html mates-6-operaciones-con-fracciones.html
+  mates-6-operar-con-enteros.html mates-6-perimetro-y-areas-planas.html mates-6-porcentajes.html mates-6-potencias-y-cuadrados.html
+  mates-6-primos-y-compuestos.html mates-6-probabilidad.html mates-6-proporcionalidad.html mates-6-sumar-y-restar-decimales.html
+  mates-6-superficie-de-cuerpos.html mates-6-traslacion-simetria-y-giro.html mates-6-unidades-de-superficie.html mates-6-variables-y-frecuencias.html
+  mates-6-volumen-de-cuerpos.html mates-6-volumen-y-capacidad.html sustantivo-adjetivo.html
+ `.trim().split(/\s+/)).has(location.pathname.split('/').pop())){
+  const bookStyle=document.createElement('style');bookStyle.id='repa-book-desktop-width';bookStyle.textContent=`@media screen and (min-width:1050px){
+ body .book-game{max-width:min(92vw,78rem)}
+ body > .book-game:has(.book-card){width:min(100%,92vw,78rem);box-sizing:border-box}
+ body .book-game .book-reading,
+ body .book-game .book-lesson p{max-inline-size:76ch}
+}`;document.head.append(bookStyle);
+ }
  const observer=new ResizeObserver(queue);observer.observe(main);
  function fit(){
   frame=0;const target=pick(),e=target.element;
