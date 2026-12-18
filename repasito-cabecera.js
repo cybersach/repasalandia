@@ -45,7 +45,7 @@
   const bannerRect=host.getBoundingClientRect();
   const nativeLeft=bannerRect.left-offset;
   // Variants that pin the banner at 940px can override the measured game width.
-  const overruled=vw>=900&&Math.abs(bannerRect.width-(right-left))>1&&
+  const overruled=(vw>=900||left+bannerRect.width>vw+1)&&Math.abs(bannerRect.width-(right-left))>1&&
    getComputedStyle(host).maxWidth==='940px'&&body.querySelector(':scope > #repa-game-language');
   const alignedLeft=overruled?(vw-bannerRect.width)/2:left;
   const next=alignedLeft-nativeLeft;
