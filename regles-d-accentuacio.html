@@ -520,7 +520,15 @@
 .repa-legacy-menu-art{--repa-art-w:clamp(50px,16vw,68px);--repa-art-h:58px;margin:.26rem auto!important}
 .repa-legacy-lesson-art{--repa-art-w:clamp(57px,17vw,80px);--repa-art-h:68px;margin:.25rem auto!important}
 @media(max-width:390px){.book-head.repa-advanced-cover h1{font-size:clamp(1.42rem,6vw,1.81rem)}}
-</style><script defer src="repasito-cabecera.js"></script></head>
+</style><script defer src="repasito-cabecera.js"></script><style id="repa-accent-modal-viewport">
+#rules-modal { position:fixed;inset:0;width:auto;height:auto;padding:clamp(10px,3vw,20px); }
+#rules-modal .modal-content { max-height:90vh;max-height:min(90dvh,100%);overscroll-behavior:contain; }
+@media (max-width:640px) {
+ #rules-modal .modal-content { padding:14px; }
+ #rules-modal .close-modal { position:sticky;top:0;right:auto;float:right;z-index:1;display:grid;place-items:center;width:44px;height:44px;background:var(--white);border-radius:10px; }
+}
+</style>
+</head>
 <body>
 
     <div class="game-container">
