@@ -139,6 +139,45 @@
  body .book-game .book-lesson p{max-inline-size:76ch}
 }`;document.head.append(bookStyle);
  }
+ // Width only, on the audited desktop layouts of these older games.
+ const legacyLayouts={
+  "1-operaciones-combinadas.html":"body > #app.wrap{max-width:min(92vw,72rem)}",
+  "analisis-morfologico.html":"body > .wrap{max-width:min(92vw,72rem)}",
+  "aproximaciones.html":"body > .container{max-width:min(92vw,72rem)}",
+  "calculo-mental.html":"body > .wrap{max-width:min(92vw,68rem);width:min(92vw,68rem)}",
+  "desafio-articulos.html":"body > main > .max-w-4xl,body > .book-game:has(.book-card){max-width:min(92vw,71rem)}body > .book-game:has(.book-card){width:min(100%,92vw,71rem);box-sizing:border-box}",
+  "detectives-de-mayusculas.html":"body > main:has(.work){max-width:min(92vw,72rem);width:min(92vw,72rem)}",
+  "diptongos-triptongos.html":"body > main#app:not([hidden]){max-width:min(92vw,72rem)}",
+  "divisores.html":"body > main#app{max-width:min(92vw,72rem)}",
+  "escape-room-t3.html":"body > main#app{max-width:min(92vw,72rem)}",
+  "estimaciones.html":"body > main{max-width:min(92vw,69rem)}",
+  "la-casa-de-las-vocales.html":"body > main.app{max-width:min(92vw,70rem)}",
+  "la-casa-de-les-vocals.html":"body > main.app{max-width:min(92vw,70rem)}",
+  "laberint-paraules.html":"body > main > #screen-start,body > main > #screen-game{max-width:min(92vw,68rem)}",
+  "lexema-morfema.html":"body > .container{max-width:min(92vw,72rem)}",
+  "mates-5-calcula-potencias.html":"body > .container{max-width:min(92vw,72rem)}",
+  "mates-5-criterios-de-divisibilidad.html":"body > #app.wrap{max-width:min(92vw,72rem)}",
+  "mates-5-mcm-y-mcd.html":"body > #app.wrap{max-width:min(92vw,72rem)}",
+  "mates-5-multiplicaciones-por-tres-cifras.html":"body > .container{max-width:min(92vw,72rem)}",
+  "mates-5-multiplicar-con-graficos.html":"body > .container{max-width:min(92vw,72rem)}",
+  "mates-5-practica-divisores.html":"body > main:has(#game){max-width:min(92vw,71rem)}",
+  "mates-5-practica-multiplos.html":"body > main:has(#game){max-width:min(92vw,71rem)}",
+  "mates-5-primos-y-compuestos.html":"body > #app.wrap{max-width:min(92vw,72rem)}",
+  "mates-5-repaso-multiplos-y-divisores.html":"body > main:has(#game){max-width:min(92vw,71rem)}",
+  "mision-gramatica.html":"body > #app-container{max-width:min(92vw,72rem)}",
+  "multiplos.html":"body > .wrap{max-width:min(92vw,72rem)}",
+  "palabras-simples-y-compuestas.html":"body > .wrap{max-width:min(92vw,72rem)}",
+  "sinonimos-y-antonimos.html":"body > main:has(.work){max-width:min(92vw,72rem);width:min(92vw,72rem)}",
+  "sinonims-i-antonims.html":"body > main.work{max-width:min(92vw,72rem);width:min(92vw,72rem)}",
+  "super-potencias.html":"body > main.max-w-2xl.w-full:has(> #screen-home){max-width:min(92vw,67rem)}",
+  "sustantivo-adjetivo.html":"body > main#app:not([hidden]){max-width:min(92vw,72rem)}",
+  "tablas-de-multiplicar.html":"body > main:has(#game){max-width:min(92vw,71rem)}",
+ };
+ const legacyPage=location.pathname.split('/').pop();
+ if(Object.hasOwn(legacyLayouts,legacyPage)){
+  const legacyStyle=document.createElement('style');legacyStyle.id='repa-legacy-desktop-width';
+  legacyStyle.textContent='@media screen and (min-width:1050px){'+legacyLayouts[legacyPage]+'}';document.head.append(legacyStyle);
+ }
  const observer=new ResizeObserver(queue);observer.observe(main);
  function fit(){
   frame=0;const target=pick(),e=target.element;
