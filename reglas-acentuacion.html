@@ -582,7 +582,7 @@
 .repa-legacy-menu-art{--repa-art-w:clamp(50px,16vw,68px);--repa-art-h:58px;margin:.26rem auto!important}
 .repa-legacy-lesson-art{--repa-art-w:clamp(57px,17vw,80px);--repa-art-h:68px;margin:.25rem auto!important}
 @media(max-width:390px){.book-head.repa-advanced-cover h1{font-size:clamp(1.42rem,6vw,1.81rem)}}
-</style><script defer src="repasito-cabecera.js"></script></head>
+</style><script defer src="repasito-cabecera.js"></script><script>const accentLanguage=new URLSearchParams(location.search).get('idioma')==='gl'?'gl':'es';const accentCat=k=>({aguda:'AGUDA',llana:'GRAVE',esdrujula:'ESDRÚXULA'}[k]);if(accentLanguage==='gl'){document.documentElement.lang='gl';document.title="A aventura das regras de acentuación · Repasalandia"};</script><style>body:has(>.accent-languages){flex-direction:column}.accent-languages{width:min(100%,900px);max-width:920px;display:flex;gap:8px;margin:0 auto 12px;padding:0 12px;flex-wrap:wrap}.accent-languages a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:1px solid #9cacc0;border-radius:9px;background:white;color:#174983;text-decoration:none;font:700 14px system-ui,sans-serif}.accent-languages a[aria-current=page]{background:#174983;color:#fff}.accent-languages a:focus-visible{outline:3px solid #96681e;outline-offset:2px}html[lang=gl] .game-container{min-width:0}html[lang=gl] .mode-card{overflow-wrap:anywhere}html[lang=gl] .rules-extra{margin:.75rem 0 0;line-height:1.4}</style></head>
 <body>
 
     <div class="game-container">
@@ -772,7 +772,7 @@
 
         const sound = new SoundSystem();
 
-        const MASTER_WORD_BANK = [
+        const MASTER_WORD_BANK = (accentLanguage==='gl'?[{"plain":"maza","accented":"mazá","syllables":["ma","zá"],"tonicIndex":1,"cat":"aguda"},{"plain":"balcon","accented":"balcón","syllables":["bal","cón"],"tonicIndex":1,"cat":"aguda"},{"plain":"irmans","accented":"irmáns","syllables":["ir","máns"],"tonicIndex":1,"cat":"aguda"},{"plain":"papel","accented":"papel","syllables":["pa","pel"],"tonicIndex":1,"cat":"aguda"},{"plain":"nariz","accented":"nariz","syllables":["na","riz"],"tonicIndex":1,"cat":"aguda"},{"plain":"melon","accented":"melón","syllables":["me","lón"],"tonicIndex":1,"cat":"aguda"},{"plain":"camiñou","accented":"camiñou","syllables":["ca","mi","ñou"],"tonicIndex":2,"cat":"aguda"},{"plain":"ademais","accented":"ademais","syllables":["a","de","mais"],"tonicIndex":2,"cat":"aguda"},{"plain":"xeral","accented":"xeral","syllables":["xe","ral"],"tonicIndex":1,"cat":"aguda"},{"plain":"reloxo","accented":"reloxo","syllables":["re","lo","xo"],"tonicIndex":1,"cat":"llana"},{"plain":"caderno","accented":"caderno","syllables":["ca","der","no"],"tonicIndex":1,"cat":"llana"},{"plain":"maceta","accented":"maceta","syllables":["ma","ce","ta"],"tonicIndex":1,"cat":"llana"},{"plain":"coello","accented":"coello","syllables":["co","e","llo"],"tonicIndex":1,"cat":"llana"},{"plain":"paquete","accented":"paquete","syllables":["pa","que","te"],"tonicIndex":1,"cat":"llana"},{"plain":"feixe","accented":"feixe","syllables":["fei","xe"],"tonicIndex":0,"cat":"llana"},{"plain":"mobil","accented":"móbil","syllables":["mó","bil"],"tonicIndex":0,"cat":"llana"},{"plain":"latex","accented":"látex","syllables":["lá","tex"],"tonicIndex":0,"cat":"llana"},{"plain":"album","accented":"álbum","syllables":["ál","bum"],"tonicIndex":0,"cat":"llana"},{"plain":"caracter","accented":"carácter","syllables":["ca","rác","ter"],"tonicIndex":1,"cat":"llana"},{"plain":"xenero","accented":"xénero","syllables":["xé","ne","ro"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"maquina","accented":"máquina","syllables":["má","qui","na"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"tunica","accented":"túnica","syllables":["tú","ni","ca"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"numero","accented":"número","syllables":["nú","me","ro"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"telefono","accented":"teléfono","syllables":["te","lé","fo","no"],"tonicIndex":1,"cat":"esdrujula"},{"plain":"medico","accented":"médico","syllables":["mé","di","co"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"seculo","accented":"século","syllables":["sé","cu","lo"],"tonicIndex":0,"cat":"esdrujula"},{"plain":"caracola","accented":"caracola","syllables":["ca","ra","co","la"],"tonicIndex":2,"cat":"llana"},{"plain":"parachoques","accented":"parachoques","syllables":["pa","ra","cho","ques"],"tonicIndex":2,"cat":"llana"},{"plain":"rua","accented":"rúa","syllables":["rú","a"],"tonicIndex":0,"cat":"llana"},{"plain":"saida","accented":"saída","syllables":["sa","í","da"],"tonicIndex":1,"cat":"llana"}]:[
             { plain: "balcon", accented: "balcón", syllables: ["bal", "cón"], tonicIndex: 1, cat: "aguda" },
             { plain: "camion", accented: "camión", syllables: ["ca", "mión"], tonicIndex: 1, cat: "aguda" },
             { plain: "compas", accented: "compás", syllables: ["com", "pás"], tonicIndex: 1, cat: "aguda" },
@@ -805,9 +805,9 @@
             { plain: "magico", accented: "mágico", syllables: ["má", "gi", "co"], tonicIndex: 0, cat: "esdrujula" },
             { plain: "sabado", accented: "sábado", syllables: ["sá", "ba", "do"], tonicIndex: 0, cat: "esdrujula" },
             { plain: "rapido", accented: "rápido", syllables: ["rá", "pi", "do"], tonicIndex: 0, cat: "esdrujula" }
-        ];
+        ]);
 
-        const TRUE_FALSE_BANK = [
+        const TRUE_FALSE_BANK = (accentLanguage==='gl'?[{"statement":"«Irmáns» leva til porque é aguda e remata en vogal seguida de «ns».","correct":true,"explanation":"«Ir-máns» ten dúas sílabas; é aguda e remata en vogal seguida de «ns»."},{"statement":"«Papel» debe levar til porque é aguda.","correct":false,"explanation":"«Pa-pel» é aguda, pero remata en «l». Non leva til."},{"statement":"«Máquina» é esdrúxula e leva til.","correct":true,"explanation":"«Má-qui-na»: a tónica é «má», a antepenúltima sílaba."},{"statement":"«Móbil» non leva til porque é grave.","correct":false,"explanation":"«Mó-bil» é grave e remata en «l», polo que leva til."},{"statement":"«Andou» leva til porque a súa última letra é unha vogal.","correct":false,"explanation":"«An-dou» remata nun ditongo decrecente: non leva til."},{"statement":"«Caderno» é grave e non leva til porque remata en vogal.","correct":true,"explanation":"«Ca-der-no»: a tónica é «der». A palabra remata en vogal."},{"statement":"«Saída» leva til no «í» tónico porque forma un hiato.","correct":true,"explanation":"«Sa-í-da» ten as dúas vogais do hiato en sílabas distintas."},{"statement":"Todas as palabras graves levan til.","correct":false,"explanation":"Hai moitas graves sen til, como «caixa» e «mesa»."},{"statement":"As palabras esdrúxulas levan sempre til.","correct":true,"explanation":"A tónica está na antepenúltima sílaba, como en «nú-me-ro»."},{"statement":"«Alguén» leva til na última sílaba.","correct":true,"explanation":"«Al-guén» é aguda e remata en vogal seguida de «n»."},{"statement":"«Controis» debe levar til na última vogal.","correct":false,"explanation":"«Con-trois» remata nun ditongo decrecente seguido de «s». Non leva til."},{"statement":"«Nariz» é esdrúxula.","correct":false,"explanation":"«Na-riz» ten dúas sílabas. A tónica é a última, polo que é aguda."},{"statement":"«Rúa» precisa til para marcar o hiato co «ú» tónico.","correct":true,"explanation":"«Rú-a»: as dúas vogais forman dúas sílabas distintas."},{"statement":"«Látex» leva til porque é aguda.","correct":false,"explanation":"«Lá-tex» é grave. Leva til porque remata en «x»."},{"statement":"«Oito» non leva til porque é grave e remata en vogal.","correct":true,"explanation":"«Oi-to»: a tónica é a penúltima, «oi»."},{"statement":"A sílaba tónica pronúnciase con menos forza cás outras.","correct":false,"explanation":"A sílaba tónica é a que se pronuncia con máis forza."}]:[
             { statement: "Teléfono: lleva tilde porque es esdrújula, y las esdrújulas siempre se acentúan.", correct: true, explanation: "¡Correcto! Las palabras esdrújulas llevan tilde siempre." },
             { statement: "Lápiz: no lleva tilde porque es aguda y acaba en vocal, N o S.", correct: false, explanation: "¡Falso! Lápiz es una palabra llana terminada en Z, por eso sí lleva tilde." },
             { statement: "Balcón: lleva tilde porque es una palabra aguda que termina en N.", correct: true, explanation: "¡Correcto! Las agudas terminadas en N, S o vocal llevan tilde." },
@@ -818,7 +818,7 @@
             { statement: "Música: no lleva tilde porque termina en vocal.", correct: false, explanation: "¡Falso! Música es esdrújula y las esdrújulas SIEMPRE llevan tilde." },
             { statement: "Café: lleva tilde porque es aguda y termina en vocal.", correct: true, explanation: "¡Correcto! Las agudas que terminan en vocal siempre llevan tilde." },
             { statement: "Pared: no lleva tilde porque es aguda y termina en D.", correct: true, explanation: "¡Correcto! Las agudas solo llevan tilde si acaban en N, S o vocal." }
-        ];
+        ]);
 
         let currentMode = 1;
         let score = 0;
@@ -909,7 +909,7 @@
 
             if (currentMode === 5) {
                 currentTFObj = activeTFDeck.pop();
-                instructionPrompt.textContent = "Lee con atención y decide si la afirmación ortográfica es verdadera o falsa:";
+                instructionPrompt.textContent = (accentLanguage==='gl'?"Le con atención e decide se a afirmación é verdadeira ou falsa:":"Lee con atención y decide si la afirmación ortográfica es verdadera o falsa:");
                 wordTarget.innerHTML = `<span class="statement-text">${currentTFObj.statement}</span>`;
 
                 const container = document.createElement('div');
@@ -917,7 +917,7 @@
 
                 const btnTrue = document.createElement('button');
                 btnTrue.className = 'binary-btn yes';
-                btnTrue.innerHTML = '<i class="fa-solid fa-check"></i> VERDADERO';
+                btnTrue.innerHTML = (accentLanguage==='gl'?"<i class=\"fa-solid fa-check\"></i> VERDADEIRO":'<i class="fa-solid fa-check"></i> VERDADERO');
                 btnTrue.onclick = () => checkAnswerMode5(true);
 
                 const btnFalse = document.createElement('button');
@@ -934,7 +934,7 @@
             currentWordObj = activeWordDeck.pop();
 
             if (currentMode === 1) {
-                instructionPrompt.textContent = "Pulsa sobre la sílaba tónica de la palabra:";
+                instructionPrompt.textContent = (accentLanguage==='gl'?"Preme a sílaba tónica da palabra:":"Pulsa sobre la sílaba tónica de la palabra:");
                 wordTarget.textContent = currentWordObj.plain.toUpperCase();
                 const container = document.createElement('div');
                 container.className = 'syllables-container';
@@ -942,7 +942,7 @@
                 currentWordObj.syllables.forEach((syl, idx) => {
                     const btn = document.createElement('button');
                     btn.className = 'syllable-btn';
-                    btn.textContent = syl.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase();
+                    btn.textContent = (accentLanguage==='gl'?syl.normalize('NFD').replace(/\u0301/g,'').normalize('NFC'):syl.normalize('NFD').replace(/[\u0300-\u036f]/g,'')).toUpperCase();
                     btn.onclick = () => checkAnswerMode1(idx);
                     container.appendChild(btn);
                 });
@@ -950,15 +950,15 @@
                 interactionArea.appendChild(container);
 
             } else if (currentMode === 2) {
-                instructionPrompt.textContent = "Clasifica la palabra según su tipo:";
+                instructionPrompt.textContent = (accentLanguage==='gl'?"Clasifica a palabra segundo a súa sílaba tónica:":"Clasifica la palabra según su tipo:");
                 wordTarget.textContent = currentWordObj.accented.toUpperCase();
                 const grid = document.createElement('div');
                 grid.className = 'options-grid';
 
                 const cats = [
                     { id: 'aguda', label: 'AGUDA', sub: 'Última sílaba' },
-                    { id: 'llana', label: 'LLANA', sub: 'Penúltima sílaba' },
-                    { id: 'esdrujula', label: 'ESDRÚJULA', sub: 'Antepenúltima' }
+                    { id: 'llana', label: (accentLanguage==='gl'?"GRAVE":'LLANA'), sub: 'Penúltima sílaba' },
+                    { id: 'esdrujula', label: (accentLanguage==='gl'?"ESDRÚXULA":'ESDRÚJULA'), sub: 'Antepenúltima' }
                 ];
 
                 cats.forEach(cat => {
@@ -972,7 +972,7 @@
                 interactionArea.appendChild(grid);
 
             } else if (currentMode === 3) {
-                instructionPrompt.textContent = "¿Esta palabra necesita llevar tilde ortográfica?";
+                instructionPrompt.textContent = (accentLanguage==='gl'?"Esta palabra necesita til?":"¿Esta palabra necesita llevar tilde ortográfica?");
                 const needsTilde = currentWordObj.plain !== currentWordObj.accented;
                 wordTarget.textContent = currentWordObj.plain.toUpperCase();
 
@@ -981,12 +981,12 @@
 
                 const btnYes = document.createElement('button');
                 btnYes.className = 'binary-btn yes';
-                btnYes.innerHTML = '<i class="fa-solid fa-check"></i> SÍ LLEVA TILDE';
+                btnYes.innerHTML = (accentLanguage==='gl'?"<i class=\"fa-solid fa-check\"></i> SI, LEVA TIL":'<i class="fa-solid fa-check"></i> SÍ LLEVA TILDE');
                 btnYes.onclick = () => checkAnswerMode3(true, needsTilde);
 
                 const btnNo = document.createElement('button');
                 btnNo.className = 'binary-btn no';
-                btnNo.innerHTML = '<i class="fa-solid fa-xmark"></i> NO LLEVA TILDE';
+                btnNo.innerHTML = (accentLanguage==='gl'?"<i class=\"fa-solid fa-xmark\"></i> NON LEVA TIL":'<i class="fa-solid fa-xmark"></i> NO LLEVA TILDE');
                 btnNo.onclick = () => checkAnswerMode3(false, needsTilde);
 
                 container.appendChild(btnYes);
@@ -995,7 +995,7 @@
 
             } else if (currentMode === 4) {
                 mode4State.catSelected = null;
-                instructionPrompt.textContent = "Gran Desafío (Paso 1): Indica el tipo de palabra";
+                instructionPrompt.textContent = (accentLanguage==='gl'?"Gran reto (paso 1): indica o tipo de palabra":"Gran Desafío (Paso 1): Indica el tipo de palabra");
                 wordTarget.textContent = currentWordObj.plain.toUpperCase();
                 renderMode4Step1();
             }
@@ -1012,8 +1012,8 @@
 
             const cats = [
                 { id: 'aguda', label: 'AGUDA' },
-                { id: 'llana', label: 'LLANA' },
-                { id: 'esdrujula', label: 'ESDRÚJULA' }
+                { id: 'llana', label: (accentLanguage==='gl'?"GRAVE":'LLANA') },
+                { id: 'esdrujula', label: (accentLanguage==='gl'?"ESDRÚXULA":'ESDRÚJULA') }
             ];
 
             cats.forEach(cat => {
@@ -1032,7 +1032,7 @@
         }
 
         function renderMode4Step2() {
-            instructionPrompt.textContent = "Gran Desafío (Paso 2): ¿Lleva tilde?";
+            instructionPrompt.textContent = (accentLanguage==='gl'?"Gran reto (paso 2): leva til?":"Gran Desafío (Paso 2): ¿Lleva tilde?");
             interactionArea.innerHTML = '';
             const wrapper = document.createElement('div');
             wrapper.style.width = '100%';
@@ -1043,12 +1043,12 @@
 
             const btnYes = document.createElement('button');
             btnYes.className = 'binary-btn yes';
-            btnYes.innerHTML = '<i class="fa-solid fa-check"></i> SÍ';
+            btnYes.innerHTML = (accentLanguage==='gl'?"<i class=\"fa-solid fa-check\"></i> SI":'<i class="fa-solid fa-check"></i> SÍ');
             btnYes.onclick = () => checkAnswerMode4(true);
 
             const btnNo = document.createElement('button');
             btnNo.className = 'binary-btn no';
-            btnNo.innerHTML = '<i class="fa-solid fa-xmark"></i> NO';
+            btnNo.innerHTML = (accentLanguage==='gl'?"<i class=\"fa-solid fa-xmark\"></i> NON":'<i class="fa-solid fa-xmark"></i> NO');
             btnNo.onclick = () => checkAnswerMode4(false);
 
             container.appendChild(btnYes);
@@ -1063,10 +1063,10 @@
             const actuallyNeedsTilde = currentWordObj.plain !== currentWordObj.accented;
 
             if (mode4State.catSelected === correctCat && userSaidYes === actuallyNeedsTilde) {
-                triggerSuccess(`¡Perfecto! Es ${correctCat.toUpperCase()} y se escribe "${currentWordObj.accented.toUpperCase()}".`);
+                triggerSuccess((accentLanguage==='gl'?`Perfecto! É ${accentCat(correctCat)} e escríbese "${currentWordObj.accented.toUpperCase()}".`:`¡Perfecto! Es ${correctCat.toUpperCase()} y se escribe "${currentWordObj.accented.toUpperCase()}".`));
             } else {
-                const tildeText = actuallyNeedsTilde ? `sí lleva tilde (${currentWordObj.accented.toUpperCase()})` : "no lleva tilde";
-                triggerError(`Incorrecto. Es ${correctCat.toUpperCase()} y ${tildeText}.`);
+                const tildeText = actuallyNeedsTilde ? (accentLanguage==='gl'?`si leva til (${currentWordObj.accented.toUpperCase()})`:`sí lleva tilde (${currentWordObj.accented.toUpperCase()})`) : (accentLanguage==='gl'?"non leva til":"no lleva tilde");
+                triggerError((accentLanguage==='gl'?`Non é correcto. É ${accentCat(correctCat)} e ${tildeText}.`:`Incorrecto. Es ${correctCat.toUpperCase()} y ${tildeText}.`));
             }
         }
 
@@ -1083,7 +1083,7 @@
             score += 10 + (streak * 2);
             streak++;
             updateStatsUI();
-            showFeedback(true, msg || "¡Correcto! Excelente.");
+            showFeedback(true, msg || (accentLanguage==='gl'?"Correcto! Moi ben.":"¡Correcto! Excelente."));
             confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
             setTimeout(nextQuestion, 1600);
         }
@@ -1092,7 +1092,7 @@
             sound.playWrong();
             streak = 0;
             updateStatsUI();
-            showFeedback(false, msg || "¡Casi! Revisa la regla.");
+            showFeedback(false, msg || (accentLanguage==='gl'?"Por pouco! Revisa a regra.":"¡Casi! Revisa la regla."));
             setTimeout(nextQuestion, 2400);
         }
 
@@ -1100,7 +1100,7 @@
             if (selectedIdx === currentWordObj.tonicIndex) {
                 triggerSuccess();
             } else {
-                triggerError(`La sílaba tónica es: "${currentWordObj.syllables[currentWordObj.tonicIndex].toUpperCase()}"`);
+                triggerError((accentLanguage==='gl'?`A sílaba tónica é: "${currentWordObj.syllables[currentWordObj.tonicIndex].toUpperCase()}"`:`La sílaba tónica es: "${currentWordObj.syllables[currentWordObj.tonicIndex].toUpperCase()}"`));
             }
         }
 
@@ -1108,20 +1108,20 @@
             if (selectedCat === currentWordObj.cat) {
                 triggerSuccess();
             } else {
-                triggerError(`Es una palabra ${currentWordObj.cat.toUpperCase()}.`);
+                triggerError((accentLanguage==='gl'?`É unha palabra ${accentCat(currentWordObj.cat)}.`:`Es una palabra ${currentWordObj.cat.toUpperCase()}.`));
             }
         }
 
         function checkAnswerMode3(userSaidYes, actuallyNeedsTilde) {
             if (userSaidYes === actuallyNeedsTilde) {
                 const text = actuallyNeedsTilde 
-                    ? `¡Sí! Se escribe "${currentWordObj.accented.toUpperCase()}".`
-                    : `¡Exacto! "${currentWordObj.plain.toUpperCase()}" no lleva tilde.`;
+                    ? (accentLanguage==='gl'?`Si! Escríbese "${currentWordObj.accented.toUpperCase()}".`:`¡Sí! Se escribe "${currentWordObj.accented.toUpperCase()}".`)
+                    : (accentLanguage==='gl'?`Exacto! "${currentWordObj.plain.toUpperCase()}" non leva til.`:`¡Exacto! "${currentWordObj.plain.toUpperCase()}" no lleva tilde.`);
                 triggerSuccess(text);
             } else {
                 const text = actuallyNeedsTilde
-                    ? `Sí lleva tilde: "${currentWordObj.accented.toUpperCase()}".`
-                    : `No lleva tilde. Se escribe "${currentWordObj.plain.toUpperCase()}".`;
+                    ? (accentLanguage==='gl'?`Si leva til: "${currentWordObj.accented.toUpperCase()}".`:`Sí lleva tilde: "${currentWordObj.accented.toUpperCase()}".`)
+                    : (accentLanguage==='gl'?`Non leva til. Escríbese "${currentWordObj.plain.toUpperCase()}".`:`No lleva tilde. Se escribe "${currentWordObj.plain.toUpperCase()}".`);
                 triggerError(text);
             }
         }
@@ -1142,20 +1142,20 @@ const localBadgeModes=new Set();
 function legacyBadge(host,mode,total){
  localBadgeModes.add(mode);
  host.querySelector('.rep-legacy-badge')?.remove();
- const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
- const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
- const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label',(accentLanguage==='gl'?"Insignia do xogo":'Insignia del juego'));
+ const title=document.createElement('h3');title.textContent=(accentLanguage==='gl'?"Insignia do xogo":'Insignia del juego');s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?(accentLanguage==='gl'?"Completaches todos os retos deste xogo.":'Has terminado todos los retos de este juego.'):(accentLanguage==='gl'?`Retos completados nesta visita: ${localBadgeModes.size} de ${total}.`:`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`);s.append(p);
  if(localBadgeModes.size===total){
-  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
-  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const note=document.createElement('p');note.textContent=(accentLanguage==='gl'?"Só se garda neste navegador, se ti queres. Poden vela as persoas que usen o mesmo perfil. Non se usan cookies para as insignias nin se envían á web. Podes borralas desde a portada.":'Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.');
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent=(accentLanguage==='gl'?"Gardar a insignia neste navegador":'Guardar insignia en este navegador');
   const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
-  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent=(accentLanguage==='gl'?"Insignia gardada. Podes vela desde a portada.":'Insignia guardada. Puedes verla desde la portada.');b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
   s.append(note,b,msg);
  }
  host.append(s);
 }
 
-const extraLegacyHints=["Pronuncia la palabra y escucha qué sílaba suena más fuerte.", "Encuentra la sílaba tónica y cuenta desde el final: última, penúltima o antepenúltima.", "Fíjate en dónde cae la fuerza y en qué letras acaba la palabra. Aplica la regla que le corresponde.", "Clasifica primero la palabra según su sílaba tónica. Después mira cómo termina para decidir si se escribe con tilde.", "Separa el ejemplo de la regla. Aplica la regla al ejemplo y comprueba si la afirmación acierta."];
+const extraLegacyHints=(accentLanguage==='gl'?["Pronuncia a palabra e escoita que sílaba soa con máis forza.","Conta desde o final: última, penúltima ou antepenúltima.","Fíxate na sílaba tónica e no final da palabra.","Primeiro clasifica a palabra; despois aplica a regra que lle corresponde.","Identifica a sílaba tónica e comproba se a regra explica ben a palabra."]:["Pronuncia la palabra y escucha qué sílaba suena más fuerte.", "Encuentra la sílaba tónica y cuenta desde el final: última, penúltima o antepenúltima.", "Fíjate en dónde cae la fuerza y en qué letras acaba la palabra. Aplica la regla que le corresponde.", "Clasifica primero la palabra según su sílaba tónica. Después mira cómo termina para decidir si se escribe con tilde.", "Separa el ejemplo de la regla. Aplica la regla al ejemplo y comprueba si la afirmación acierta."]);
 
 function endGame() {
             screenGame.classList.remove('active');
@@ -1166,12 +1166,12 @@ function endGame() {
 
             const evalEl = document.getElementById('final-eval');
             if (score >= 90) {
-                evalEl.textContent = "¡Extraordinario! Tienes un dominio perfecto de las reglas de acentuación. 🌟";
+                evalEl.textContent = (accentLanguage==='gl'?"Moi ben! Tes claras as regras de acentuación.":"¡Extraordinario! Tienes un dominio perfecto de las reglas de acentuación. 🌟");
                 if(typeof confetti==='function')confetti({ particleCount: 100, spread: 100, origin: { y: 0.5 } });
             } else if (score >= 50) {
-                evalEl.textContent = "¡Muy buen trabajo! Estás muy cerca de la perfección. Sigue practicando. 👍";
+                evalEl.textContent = (accentLanguage==='gl'?"Moi bo traballo! Sigue practicando.":"¡Muy buen trabajo! Estás muy cerca de la perfección. Sigue practicando. 👍");
             } else {
-                evalEl.textContent = "¡Buen intento! Te sugiero repasar la chuleta de reglas y volver a intentarlo. 💪";
+                evalEl.textContent = (accentLanguage==='gl'?"Bo esforzo! Repasa as regras e volve intentalo.":"¡Buen intento! Te sugiero repasar la chuleta de reglas y volver a intentarlo. 💪");
             }
         }
     </script>
@@ -1194,5 +1194,5 @@ function endGame() {
   if(ui.selectors)document.addEventListener('click',e=>{const a=e.target.closest(ui.selectors);if(a){picked=Array.from(document.querySelectorAll(ui.selectors)).indexOf(a);}else if(e.target.closest('button,.quiet')&&e.target.closest('button,.quiet')?.matches('[id=go],[id=back],[id=mn],[id=tomenu],[id=home],[id=results-home],[onclick^=showMenu]')){picked=-1;}},true);
   let queued=false; const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;paint();});};
   new MutationObserver(update).observe(document.body,{subtree:true,childList:true});paint();})();</script>
-</body>
+<script>(()=>{const gl=accentLanguage==='gl';const $=s=>document.querySelector(s);const nav=document.createElement('nav');nav.className='accent-languages';nav.setAttribute('aria-label',gl?'Escoller idioma':'Elegir idioma');[['es','Castellano'],['gl','Galego']].forEach(([id,label])=>{const a=document.createElement('a');const u=new URL(location.href);u.searchParams.set('idioma',id);a.href=u.href;a.lang=id;a.textContent=label;if(id===accentLanguage)a.setAttribute('aria-current','page');nav.append(a)});$('.game-container').before(nav);if(!gl)return;document.addEventListener('DOMContentLoaded',()=>{const l=$('[data-rep-cabecera-global]')?.shadowRoot?.querySelector('.label');if(l)l.textContent='Volver ao inicio';},{once:true});$('h1').textContent="A aventura das regras de acentuación";$('.subtitle').textContent='5.º de Primaria · Lingua galega';document.querySelectorAll('.mode-card').forEach((x,i)=>{const [h,p]=[["1. Sílaba tónica","Atopa onde soa con máis forza a palabra."],["2. Clasificación","Aguda, grave ou esdrúxula?"],["3. Leva til?","Aplica a regra e decide se a palabra leva til."],["4. Gran reto","Clasifica a palabra e decide se leva til."],["5. Verdadeiro ou falso","Decide se cada explicación é correcta."]][i];x.querySelector('h3').textContent=h;x.querySelector('p').textContent=p;x.tabIndex=0;x.setAttribute('role','button');x.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();x.click()}})});const text=(s,t)=>{const e=$(s);if(e.lastChild.nodeType===3)e.lastChild.textContent=' '+t;else e.textContent=t};for(const [s,t] of [['#screen-home .btn-main','Repasar as regras'],['#screen-results h2','Rolda rematada!'],['#screen-results h2 + p + p','Completaches a partida.'],['[onclick="restartCurrentGame()"]','Volver xogar'],['#rules-modal h2','Regras de acentuación']])text(s,t);$('#sound-toggle').title='Activar ou desactivar o son';$('#help-btn').title='Ver as regras de acentuación';$('#screen-game [onclick="showHomeScreen()"]').setAttribute('aria-label','Volver ao menú');$('.stat-box.streak').childNodes.forEach(n=>{if(n.nodeType===3&&n.textContent.includes('Racha'))n.textContent=' Racha: '});document.querySelectorAll('.rule-card').forEach((e,i)=>{const a=[["1. Agudas (última sílaba)","Se teñen máis dunha sílaba, levan til cando rematan en vogal ou en vogal seguida de n, s ou ns. Non o levan se rematan en ditongo decrecente, con ou sen s.","«Irmáns» leva til; «cantou» e «despois» non."],["2. Graves (penúltima sílaba)","En xeral levan til cando non rematan en vogal nin en vogal seguida de n, s ou ns. Tamén se acentúan se rematan en ditongo decrecente.","«Móbil» leva til; «paquete» non."],["3. Esdrúxulas (antepenúltima sílaba)","Levan til sempre.","«Máquina», «túnica», «teléfono»."]][i];['h4','p','.tag-example'].forEach((tag,j)=>e.querySelector(tag).textContent=a[j])});const side=document.createElement('p');side.className='rules-extra';side.textContent='Hiatos: cando un í ou un ú tónico forma hiato, leva til nos exemplos do xogo: sa-í-da, rú-a.';$('.modal-content').append(side);const a=$('.repsiguiente');a.href='diptongos-triptongos.html?idioma=gl';a.textContent='Seguinte actividade: Ditongos e tritongos';const c=$('.repa-game-credit');c.querySelector('small').textContent='Con axuda da IA';const f=c.querySelector('span:last-child');f.firstChild.textContent='Atopaches un erro? ';f.querySelector('a').textContent='Avísanos con este formulario.';})();</script></body>
 </html>
