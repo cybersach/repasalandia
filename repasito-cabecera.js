@@ -35,6 +35,64 @@
   const panel=children.find(e=>e.matches('section,article,div')&&!e.matches('.buttons,.toolbar,.controls,.options,.actions,.status,.toasts'));
   return panel&&panel.getBoundingClientRect().width<=geometry(parent,true).width+2?{element:panel,content:false}:{element:parent,content:true};
  }
+ // Public games on the 64rem lesson template. Keep content, links and touch layouts as authored.
+ if(main.matches('main#app.wrap')&&new Set(`
+  1-1-vocales-y-palabras.html 1-1-vocals-i-paraules-del-cos.html 1-2-palabras-para-aprender.html 1-2-paraules-aula-i-parc.html
+  1-3-amistad-entre-palabras.html 1-3-paraules-sons-i-versos.html 1-4-el-album-de-las-pequenas-historias.html 1-4-missatges-damistat.html
+  10-2-la-festa-de-les-paraules.html 10-3-carteles-para-un-rio-limpio.html 10-3-el-laboratori-de-les-pistes.html 11-3-el-teatre-de-les-ombres.html
+  11-3-la-llave-del-patio.html 12-3-la-veu-del-bosc.html 12-3-oficios-en-la-plaza.html 2-1-letras-y-animales.html
+  2-1-lletres-a-taula.html 2-2-animales-palabras-y-vinetas.html 2-2-una-fira-de-paraules.html 2-3-paraules-amb-molt-de-gust.html
+  2-3-un-patio-para-compartir.html 2-4-el-pati-dels-reptes.html 2-4-una-caja-para-dar-las-gracias.html 3-1-letras-bajo-el-agua.html
+  3-1-lletres-al-parc.html 3-2-el-jardi-de-paper.html 3-2-un-taller-de-colores.html 3-3-palabras-que-echan-una-mano.html
+  3-3-paraules-rimes-i-entrevistes.html 3-4-el-diari-de-les-llums.html 3-4-el-tablon-del-mercadillo.html 4-1-notas-en-el-faro.html
+  4-1-un-dia-al-refugi.html 4-2-la-estacion-de-las-palabras.html 4-2-missatges-de-viatge.html 4-3-la-radio-del-cielo.html
+  4-3-la-setmana-del-benestar.html 4-4-bitacora-del-tren-verde.html 4-4-el-mercat-de-lesmorzar.html 5-1-el-mercado-de-las-pistas.html
+  5-1-la-cistella-de-les-paraules.html 5-2-el-jardi-de-les-llegendes.html 5-2-el-patio-de-los-juegos.html 5-3-el-periodico-de-los-recuerdos.html
+  5-3-un-poble-per-descobrir.html 5-4-el-taller-de-les-segones-vides.html 5-4-una-plaza-para-el-huerto.html 6-1-la-plaza-de-las-historias.html
+  6-1-passeig-pel-carrer-blau.html 6-2-la-feria-de-las-noticias.html 6-2-la-fira-dels-curiosos.html 6-3-el-taller-de-los-botones.html
+  6-3-petjades-al-cami.html 6-4-el-club-de-les-histories.html 6-4-el-estudio-de-las-vinetas.html 7-2-el-taller-de-las-ideas.html
+  7-2-receptes-i-versos-de-marc.html 7-3-el-jardi-de-dema.html 7-3-la-plaza-de-los-acuerdos.html 7-4-la-botiga-dels-cistells-de-colors.html
+  7-4-la-redaccion-de-la-azotea.html 8-2-conversaciones-del-barrio.html 8-2-el-barri-que-cuida.html 8-3-el-mercado-de-las-preguntas.html
+  8-3-noticies-de-la-marjal.html 8-4-el-barrio-en-antena.html 8-4-la-caixa-de-les-idees.html 9-2-el-concurso-de-las-noticias.html
+  9-2-paraules-de-placa.html 9-3-bitacora-de-las-palabras.html 9-3-la-pista-per-a-totes-i-tots.html 9-4-el-teatro-de-la-fuente-que-canta.html
+  9-4-lescenari-dels-paraigues.html el-camerino-de-les-idees.html el-circuito-de-las-pistas.html el-mapa-de-las-manos.html
+  el-quiosco-de-las-vinetas.html la-galeria-de-les-persones-que-ajuden.html la-radio-del-pati.html mates-1-calculo-mental.html
+  mates-1-capacidad-en-litros.html mates-1-cuentas-en-columnas.html mates-1-dias-y-calendario.html mates-1-euros-y-centimos.html
+  mates-1-graficos-de-barras.html mates-1-izquierda-y-derecha.html mates-1-lineas-y-figuras.html mates-1-longitudes.html
+  mates-1-masa-en-kilos.html mates-1-numeros-0-10.html mates-1-numeros-10-19.html mates-1-numeros-20-39.html
+  mates-1-numeros-40-59.html mates-1-numeros-hasta-99.html mates-1-numeros-ordinales.html mates-1-operaciones-recta.html
+  mates-1-orden-secuencias.html mates-1-partes-de-las-cuentas.html mates-1-problemas-suma-resta.html mates-1-reloj-y-duracion.html
+  mates-1-repartos-iguales.html mates-1-sumas-con-llevadas.html mates-1-tablas-y-pictogramas.html mates-2-aproximar-decena.html
+  mates-2-azar.html mates-2-calculadora.html mates-2-calendario.html mates-2-clave-robot.html
+  mates-2-cuerpos-geometricos.html mates-2-dinero-y-precios.html mates-2-dobles-y-mitades.html mates-2-graficos-de-barras.html
+  mates-2-lineas-y-figuras.html mates-2-medir-en-kilos.html mates-2-medir-en-litros.html mates-2-medir-longitudes.html
+  mates-2-multiplicacion-y-tablas.html mates-2-numeros-100-199.html mates-2-numeros-200-399.html mates-2-numeros-400-799.html
+  mates-2-numeros-800-999.html mates-2-numeros-hasta-99.html mates-2-ordinales.html mates-2-problemas-suma-resta.html
+  mates-2-prueba-de-la-resta.html mates-2-reloj-y-minutos.html mates-2-repartos-iguales.html mates-2-restas-de-tres-cifras.html
+  mates-2-restas-llevando.html mates-2-restas-sin-llevar.html mates-2-rutas-en-el-plano.html mates-2-simetria.html
+  mates-2-sumas-de-tres-cifras.html mates-2-sumas-llevando.html mates-2-sumas-sin-llevar.html mates-2-tablas-de-datos.html
+  mates-3-angulos.html mates-3-area-en-cuadricula.html mates-3-calculadora.html mates-3-capacidad.html
+  mates-3-circulos.html mates-3-cuerpos-geometricos.html mates-3-dinero-y-cambio.html mates-3-dobles-y-triples.html
+  mates-3-estrategias-de-multiplicacion.html mates-3-fracciones-de-colecciones.html mates-3-longitudes.html mates-3-masa-o-capacidad.html
+  mates-3-masa.html mates-3-multiplicar-en-columnas.html mates-3-numeracion.html mates-3-ordinales.html
+  mates-3-perimetro.html mates-3-poligonos.html mates-3-problemas-de-dos-pasos.html mates-3-rectas-y-segmentos.html
+  mates-3-redondear-y-estimar.html mates-3-relojes-y-duracion.html mates-3-repartir-y-comprobar.html mates-3-simetria-y-traslacion.html
+  mates-3-sumar-y-restar.html mates-3-tablas-y-productos.html mates-4-angulos.html mates-4-calendario.html
+  mates-4-capacidad.html mates-4-cuerpos-geometricos.html mates-4-dinero-y-cambio.html mates-4-division-por-dos-cifras.html
+  mates-4-division-por-una-cifra.html mates-4-estrategias-de-multiplicacion.html mates-4-fracciones.html mates-4-leer-decimales.html
+  mates-4-longitudes.html mates-4-masa-o-capacidad.html mates-4-masa.html mates-4-numeros-grandes.html
+  mates-4-numeros-romanos.html mates-4-operaciones-combinadas.html mates-4-ordinales.html mates-4-perimetro-y-area.html
+  mates-4-poligonos.html mates-4-redondear-y-estimar.html mates-4-reloj-y-duracion.html mates-4-sumar-y-restar-decimales.html
+  mates-4-sumar-y-restar.html
+ `.trim().split(/\s+/)).has(location.pathname.split('/').pop())){
+  const desktopStyle=document.createElement('style');desktopStyle.id='repa-lesson-desktop-width';desktopStyle.textContent=`@media screen and (min-width:1050px){
+ main#app.wrap{width:min(92vw,78rem)}
+ main#app.wrap > section.surface{max-width:none}
+ main#app.wrap > section.surface .tutorial p,
+ main#app.wrap > section.surface .instruction,
+ main#app.wrap > section.surface .feedback{max-inline-size:72ch}
+}`;document.head.append(desktopStyle);
+ }
  const observer=new ResizeObserver(queue);observer.observe(main);
  function fit(){
   frame=0;const target=pick(),e=target.element;
