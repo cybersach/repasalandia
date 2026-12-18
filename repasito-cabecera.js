@@ -42,7 +42,13 @@
   const r=geometry(e,target.content),vw=document.documentElement.clientWidth,left=Math.max(0,r.left),right=Math.min(vw,r.right);
   if(right-left<120)return;
   const width=(right-left)+'px';if(host.style.width!==width)host.style.width=width;
-  const nativeLeft=host.getBoundingClientRect().left-offset;const next=left-nativeLeft;
+  const bannerRect=host.getBoundingClientRect();
+  const nativeLeft=bannerRect.left-offset;
+  // Variants that pin the banner at 940px can override the measured game width.
+  const overruled=vw>=900&&Math.abs(bannerRect.width-(right-left))>1&&
+   getComputedStyle(host).maxWidth==='940px'&&body.querySelector(':scope > #repa-game-language');
+  const alignedLeft=overruled?(vw-bannerRect.width)/2:left;
+  const next=alignedLeft-nativeLeft;
   if(Math.abs(next-offset)>.01){offset=next;host.style.setProperty('--repa-offset',offset+'px');}
  }
  function queue(){if(!frame)frame=requestAnimationFrame(fit);}
