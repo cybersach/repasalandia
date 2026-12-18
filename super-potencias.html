@@ -1036,5 +1036,33 @@ if(!repaAlt){
  document.head.append(navStyle);document.body.prepend(nav);
  if(code==='gl')document.addEventListener('DOMContentLoaded',()=>{const label=document.querySelector('[data-rep-cabecera-global]')?.shadowRoot?.querySelector('.label');if(label)label.textContent='Volver ao inicio';},{once:true});
 })();
-</script></body>
+</script><style id="superpotencias-layout">
+/* Page-local only. Keep heading and controls in the same centered column as the game. */
+body > .repa-publish-languages { justify-content:center; margin-bottom:8px; }
+body > header { position:relative!important; top:auto!important; padding-block:8px!important; }
+body > header > div:first-child { max-width:50rem; }
+body > header > div:first-child > div:first-child > div:first-child {
+ display:grid; grid-template-columns:auto 1fr; column-gap:10px; align-items:center;
+}
+body > header > div:first-child > div:first-child h1 { grid-column:2; grid-row:1; }
+body > header > div:first-child > div:first-child p { grid-column:2; grid-row:2; }
+body > header .repa-legacy-art { grid-column:1; grid-row:1 / span 2; width:48px!important;height:48px!important;object-fit:contain;margin:0!important; }
+body > main { justify-content:flex-start!important; padding-block:16px 24px!important; }
+@media (min-width:900px) {
+ body > main:has(> #screen-home:not(.hidden)) { max-width:52rem; }
+ body > main > #screen-home { padding:20px; }
+ #screen-home > div:first-child { margin-bottom:12px; }
+ #screen-home > .grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0; }
+ #screen-home > .grid > button { padding:10px 14px;min-width:0; }
+ #screen-home > .grid > button > div > div:first-child { margin-bottom:4px; }
+ #screen-home > .grid > button > span:last-child { margin-top:6px; }
+ #screen-home > .grid > button h3 { line-height:1.25; }
+ body > header .repa-game-credit { line-height:1.25!important; }
+}
+@media (max-width:639px) {
+ body > header > div:first-child { gap:6px; }
+ body > main { padding-block:12px 20px!important; }
+}
+</style>
+</body>
 </html>
