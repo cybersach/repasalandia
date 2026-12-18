@@ -382,7 +382,7 @@
 .repa-legacy-menu-art{--repa-art-w:clamp(50px,16vw,68px);--repa-art-h:58px;margin:.26rem auto!important}
 .repa-legacy-lesson-art{--repa-art-w:clamp(57px,17vw,80px);--repa-art-h:68px;margin:.25rem auto!important}
 @media(max-width:390px){.book-head.repa-advanced-cover h1{font-size:clamp(1.42rem,6vw,1.81rem)}}
-</style><script defer src="repasito-cabecera.js"></script></head>
+</style><script defer src="repasito-cabecera.js"></script><style>body:has(>.gl-wordparts-lang){flex-direction:column}.gl-wordparts-lang{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;padding:0 10px;width:100%;box-sizing:border-box}.gl-wordparts-lang a{font:700 14px system-ui;padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border:1px solid #9cacc0;border-radius:9px;background:#fff;color:#174983;text-decoration:none}.gl-wordparts-lang a[aria-current=page]{background:#174983;color:white}.gl-wordparts-lang a:focus-visible{outline:3px solid #704918;outline-offset:2px}html[data-wordparts=gl],html[data-wordparts=gl] body{overflow-x:clip}html[data-wordparts=gl] .option-btn.correct,html[data-wordparts=gl] button.btn-option.correct{background:#2f793f!important;color:#fff}html[data-wordparts=gl] .option-btn.incorrect,html[data-wordparts=gl] button.btn-option.incorrect{background:#a92642!important;color:#fff}html[data-wordparts=gl] .option-btn,html[data-wordparts=gl] .game-card{overflow-wrap:anywhere}html[data-wordparts=gl] .options-grid button{min-height:44px}</style><script>const wordpartsLanguage=new URLSearchParams(location.search).get('idioma')==='gl'?'gl':'es';if(wordpartsLanguage==='gl'){document.documentElement.lang='gl';document.documentElement.dataset.wordparts='gl';document.title="Misión Gramática · Repasalandia";}</script></head>
 <body>
 
 <div id="app-container">
@@ -493,7 +493,7 @@
 
 <script>
     // --- BANCO DE DATOS ADAPTADO Y SIMPLIFICADO ---
-    const gameData = {
+    const gameData = (wordpartsLanguage==='gl'?{"1":{"title":"1. Cambia ou non cambia?","timeLimit":30,"useLives":false,"questions":[{"text":"A forma «coello» admite plural. É variable ou invariable?","options":["Variable","Invariable"],"correct":0,"exp":"«Coellos» é o plural de «coello».","context":"coello · coellos"},{"text":"«Desde» é variable ou invariable?","options":["Variable","Invariable"],"correct":1,"exp":"A preposición «desde» non ten formas para o xénero nin para o número."},{"text":"«Hoxe» é variable ou invariable?","options":["Variable","Invariable"],"correct":1,"exp":"O adverbio «hoxe» mantén a súa forma."},{"text":"«Pecharon» é variable ou invariable?","options":["Variable","Invariable"],"correct":0,"exp":"O verbo cambia segundo a persoa, o número e o tempo.","context":"pechou · pecharon"},{"text":"A conxunción «ou» é variable ou invariable?","options":["Variable","Invariable"],"correct":1,"exp":"«Ou» enlaza opcións e non flexiona."},{"text":"«Abaixo» é variable ou invariable?","options":["Variable","Invariable"],"correct":1,"exp":"O adverbio «abaixo» non ten plural nin feminino."},{"text":"«Doce», como adxectivo, é variable ou invariable?","options":["Variable","Invariable"],"correct":0,"exp":"«Doces» é unha forma plural. Neste caso non cambia entre masculino e feminino.","context":"viño doce · froita doce · froitas doces"}]},"2":{"title":"2. Clases de palabras","timeLimit":25,"useLives":false,"questions":[{"text":"Que clase de palabra é «pega» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":0,"exp":"Nomea unha ave.","context":"A pega pousou no tellado."},{"text":"Que clase de palabra é «escuro» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":1,"exp":"Describe como quedou o corredor.","context":"O corredor quedou escuro."},{"text":"Que clase de palabra é «soou» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":2,"exp":"Expresa o que fixo a campá.","context":"A campá soou ás oito."},{"text":"Que clase de palabra é «aquí» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":3,"exp":"Indica onde deixei as chaves.","context":"Deixei as chaves aquí."},{"text":"Que clase de palabra é «pequenas» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":1,"exp":"Describe as lanternas e concorda con elas.","context":"As lanternas pequenas pesan pouco."},{"text":"Que clase de palabra é «mañá» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":3,"exp":"Indica cando sairá.","context":"A furgoneta sairá mañá."}]},"3":{"title":"3. As partes da palabra","timeLimit":25,"useLives":false,"questions":[{"text":"Que parte leva o significado común dunha familia?","options":["A raíz ou lexema","O plural","O artigo"],"correct":0,"exp":"A raíz ou lexema axúdanos a recoñecer a familia."},{"text":"Cal é a raíz común de «folla» e «folleto»?","options":["-eto","foll-","-a"],"correct":1,"exp":"«Foll-» mantén a idea común.","context":"folla · folleto"},{"text":"Que indica o «-s» final de «pedras»?","options":["O xénero","Un prefixo","O plural"],"correct":2,"exp":"«-s» marca número plural; é flexivo.","context":"pedra · pedras"},{"text":"Que parte engade un significado novo en «cullerada»?","options":["-ada","-r","culler-"],"correct":0,"exp":"«-ada» é un sufixo derivativo.","context":"culler · cullerada"},{"text":"Que clase de morfema é «re-» en «reler»?","options":["Sufixo derivativo","Prefixo derivativo","Marca de plural"],"correct":1,"exp":"Vai antes de «ler» e expresa repetición."},{"text":"Que clase de morfema é «-eiro» de «tendeiro»?","options":["Prefixo","Raíz","Sufixo"],"correct":2,"exp":"«-eiro» vai detrás da raíz.","context":"tend- · -eiro"}]},"4":{"title":"4. Reto final de gramática","timeLimit":20,"useLives":true,"questions":[{"text":"Que palabra é un adverbio nesta frase?","options":["Mochila","tenda","cabemos","aquí"],"correct":3,"exp":"«Aquí» é un adverbio de lugar e non flexiona.","context":"Na tenda cabe unha mochila. Aquí cabemos nós."},{"text":"Onde vai «des-» en «descoser»?","options":["Antes da raíz","Despois da raíz","En lugar da raíz"],"correct":0,"exp":"«Des-» é un prefixo: vai antes da raíz."},{"text":"Que cambia de «carballeira» a «carballeiras»?","options":["O xénero","O número","A raíz"],"correct":1,"exp":"«-s» marca o plural."},{"text":"Cal é o lexema de «roseira», en relación con «rosa»?","options":["-eira","ros-","ro-"],"correct":1,"exp":"«Ros-» conserva o significado común."},{"text":"Que clase de palabra é «lixou» nesta frase?","options":["Substantivo","Adxectivo","Verbo","Adverbio"],"correct":2,"exp":"É unha forma do verbo «lixar».","context":"A carpinteira lixou a táboa."}]}}:{
         // JUEGO 1: Variables vs Invariables (Fácil / Tiempos amplios)
         1: {
             title: "1. ¿Cambia o no cambia?",
@@ -550,7 +550,7 @@
                 { text: "Si añadimos la terminación '-S' a la palabra 'CUCHARA', ¿qué estamos indicando?", context: "cuchara + s", options: ["Que hay más de una (Plural)", "Una palabra completamente nueva"], correct: 0, exp: "La '-s' es un morfema flexivo que solo indica plural." }
             ]
         }
-    };
+    });
 
     // --- ESTADO Y FUNCIONALIDAD ---
     let currentGame = null;
@@ -584,21 +584,21 @@ const localBadgeModes=new Set();
 function legacyBadge(host,mode,total){
  localBadgeModes.add(mode);
  host.querySelector('.rep-legacy-badge')?.remove();
- const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
- const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
- const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label',(wordpartsLanguage==='gl'?"Insignia do xogo":'Insignia del juego'));
+ const title=document.createElement('h3');title.textContent=(wordpartsLanguage==='gl'?"Insignia do xogo":'Insignia del juego');s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?(wordpartsLanguage==='gl'?"Completaches todos os retos deste xogo.":'Has terminado todos los retos de este juego.'):`${wordpartsLanguage==='gl'?"Retos completados nesta visita:":"Retos terminados en esta visita:"} ${localBadgeModes.size} de ${total}.`;s.append(p);
  if(localBadgeModes.size===total){
-  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
-  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const note=document.createElement('p');note.textContent=(wordpartsLanguage==='gl'?"Só se garda neste navegador, se ti queres. Poden vela as persoas que usen o mesmo perfil. Non se usan cookies para as insignias nin se envían á web. Podes borralas desde a portada.":'Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.');
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent=(wordpartsLanguage==='gl'?"Gardar a insignia neste navegador":'Guardar insignia en este navegador');
   const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
-  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent=(wordpartsLanguage==='gl'?"Insignia gardada. Podes vela desde a portada.":'Insignia guardada. Puedes verla desde la portada.');b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
   s.append(note,b,msg);
  }
  host.append(s);
 }
 
 let localBadgeMission=1;
-const extraLegacyHints=["Prueba a cambiar la palabra al plural o al femenino. Si cambia de forma, hay una pista de que es variable.", "Lee el papel de la palabra en la frase: ¿nombra, describe, expresa una acción o une otras palabras?", "Busca la parte que comparte con su familia. Mira qué partículas se añaden antes o después y qué aportan.", "Lee bien la consigna y decide si pregunta por la clase de palabra, por cómo cambia o por cómo está formada."];
+const extraLegacyHints=wordpartsLanguage==='gl'?["Proba a cambiar o número da palabra ou, se é un verbo, a persoa.","Mira que papel ten a palabra na frase. Nomea, describe, expresa unha acción ou indica tempo, lugar ou modo?","Busca o significado común e fíxate onde vai a parte engadida.","Pregúntate se cambia a forma ou se se crea outra palabra."]:["Prueba a cambiar la palabra al plural o al femenino. Si cambia de forma, hay una pista de que es variable.", "Lee el papel de la palabra en la frase: ¿nombra, describe, expresa una acción o une otras palabras?", "Busca la parte que comparte con su familia. Mira qué partículas se añaden antes o después y qué aportan.", "Lee bien la consigna y decide si pregunta por la clase de palabra, por cómo cambia o por cómo está formada."];
 
 function startGame(gameId) {
         currentGame = gameData[gameId];
@@ -709,8 +709,9 @@ function startGame(gameId) {
         const q = shuffledQuestions[currentQIndex];
         const fb = document.getElementById('feedback-area');
         fb.className = 'feedback-area incorrect';
-        fb.innerHTML = `⏰ ¡Tiempo agotado! <br><small>💡 ${q.exp}</small>`;
+        fb.innerHTML = (wordpartsLanguage==='gl'?`Esgotouse o tempo! <br><small>${q.exp}</small>`:`⏰ ¡Tiempo agotado! <br><small>💡 ${q.exp}</small>`);
 
+        if(wordpartsLanguage==='gl')Array.from(document.querySelectorAll('#options-grid button')).find(b=>b.textContent===q.options[q.correct])?.classList.add('correct');
         checkGameStatus();
     }
 
@@ -732,7 +733,7 @@ function startGame(gameId) {
             document.getElementById('score-val').innerText = score;
 
             fb.className = 'feedback-area correct';
-            fb.innerHTML = `✅ ¡Respuesta Correcta! (+${pointsEarned} pts)<br><small>${q.exp}</small>`;
+            fb.innerHTML = (wordpartsLanguage==='gl'?`Resposta correcta! (+${pointsEarned} pts)<br><small>${q.exp}</small>`:`✅ ¡Respuesta Correcta! (+${pointsEarned} pts)<br><small>${q.exp}</small>`);
         } else {
             selectedBtn.classList.add('incorrect');
             incorrectCount++;
@@ -743,9 +744,10 @@ function startGame(gameId) {
             }
 
             fb.className = 'feedback-area incorrect';
-            fb.innerHTML = `❌ Casi... <br><strong class="rep-legacy-tip">Pista: ${extraLegacyHints[localBadgeMission-1]}</strong><small>${q.exp}</small>`;
+            fb.innerHTML = (wordpartsLanguage==='gl'?`Por pouco… <br><strong class="rep-legacy-tip">Pista: ${extraLegacyHints[localBadgeMission-1]}</strong><small>${q.exp}</small>`:`❌ Casi... <br><strong class="rep-legacy-tip">Pista: ${extraLegacyHints[localBadgeMission-1]}</strong><small>${q.exp}</small>`);
         }
 
+        if(wordpartsLanguage==='gl')Array.from(document.querySelectorAll('#options-grid button')).find(b=>b.textContent===q.options[q.correct])?.classList.add('correct');
         checkGameStatus();
     }
 
@@ -791,17 +793,17 @@ function startGame(gameId) {
         const titleElem = document.getElementById('results-title');
 
         if (lives <= 0) {
-            titleElem.innerText = "¡Buen esfuerzo!";
-            msgElem.innerText = "Te has quedado sin vidas, pero estás aprendiendo. ¡Prueba otra vez!";
+            titleElem.innerText = (wordpartsLanguage==='gl'?"Bo esforzo!":"¡Buen esfuerzo!");
+            msgElem.innerText = (wordpartsLanguage==='gl'?"Quedaches sen vidas. Volve intentalo cando queiras.":"Te has quedado sin vidas, pero estás aprendiendo. ¡Prueba otra vez!");
         } else if (accuracy >= 80) {
-            titleElem.innerText = "🏆 ¡Fantástico!";
-            msgElem.innerText = "¡Has demostrado ser un auténtico experto en la materia!";
+            titleElem.innerText = (wordpartsLanguage==='gl'?"Fantástico!":"🏆 ¡Fantástico!");
+            msgElem.innerText = (wordpartsLanguage==='gl'?"Dominas as clases de palabras e as súas partes!":"¡Has demostrado ser un auténtico experto en la materia!");
         } else if (accuracy >= 50) {
-            titleElem.innerText = "👏 ¡Bien hecho!";
-            msgElem.innerText = "Has superado el juego. ¡Sigue practicando para conseguir el 100%!";
+            titleElem.innerText = (wordpartsLanguage==='gl'?"Ben feito!":"👏 ¡Bien hecho!");
+            msgElem.innerText = (wordpartsLanguage==='gl'?"Superaches o reto. Sigue practicando para chegar ao 100 %!":"Has superado el juego. ¡Sigue practicando para conseguir el 100%!");
         } else {
-            titleElem.innerText = "💪 ¡A seguir intentándolo!";
-            msgElem.innerText = "Vuelve a repasar estas palabras y prueba otra vez.";
+            titleElem.innerText = (wordpartsLanguage==='gl'?"Segue practicando!":"💪 ¡A seguir intentándolo!");
+            msgElem.innerText = (wordpartsLanguage==='gl'?"Repasa estas palabras e volve intentalo.":"Vuelve a repasar estas palabras y prueba otra vez.");
         }
     }
 </script>
@@ -824,5 +826,5 @@ function startGame(gameId) {
   if(ui.selectors)document.addEventListener('click',e=>{const a=e.target.closest(ui.selectors);if(a){picked=Array.from(document.querySelectorAll(ui.selectors)).indexOf(a);}else if(e.target.closest('button,.quiet')&&e.target.closest('button,.quiet')?.matches('[id=go],[id=back],[id=mn],[id=tomenu],[id=home],[id=results-home],[onclick^=showMenu]')){picked=-1;}},true);
   let queued=false; const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;paint();});};
   new MutationObserver(update).observe(document.body,{subtree:true,childList:true});paint();})();</script>
-</body>
+<script>(()=>{let gl=wordpartsLanguage==='gl';const $=s=>document.querySelector(s);const nav=document.createElement('nav');nav.className='gl-wordparts-lang';nav.setAttribute('aria-label',gl?'Escoller idioma':'Elegir idioma');[['es','Castellano'],['gl','Galego']].forEach(([id,label])=>{const a=document.createElement('a');const u=new URL(location.href);u.searchParams.set('idioma',id);a.href=u.href;a.lang=id;a.textContent=label;if(id===wordpartsLanguage)a.setAttribute('aria-current','page');nav.append(a)});$("#app-container").before(nav);if(!gl)return;document.addEventListener('DOMContentLoaded',()=>{const s=$('[data-rep-cabecera-global]')?.shadowRoot?.querySelector('.label');if(s)s.textContent='Volver ao inicio';},{once:true});for(const [s,t] of [[".menu-title h2","Escolle o teu reto de gramática"],[".menu-title p","Repasa as clases de palabras e as súas partes ao teu ritmo."],[".toggle-container span","🧘 Activar o modo tranquilo (sen tempo)"],["#btn-menu","🏠 MENÚ"],["#btn-next","Seguinte pregunta ➔"],["#screen-results button","Volver ao menú principal"],["#results-title","Bo traballo!"]])if($(s))$(s).textContent=t; document.querySelectorAll(".game-card").forEach((e,i)=>{const a=[["1. Cambia ou non cambia?","Distingue as palabras variables das invariables.","Nivel doado"],["2. Clases de palabras","Identifica substantivos, adxectivos, verbos e adverbios.","Nivel medio"],["3. As partes da palabra","Descubre o lexema e os morfemas das palabras.","Nivel guiado"],["4. Reto final","Pon a proba todo o que aprendiches.","Nivel experto"]][i];e.querySelector('h3').textContent=a[0];e.querySelector('p').textContent=a[1];if(e.querySelector('.badge'))e.querySelector('.badge').textContent=a[2];if(e.tagName!=='BUTTON'){e.setAttribute('role','button');e.tabIndex=0;e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click()}})}});const credit=$('.repa-game-credit');if(credit){credit.querySelector('small').textContent='Con axuda da IA';const note=credit.querySelector('span:last-child');if(note?.firstChild){note.firstChild.textContent='Atopaches un erro? ';note.querySelector('a').textContent='Avísanos con este formulario.'}}const a=$('.repsiguiente');if(a)a.parentElement.hidden=true; for(const [s,t] of [['#stat-correct','Acertos'],['#stat-incorrect','Erros'],['#stat-accuracy','% de acertos']]){const e=$(s)?.nextElementSibling;if(e)e.textContent=t;}})()</script></body>
 </html>

@@ -405,7 +405,7 @@
 .repa-legacy-menu-art{--repa-art-w:clamp(50px,16vw,68px);--repa-art-h:58px;margin:.26rem auto!important}
 .repa-legacy-lesson-art{--repa-art-w:clamp(57px,17vw,80px);--repa-art-h:68px;margin:.25rem auto!important}
 @media(max-width:390px){.book-head.repa-advanced-cover h1{font-size:clamp(1.42rem,6vw,1.81rem)}}
-</style><script defer src="repasito-cabecera.js"></script></head>
+</style><script defer src="repasito-cabecera.js"></script><style>body:has(>.gl-wordparts-lang){flex-direction:column}.gl-wordparts-lang{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto;padding:0 10px;width:100%;box-sizing:border-box}.gl-wordparts-lang a{font:700 14px system-ui;padding:10px 14px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;border:1px solid #9cacc0;border-radius:9px;background:#fff;color:#174983;text-decoration:none}.gl-wordparts-lang a[aria-current=page]{background:#174983;color:white}.gl-wordparts-lang a:focus-visible{outline:3px solid #704918;outline-offset:2px}html[data-wordparts=gl],html[data-wordparts=gl] body{overflow-x:clip}html[data-wordparts=gl] .option-btn.correct,html[data-wordparts=gl] button.btn-option.correct{background:#2f793f!important;color:#fff}html[data-wordparts=gl] .option-btn.incorrect,html[data-wordparts=gl] button.btn-option.incorrect{background:#a92642!important;color:#fff}html[data-wordparts=gl] .option-btn,html[data-wordparts=gl] .game-card{overflow-wrap:anywhere}html[data-wordparts=gl] .options-grid button{min-height:44px}</style><script>const wordpartsLanguage=new URLSearchParams(location.search).get('idioma')==='gl'?'gl':'es';if(wordpartsLanguage==='gl'){document.documentElement.lang='gl';document.documentElement.dataset.wordparts='gl';document.title="Misión Morfemas · Repasalandia";}</script></head>
 <body>
 
 <div class="container">
@@ -482,7 +482,7 @@
 </div>
 
 <script>
-    const gameData = {
+    const gameData = (wordpartsLanguage==='gl'?{"1":[{"question":"Que raíz comparten «pedra», «pedreiro» e «pedregal»?","options":["pedr-","-eiro","-egal","pe-"],"correct":0,"explanation":"«Pedr-» aparece nas tres e conserva a idea de pedra."},{"question":"Cal é a raíz de «carteiro» se a comparas con «carta» e «cartiña»?","options":["-eiro","cart-","-iña","car-"],"correct":1,"explanation":"«Cart-» é a parte que comparten estas palabras."},{"question":"Cal é a raíz en «papelaría», «papeleira» e «papeliño»?","options":["-aría","-eira","papel-","pa-"],"correct":2,"explanation":"«Papel-» mantén a idea común nas tres palabras."},{"question":"Cal é a raíz en «libro», «libreiro» e «libraría»?","options":["lib-","-aría","-eiro","libr-"],"correct":3,"explanation":"«Libr-» aparece en toda a familia."},{"question":"Que parte comparten «flor», «floraría» e «florista»?","options":["flor-","-aría","-ista","flo-"],"correct":0,"explanation":"«Flor-» conserva o significado común."}],"2":[{"question":"En «latas», que indica o «-s» de «lata + s»?","options":["É un sufixo que crea unha palabra nova.","É unha marca de plural.","É a raíz.","É un prefixo."],"correct":1,"explanation":"«Lata» e «latas» son a mesma palabra en singular e plural."},{"question":"En «nena», comparada con «neno», que indica «-a»?","options":["Unha marca flexiva de xénero.","Un prefixo derivativo.","O plural.","O lexema."],"correct":0,"explanation":"Neste par, «-a» indica feminino."},{"question":"En «reler», que clase de parte é «re-»?","options":["Marca de xénero","Marca de número","Prefixo derivativo","Sufixo derivativo"],"correct":2,"explanation":"«Re-» vai diante e engade a idea de volver ler."},{"question":"Que función ten «-iña» en «casiña»?","options":["Marca de xénero","Raíz","Prefixo","Sufixo que expresa tamaño pequeno ou afecto"],"correct":3,"explanation":"«-iña» é un sufixo diminutivo; engádese detrás da raíz."},{"question":"En «futbolista», que engade a terminación «-ista»?","options":["Forma un substantivo que nomea unha persoa vinculada ao fútbol.","Marca plural.","Marca xénero feminino.","É a raíz."],"correct":0,"explanation":"É un sufixo derivativo: dá lugar a unha palabra nova."}],"3":[{"question":"Que parella amosa só un cambio de número?","options":["mesa → mesiña","mesa → mesas","libro → libraría","pór → repor"],"correct":1,"explanation":"«Mesas» é o plural de «mesa»."},{"question":"Que parella incorpora un prefixo?","options":["árbore → árbores","vaca → vaquiña","ordenar → desordenar","tapete → tapetes"],"correct":2,"explanation":"«Des-» aparece diante de «ordenar». "},{"question":"Que parella incorpora un sufixo para formar outra palabra?","options":["rapaz → rapaces","faro → faros","botella → botellas","tenda → tendeiro"],"correct":3,"explanation":"«Tendeiro» é unha palabra nova formada con «-eiro»."},{"question":"En que parella só cambia o xénero?","options":["avó → avoa","corda → cordas","nube → nubes","troita → troitiña"],"correct":0,"explanation":"«Avó» e «avoa» forman un par masculino e feminino."}],"4":[{"question":"Que elemento comparten «cantar», «cantamos» e «cantor»?","options":["-mos","cant-","-or","can-"],"correct":1,"explanation":"«Cant-» é a raíz común."},{"question":"Que parte de «desatar» vai diante de «atar»?","options":["-ar","-at-","des-","-s"],"correct":2,"explanation":"«Des-» é un prefixo e indica desfacer a acción de atar."},{"question":"En «tixolas», que función ten «-s»?","options":["Crea outra palabra.","Cambia o xénero.","É parte da raíz.","Indica plural."],"correct":3,"explanation":"«-s» indica que hai máis dunha tixola."},{"question":"Que exemplo amosa unha palabra nova por sufixación?","options":["pano → panos","burro → burra","fosco → foscos","culler → cullerada"],"correct":3,"explanation":"«Cullerada» nomea o que cabe nunha culler. «-ada» engade ese significado."},{"question":"Cal é a raíz que comparten «teatro», «teatral» e «teatriño»?","options":["teatr-","-al","-iño","teat-"],"correct":0,"explanation":"«Teatr-» conserva o significado común das tres palabras."}]}:{
   "1": [
     {
       "question": "¿Qué raíz comparten «jardín», «jardines» y «jardinero»?",
@@ -700,7 +700,7 @@
       "explanation": "La raíz conserva el significado común de la familia. La tilde de «órbita» depende de la acentuación de esa palabra."
     }
   ]
-};
+});
 
     let currentGameId = 1;
     let currentQuestionIndex = 0;
@@ -766,13 +766,13 @@
         if (selectedIndex === q.correct) {
             selectedBtn.classList.add('correct');
             feedbackDiv.className = 'feedback-container correct-fb';
-            feedbackDiv.innerHTML = `✅ ¡Correcto! ${q.explanation}`;
+            feedbackDiv.innerHTML = (wordpartsLanguage==='gl'?`Correcto! ${q.explanation}`:`✅ ¡Correcto! ${q.explanation}`);
             score += 20; // 20 puntos por acierto
         } else {
             selectedBtn.classList.add('incorrect');
             allButtons[q.correct].classList.add('correct');
             feedbackDiv.className = 'feedback-container incorrect-fb';
-            feedbackDiv.innerHTML = `❌ No es correcto. <strong class="rep-legacy-tip">Pista: ${extraLegacyHints[currentGameId-1]}</strong>${q.explanation}`;
+            feedbackDiv.innerHTML = (wordpartsLanguage==='gl'?`Non é correcto. <strong class="rep-legacy-tip">Pista: ${extraLegacyHints[currentGameId-1]}</strong>${q.explanation}`:`❌ No es correcto. <strong class="rep-legacy-tip">Pista: ${extraLegacyHints[currentGameId-1]}</strong>${q.explanation}`);
         }
 
         document.getElementById('current-score').innerText = `Puntos: ${score}`;
@@ -795,20 +795,20 @@ const localBadgeModes=new Set();
 function legacyBadge(host,mode,total){
  localBadgeModes.add(mode);
  host.querySelector('.rep-legacy-badge')?.remove();
- const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label','Insignia del juego');
- const title=document.createElement('h3');title.textContent='Insignia del juego';s.append(title);
- const p=document.createElement('p');p.textContent=localBadgeModes.size===total?'Has terminado todos los retos de este juego.':`Retos terminados en esta visita: ${localBadgeModes.size} de ${total}.`;s.append(p);
+ const s=document.createElement('section');s.className='rep-legacy-badge';s.setAttribute('aria-label',(wordpartsLanguage==='gl'?"Insignia do xogo":'Insignia del juego'));
+ const title=document.createElement('h3');title.textContent=(wordpartsLanguage==='gl'?"Insignia do xogo":'Insignia del juego');s.append(title);
+ const p=document.createElement('p');p.textContent=localBadgeModes.size===total?(wordpartsLanguage==='gl'?"Completaches todos os retos deste xogo.":'Has terminado todos los retos de este juego.'):`${wordpartsLanguage==='gl'?"Retos completados nesta visita:":"Retos terminados en esta visita:"} ${localBadgeModes.size} de ${total}.`;s.append(p);
  if(localBadgeModes.size===total){
-  const note=document.createElement('p');note.textContent='Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.';
-  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent='Guardar insignia en este navegador';
+  const note=document.createElement('p');note.textContent=(wordpartsLanguage==='gl'?"Só se garda neste navegador, se ti queres. Poden vela as persoas que usen o mesmo perfil. Non se usan cookies para as insignias nin se envían á web. Podes borralas desde a portada.":'Se guarda solo si tú quieres, en este navegador. Otras personas que usen el mismo perfil pueden verla. No se usan cookies para las insignias ni se envían al sitio. Puedes borrarlas desde la portada.');
+  const b=document.createElement('button');b.type='button';b.dataset.saveLegacyBadge='';b.textContent=(wordpartsLanguage==='gl'?"Gardar a insignia neste navegador":'Guardar insignia en este navegador');
   const msg=document.createElement('p');msg.setAttribute('role','status');msg.tabIndex=-1;
-  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent='Insignia guardada. Puedes verla desde la portada.';b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
+  b.onclick=()=>{try{const raw=localStorage.getItem(localBadgeKey);const a=raw===null?[]:JSON.parse(raw);if(!Array.isArray(a)||a.length>1024)throw new Error('invalid badge storage');const clean=new Set(a.filter(x=>typeof x==='string'&&/^[a-z0-9-]{1,96}$/.test(x)));clean.add(localBadgeId);localStorage.setItem(localBadgeKey,JSON.stringify([...clean].sort()));msg.textContent=(wordpartsLanguage==='gl'?"Insignia gardada. Podes vela desde a portada.":'Insignia guardada. Puedes verla desde la portada.');b.disabled=true;}catch{msg.textContent='Este navegador no ha podido guardar la insignia. Puedes seguir jugando.';}msg.focus();};
   s.append(note,b,msg);
  }
  host.append(s);
 }
 
-const extraLegacyHints=["Di dos palabras de la misma familia. La parte que conservan y aporta el significado es el lexema.", "Comprueba si la parte añadida solo cambia el género, el número u otra forma gramatical, o si crea una palabra nueva.", "Identifica primero la parte que se repite en la familia. Luego observa qué función tiene la parte que cambia.", "Separa la base y lo que se le añade. Comprueba si cambia el significado de la palabra o solo su forma."];
+const extraLegacyHints=wordpartsLanguage==='gl'?["Di dúas palabras da mesma familia. Fíxate na parte que comparten.","Pensa se esta parte cambia unha forma da mesma palabra ou crea outra palabra.","Compara o significado e fíxate onde se engade a terminación.","Revisa que elemento comparte a familia e onde vai cada morfema."]:["Di dos palabras de la misma familia. La parte que conservan y aporta el significado es el lexema.", "Comprueba si la parte añadida solo cambia el género, el número u otra forma gramatical, o si crea una palabra nueva.", "Identifica primero la parte que se repite en la familia. Luego observa qué función tiene la parte que cambia.", "Separa la base y lo que se le añade. Comprueba si cambia el significado de la palabra o solo su forma."];
 
 function showResults() {
         document.getElementById('game-screen').classList.remove('active');
@@ -819,20 +819,20 @@ function showResults() {
         const totalPossible = currentQuestionsList.length * 20;
         const percentage = (score / totalPossible) * 100;
 
-        document.getElementById('result-stats').innerText = `Has acertado ${score / 20} de ${currentQuestionsList.length} preguntas (${percentage}%)`;
+        document.getElementById('result-stats').innerText = (wordpartsLanguage==='gl'?`Acertaches ${score / 20} de ${currentQuestionsList.length} preguntas (${percentage}%)`:`Has acertado ${score / 20} de ${currentQuestionsList.length} preguntas (${percentage}%)`);
 
         const msgEl = document.getElementById('result-message');
         const titleEl = document.getElementById('result-title');
 
         if (percentage === 100) {
-            titleEl.innerText = "🏆 ¡Impecable!";
-            msgEl.innerText = "¡Eres un auténtico experto en lexemas y morfemas! Excelente trabajo.";
+            titleEl.innerText = (wordpartsLanguage==='gl'?"Impecable!":"🏆 ¡Impecable!");
+            msgEl.innerText = (wordpartsLanguage==='gl'?"Dominas os lexemas e os morfemas!":"¡Eres un auténtico experto en lexemas y morfemas! Excelente trabajo.");
         } else if (percentage >= 60) {
-            titleEl.innerText = "🔥 ¡Muy buen trabajo!";
-            msgEl.innerText = "¡Lo has hecho genial! Tienes los conceptos de la unidad muy claros.";
+            titleEl.innerText = (wordpartsLanguage==='gl'?"Moi bo traballo!":"🔥 ¡Muy buen trabajo!");
+            msgEl.innerText = (wordpartsLanguage==='gl'?"Tes claros os conceptos desta unidade.":"¡Lo has hecho genial! Tienes los conceptos de la unidad muy claros.");
         } else {
-            titleEl.innerText = "💪 ¡Sigue intentándolo!";
-            msgEl.innerText = "¡Buen esfuerzo! Repasa un poco la teoría de la ficha y vuelve a intentarlo para conseguir la máxima puntuación.";
+            titleEl.innerText = (wordpartsLanguage==='gl'?"Segue practicando!":"💪 ¡Sigue intentándolo!");
+            msgEl.innerText = (wordpartsLanguage==='gl'?"Bo esforzo! Repasa a teoría e volve intentalo.":"¡Buen esfuerzo! Repasa un poco la teoría de la ficha y vuelve a intentarlo para conseguir la máxima puntuación.");
         }
     }
 
@@ -866,5 +866,5 @@ function showResults() {
   if(ui.selectors)document.addEventListener('click',e=>{const a=e.target.closest(ui.selectors);if(a){picked=Array.from(document.querySelectorAll(ui.selectors)).indexOf(a);}else if(e.target.closest('button,.quiet')&&e.target.closest('button,.quiet')?.matches('[id=go],[id=back],[id=mn],[id=tomenu],[id=home],[id=results-home],[onclick^=showMenu]')){picked=-1;}},true);
   let queued=false; const update=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;paint();});};
   new MutationObserver(update).observe(document.body,{subtree:true,childList:true});paint();})();</script>
-</body>
+<script>(()=>{let gl=wordpartsLanguage==='gl';const $=s=>document.querySelector(s);const nav=document.createElement('nav');nav.className='gl-wordparts-lang';nav.setAttribute('aria-label',gl?'Escoller idioma':'Elegir idioma');[['es','Castellano'],['gl','Galego']].forEach(([id,label])=>{const a=document.createElement('a');const u=new URL(location.href);u.searchParams.set('idioma',id);a.href=u.href;a.lang=id;a.textContent=label;if(id===wordpartsLanguage)a.setAttribute('aria-current','page');nav.append(a)});$(".container").before(nav);if(!gl)return;document.addEventListener('DOMContentLoaded',()=>{const s=$('[data-rep-cabecera-global]')?.shadowRoot?.querySelector('.label');if(s)s.textContent='Volver ao inicio';},{once:true});for(const [s,t] of [["header h1","Misión Morfemas"],["header p","Practica o lexema e distingue os morfemas flexivos dos derivativos."],["#main-menu h2","Escolle o teu reto de lingua"],[".back-btn","🏠 MENÚ"],["#next-btn","Seguinte ➡️"],["#result-title","Bo traballo!"],[".btn-primary","🔄 Xogar de novo"],[".btn-secondary","🏠 Menú principal"]])if($(s))$(s).textContent=t; document.querySelectorAll(".menu-btn").forEach((e,i)=>{const a=[["Á caza do lexema","Atopa a raíz común dunha familia de palabras."],["Flexivos ou derivativos?","Descubre que papel ten cada morfema."],["Clasifica as palabras","Distingue os cambios de forma das palabras novas."],["O gran reto final","Pon a proba o que sabes dos lexemas e dos morfemas."]][i];e.querySelector('h3').textContent=a[0];e.querySelector('p').textContent=a[1];if(e.querySelector('.badge'))e.querySelector('.badge').textContent=a[2];if(e.tagName!=='BUTTON'){e.setAttribute('role','button');e.tabIndex=0;e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.click()}})}});const credit=$('.repa-game-credit');if(credit){credit.querySelector('small').textContent='Con axuda da IA';const note=credit.querySelector('span:last-child');if(note?.firstChild){note.firstChild.textContent='Atopaches un erro? ';note.querySelector('a').textContent='Avísanos con este formulario.'}}const a=$('.repsiguiente');if(a){a.href="mision-gramatica.html?idioma=gl";a.textContent='Seguinte actividade: Misión Gramática';} const e=$('#final-score');if(e?.parentElement){e.previousSibling.textContent='Conseguiches ';e.nextSibling.textContent=' puntos.'}$('#result-stats').lang='gl';})()</script></body>
 </html>
