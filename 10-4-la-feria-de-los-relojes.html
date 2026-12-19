@@ -13,5 +13,5 @@ text(document.getElementById('grade'),t(`${g}.º de Primaria`,`${g===3?'3r':'4t'
 const app=document.getElementById('app'), hero=make('section','hero'), info=make('div');
 info.append(make('p','label',t('Matemáticas','Matemàtiques')),make('h1','',t(...title)),make('p','',t('Elige qué tema quieres practicar.','Tria quin tema vols practicar.')));hero.append(info);app.append(hero);
 const list=make('ul','split-links');for(const [href,es,vl] of options){const li=make('li'), link=make('a','',t(es,vl));link.href=href+suffix;li.append(link);list.append(li);}app.append(list);
-const foot=document.getElementById('foot'), email=make('a','','c.yustevalero@edu.gva.es');email.href='mailto:c.yustevalero@edu.gva.es';foot.append(t('Juego creado por Cristian con ayuda de la IA · ','Joc creat per Cristian amb ajuda de la IA · '),email);
+const foot=document.getElementById('foot'), email=make('a','','hola@repasalandia.es');email.href='mailto:hola@repasalandia.es';foot.append(t('Juego creado por Cristian con ayuda de la IA · ','Joc creat per Cristian amb ajuda de la IA · '),email);
 </script></body></html>

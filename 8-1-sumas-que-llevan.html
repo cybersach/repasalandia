@@ -126,6 +126,6 @@ const va=new URLSearchParams(location.search).get('idioma')==='va'; const t=(a,b
 if(location.protocol==='file:')document.querySelector('a.brand').href='Vista-previa-Mates-1.html'+suffix;
 document.documentElement.lang=va?'ca-valencia':'es';document.title=t(...title)+' · Repasalandia';
 document.querySelector('#grade').textContent=t('1.º de Primaria','1r de Primària');
-document.querySelector('#foot').innerHTML=t('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')+' · <a href="mailto:c.yustevalero@edu.gva.es">c.yustevalero@edu.gva.es</a>';
+document.querySelector('#foot').innerHTML=t('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')+' · <a href="mailto:hola@repasalandia.es">hola@repasalandia.es</a>';
 document.querySelector('#app').innerHTML=`<section class="hero split-head"><div><p class="label">${t('Matemáticas · 1.º','Matemàtiques · 1r')}</p><h1>${t(...title)}</h1><p>${t('Elige cómo ayudar a Repasito.','Tria com ajudar Repasito.')}</p></div></section><ol class="split-links">${choices.map(([slug,tt,bl])=>`<li><a href="${slug}.html${suffix}"><strong>${t(...bl)}</strong></a></li>`).join('')}</ol>`;
 </script></body></html>
