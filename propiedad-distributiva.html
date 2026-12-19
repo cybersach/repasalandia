@@ -64,7 +64,7 @@ const notes=[["Distribúe a multiplicación","Multiplica o número de fóra por 
 const titles=['Descubre','Aplica','Factor común','Descompón','Problemas'];
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const credit=`<footer class="repat-credit">${'Xogo creado por Cristian con axuda da IA'} | <a href="mailto:c.yustevalero@edu.gva.es">c.yustevalero@edu.gva.es</a></footer>`;
+const credit=`<footer class="repat-credit">${'Xogo creado por Cristian con axuda da IA'} | <a href="mailto:hola@repasalandia.es">hola@repasalandia.es</a></footer>`;
 const header=`<header class="repat-head"><p>${'Matemáticas · 5.º de Primaria'}</p><h1>${'Propiedade distributiva'}</h1></header>`;
 let mode=0;
 function nav(){return `<div class="repat-nav" role="group" aria-label="${'Apartados'}">${titles.map((t,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}">${i+1}. ${esc(t)}</button>`).join('')}</div>`;}
@@ -166,7 +166,7 @@ const tr=(es,ca)=>LANG==='ca'?ca:es;
 const titles=va?['Descobrix','Aplica','Factor comú','Descompon','Problemes']:['Descubre','Aplica','Factor común','Descompón','Problemas'];
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const credit=`<footer class="repat-credit">${tr('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')} | <a href="mailto:c.yustevalero@edu.gva.es">c.yustevalero@edu.gva.es</a></footer>`;
+const credit=`<footer class="repat-credit">${tr('Juego creado por Cristian con ayuda de la IA','Joc creat per Cristian amb ajuda de la IA')} | <a href="mailto:hola@repasalandia.es">hola@repasalandia.es</a></footer>`;
 const header=`<header class="repat-head"><p>${tr('Matemáticas · 5.º de Primaria','Matemàtiques · 5é de Primària')}</p><h1>${tr('Propiedad distributiva','Propietat distributiva')}</h1></header>`;
 let mode=0;
 function nav(){return `<div class="repat-nav" role="group" aria-label="${tr('Apartados','Apartats')}">${titles.map((t,i)=>`<button type="button" data-mode="${i}" aria-pressed="${mode===i}">${i+1}. ${esc(t)}</button>`).join('')}</div>`;}
